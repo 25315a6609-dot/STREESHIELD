@@ -51,6 +51,10 @@ These image metrics are not independent. Precision, recall, and F1-score refer
 to the FAKE class at the fixed 0.5 threshold; macro F1 averages REAL and FAKE.
 The image and video tests also differ in modality, unit, size, and source
 independence, so they do not establish a direct model winner.
+New outputs from the shared binary evaluator also report PR-AUC as
+scikit-learn average precision for the FAKE class; it is marked undefined for
+single-class evaluation sets. Existing historical and one-time evaluation
+reports are not regenerated.
 
 A new leakage-aware horizontal-flip candidate was frozen after validation and
 evaluated exactly once on the preserved 398-image test membership. The test

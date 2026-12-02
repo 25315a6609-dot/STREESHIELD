@@ -1,5 +1,6 @@
 import numpy as np
 from sklearn.metrics import (
+    average_precision_score,
     confusion_matrix,
     precision_recall_fscore_support,
     roc_auc_score,
@@ -70,6 +71,11 @@ def calculate_binary_metrics(y_true, y_predicted, y_scores):
         if has_both_classes
         else None
     )
+    pr_auc = (
+        float(average_precision_score(y_true, y_scores))
+        if has_both_classes
+        else None
+    )
     top_label_confidence = np.where(
         y_predicted == 1,
         y_scores,
@@ -107,6 +113,13 @@ def calculate_binary_metrics(y_true, y_predicted, y_scores):
         "f1_score": class_metrics["fake"]["f1_score"],
         "roc_auc": roc_auc,
         "roc_auc_status": (
+            "defined"
+            if has_both_classes
+            else "undefined: evaluation set contains only one class"
+        ),
+        "pr_auc": pr_auc,
+        "pr_auc_method": "average_precision",
+        "pr_auc_status": (
             "defined"
             if has_both_classes
             else "undefined: evaluation set contains only one class"

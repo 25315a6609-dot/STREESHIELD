@@ -326,6 +326,15 @@ print(
 )
 
 print(
+    "PR-AUC (AP)   :",
+    (
+        f"{sequence_metrics['pr_auc']:.4f}"
+        if sequence_metrics["pr_auc"] is not None
+        else sequence_metrics["pr_auc_status"]
+    ),
+)
+
+print(
     f"Confusion matrix:\n{matrix}"
 )
 

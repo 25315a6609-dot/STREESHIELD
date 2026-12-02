@@ -21,6 +21,8 @@ class BinaryMetricsTests(unittest.TestCase):
             1 / 3,
         )
         self.assertEqual(metrics["roc_auc"], 1.0)
+        self.assertEqual(metrics["pr_auc"], 1.0)
+        self.assertEqual(metrics["pr_auc_method"], "average_precision")
 
     def test_roc_auc_is_explicitly_undefined_for_single_class(self):
         metrics = calculate_binary_metrics(
@@ -31,6 +33,17 @@ class BinaryMetricsTests(unittest.TestCase):
 
         self.assertIsNone(metrics["roc_auc"])
         self.assertIn("only one class", metrics["roc_auc_status"])
+        self.assertIsNone(metrics["pr_auc"])
+        self.assertIn("only one class", metrics["pr_auc_status"])
+
+    def test_pr_auc_uses_positive_class_ranking(self):
+        metrics = calculate_binary_metrics(
+            y_true=[0, 0, 1, 1],
+            y_predicted=[0, 0, 1, 1],
+            y_scores=[0.1, 0.4, 0.35, 0.8],
+        )
+
+        self.assertAlmostEqual(metrics["pr_auc"], 5 / 6)
 
     def test_rejects_mismatched_metric_inputs(self):
         with self.assertRaisesRegex(ValueError, "equal lengths"):

@@ -81,6 +81,14 @@ print(
         else metrics["roc_auc_status"]
     ),
 )
+print(
+    "PR-AUC (AP)   :",
+    (
+        f"{metrics['pr_auc']:.4f}"
+        if metrics["pr_auc"] is not None
+        else metrics["pr_auc_status"]
+    ),
+)
 print("Confusion matrix [REAL, FAKE]:")
 print(metrics["confusion_matrix"])
 print("Class-wise metrics:")

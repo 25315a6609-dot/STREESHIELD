@@ -198,7 +198,7 @@ print("========================================")
 
 print("\nBASIC CNN")
 
-for metric in ("accuracy", "precision", "recall", "f1_score", "roc_auc"):
+for metric in ("accuracy", "precision", "recall", "f1_score", "roc_auc", "pr_auc"):
     value = basic_test[metric]
     formatted = f"{value:.4f}" if value is not None else "undefined"
     print(f"{metric:10s}: {formatted}")
@@ -206,7 +206,7 @@ for metric in ("accuracy", "precision", "recall", "f1_score", "roc_auc"):
 
 print("\n3D CNN")
 
-for metric in ("accuracy", "precision", "recall", "f1_score", "roc_auc"):
+for metric in ("accuracy", "precision", "recall", "f1_score", "roc_auc", "pr_auc"):
     value = cnn3d_test[metric]
     formatted = f"{value:.4f}" if value is not None else "undefined"
     print(f"{metric:10s}: {formatted}")
