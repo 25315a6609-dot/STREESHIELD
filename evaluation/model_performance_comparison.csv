@@ -1,6 +1,6 @@
-Metric,Basic CNN,3D CNN,Best Model
-Accuracy,0.6734,0.5,Basic CNN
-Precision,0.6944,0.5,Basic CNN
-Recall,0.625,1.0,3D CNN
-F1-score,0.6579,0.6667,3D CNN
-ROC-AUC,0.7407,0.47,Basic CNN
+Metric,Basic CNN,3D CNN,Historical metric leader,Independent winner,Validity
+Accuracy,0.6834,0.5,Basic CNN,Not established,"Historical only: image leakage confirmed; video test unreliable"
+Precision,0.6609,0.5,Basic CNN,Not established,"Historical only: image leakage confirmed; video test unreliable"
+Recall,0.76,1.0,3D CNN,Not established,"Historical only: image leakage confirmed; video test unreliable"
+F1-score,0.707,0.6667,Basic CNN,Not established,"Historical only: image leakage confirmed; video test unreliable"
+ROC-AUC,0.7427,0.47,Basic CNN,Not established,"Historical only: image leakage confirmed; video test unreliable"

@@ -20,22 +20,22 @@ os.makedirs(
 
 metrics = {
     "Accuracy": {
-        "Basic CNN": 0.6734,
+        "Basic CNN": 0.6834,
         "3D CNN": 0.5000
     },
 
     "Precision": {
-        "Basic CNN": 0.6944,
+        "Basic CNN": 0.6609,
         "3D CNN": 0.5000
     },
 
     "Recall": {
-        "Basic CNN": 0.6250,
+        "Basic CNN": 0.7600,
         "3D CNN": 1.0000
     },
 
     "F1-score": {
-        "Basic CNN": 0.6579,
+        "Basic CNN": 0.7070,
         "3D CNN": 0.6667
     }
 }

@@ -5,6 +5,7 @@ Presentation layer around the existing trained models and AI modules.
 Does not retrain or modify the existing CNN/3D CNN models.
 """
 
+import logging
 import os
 import sys
 
@@ -12,6 +13,8 @@ import cv2
 import numpy as np
 import streamlit as st
 import tensorflow as tf
+
+logger = logging.getLogger(__name__)
 
 
 # ============================================================
@@ -32,17 +35,24 @@ st.set_page_config(
 
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(APP_DIR)
+PROJECT_PREPROCESSING_DIR = os.path.join(PROJECT_DIR, "preprocessing")
 PREPROCESSING_DIR = os.path.join(APP_DIR, "preprocessing")
 AI_ANALYSIS_DIR = os.path.join(PROJECT_DIR, "ai_analysis")
 AI_ASSISTANT_DIR = os.path.join(PROJECT_DIR, "ai_assistant")
-MODEL_DIR = os.path.join(APP_DIR, "models")
 
-for path in [PREPROCESSING_DIR, AI_ANALYSIS_DIR, AI_ASSISTANT_DIR]:
+for path in [
+    APP_DIR,
+    PROJECT_PREPROCESSING_DIR,
+    PREPROCESSING_DIR,
+    AI_ANALYSIS_DIR,
+    AI_ASSISTANT_DIR,
+]:
     if path not in sys.path:
         sys.path.insert(0, path)
 
-BASIC_CNN_PATH = os.path.join(MODEL_DIR, "basic_cnn.keras")
-CNN3D_PATH = os.path.join(MODEL_DIR, "3d_cnn.keras")
+from model_assets import load_model_artifact, resolve_model_paths
+
+BASIC_CNN_PATH, CNN3D_PATH = resolve_model_paths(PROJECT_DIR)
 
 
 # ============================================================
@@ -51,50 +61,66 @@ CNN3D_PATH = os.path.join(MODEL_DIR, "3d_cnn.keras")
 
 try:
     from video_processor import load_face_detector, process_video
-except ImportError as error:
-    st.error("Could not load video preprocessing module.")
-    with st.expander("Technical details"):
-        st.code(str(error))
+    from media_validation import (
+        ALLOWED_IMAGE_SUFFIXES,
+        ALLOWED_VIDEO_SUFFIXES,
+        MAX_IMAGE_UPLOAD_BYTES,
+        MAX_VIDEO_UPLOAD_BYTES,
+        preprocess_image,
+        temporary_uploaded_video,
+        validate_upload_extension,
+        validate_upload_size,
+    )
+except ImportError:
+    logger.exception("Could not load the video preprocessing module.")
+    st.error(
+        "A required video component could not be loaded. Check application logs."
+    )
     st.stop()
 
 try:
     from ai_analyzer import STREESHIELDAnalyzer
-except ImportError as error:
-    st.error("Could not load AI Analysis module.")
-    with st.expander("Technical details"):
-        st.code(str(error))
+except ImportError:
+    logger.exception("Could not load the AI Analysis module.")
+    st.error(
+        "A required analysis component could not be loaded. Check application logs."
+    )
     st.stop()
 
 try:
     from ai_report import STREESHIELDReportGenerator
-except ImportError as error:
-    st.error("Could not load AI Report module.")
-    with st.expander("Technical details"):
-        st.code(str(error))
+except ImportError:
+    logger.exception("Could not load the AI Report module.")
+    st.error(
+        "A required report component could not be loaded. Check application logs."
+    )
     st.stop()
 
 try:
     from combined_report import STREESHIELDCombinedReport
-except ImportError as error:
-    st.error("Could not load Combined Report module.")
-    with st.expander("Technical details"):
-        st.code(str(error))
+except ImportError:
+    logger.exception("Could not load the Combined Report module.")
+    st.error(
+        "A required reporting component could not be loaded. Check application logs."
+    )
     st.stop()
 
 try:
     from risk_assesment import STREESHIELDRiskAssessment
-except ImportError as error:
-    st.error("Could not load Risk Assessment module.")
-    with st.expander("Technical details"):
-        st.code(str(error))
+except ImportError:
+    logger.exception("Could not load the Risk Assessment module.")
+    st.error(
+        "A required risk component could not be loaded. Check application logs."
+    )
     st.stop()
 
 try:
     from chat_interface import render_chat
-except ImportError as error:
-    st.error("Could not load AI Assistant module.")
-    with st.expander("Technical details"):
-        st.code(str(error))
+except ImportError:
+    logger.exception("Could not load the AI Assistant module.")
+    st.error(
+        "A required assistant component could not be loaded. Check application logs."
+    )
     st.stop()
 
 
@@ -203,7 +229,7 @@ st.markdown(
         margin: .4rem 0;
     }
 
-    .ss-result-confidence {
+    .ss-result-score {
         color: var(--ss-muted);
         font-size: 1.05rem;
         font-weight: 700;
@@ -280,7 +306,7 @@ def result_card(prediction, confidence):
         <div class="ss-result">
             <div class="ss-card-label">Detection Result</div>
             <div class="ss-result-label">{icon} {prediction}</div>
-            <div class="ss-result-confidence">{confidence:.2f}% Confidence</div>
+            <div class="ss-result-score">Uncalibrated model score: {confidence:.2f}%</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -289,6 +315,8 @@ def result_card(prediction, confidence):
 
 def format_prediction(probability):
     probability = float(probability)
+    if not np.isfinite(probability) or not 0.0 <= probability <= 1.0:
+        raise ValueError("The model returned an invalid probability.")
     if probability >= 0.5:
         return "FAKE", probability * 100
     return "REAL", (1.0 - probability) * 100
@@ -322,41 +350,6 @@ def generate_ai_explanation(
 
     return explanation, result
 
-
-def preprocess_image(image_bytes, detector):
-    image_array = np.frombuffer(image_bytes, dtype=np.uint8)
-    image = cv2.imdecode(image_array, cv2.IMREAD_COLOR)
-
-    if image is None:
-        raise ValueError("The uploaded image could not be read.")
-
-    height, width = image.shape[:2]
-
-    # Preserve Phase 5 input distribution for already processed images.
-    if height == 128 and width == 128:
-        face = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        face = face.astype(np.float32) / 255.0
-        return np.expand_dims(face, axis=0), face
-
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    faces = detector.detectMultiScale(
-        gray,
-        scaleFactor=1.05,
-        minNeighbors=3,
-        minSize=(20, 20),
-    )
-
-    if len(faces) == 0:
-        return None, None
-
-    largest_face = max(faces, key=lambda face: face[2] * face[3])
-    x, y, w, h = largest_face
-    face = image[y:y + h, x:x + w]
-    face = cv2.resize(face, (128, 128))
-    face = cv2.cvtColor(face, cv2.COLOR_BGR2RGB)
-    face = face.astype(np.float32) / 255.0
-
-    return np.expand_dims(face, axis=0), face
 
 
 def build_detection_result(
@@ -394,16 +387,22 @@ def build_detection_result(
 
 @st.cache_resource
 def load_basic_cnn():
-    if not os.path.exists(BASIC_CNN_PATH):
-        raise FileNotFoundError(BASIC_CNN_PATH)
-    return tf.keras.models.load_model(BASIC_CNN_PATH)
+    return load_model_artifact(
+        BASIC_CNN_PATH,
+        (None, 128, 128, 3),
+        (None, 1),
+        tf.keras.models.load_model,
+    )
 
 
 @st.cache_resource
 def load_cnn3d():
-    if not os.path.exists(CNN3D_PATH):
-        raise FileNotFoundError(CNN3D_PATH)
-    return tf.keras.models.load_model(CNN3D_PATH)
+    return load_model_artifact(
+        CNN3D_PATH,
+        (None, 16, 128, 128, 3),
+        (None, 1),
+        tf.keras.models.load_model,
+    )
 
 
 @st.cache_resource
@@ -427,10 +426,9 @@ try:
         cnn3d = load_cnn3d()
         face_detector = get_face_detector()
         analyzer, report_generator, combined_report_generator, risk_assessment = load_ai_modules()
-except Exception as error:
+except Exception:
+    logger.exception("STREESHIELD initialization failed.")
     st.error("STREESHIELD could not initialize.")
-    with st.expander("Technical details"):
-        st.code(str(error))
     st.stop()
 
 
@@ -496,13 +494,38 @@ with detection_tab:
 
     with image_tab:
         st.write("Upload a clear image containing a visible face.")
+        st.warning(
+            "The active image model's prior test metrics are exploratory, not "
+            "independent. A separate leakage-aware candidate scored 68.09% "
+            "accuracy in one evaluation of the preserved test split, but "
+            "source/identity independence is unproven and the split has prior "
+            "historical use. The candidate was not promoted. Treat this "
+            "prediction as experimental."
+        )
 
         image_key = f"image_upload_{st.session_state.reset_counter}"
         uploaded_image = st.file_uploader(
             "Upload image",
             type=["jpg", "jpeg", "png"],
             key=image_key,
+            max_upload_size=MAX_IMAGE_UPLOAD_BYTES // (1024 * 1024),
         )
+
+        if uploaded_image is not None:
+            try:
+                validate_upload_size(
+                    uploaded_image,
+                    MAX_IMAGE_UPLOAD_BYTES,
+                    "Image",
+                )
+                validate_upload_extension(
+                    uploaded_image,
+                    ALLOWED_IMAGE_SUFFIXES,
+                    "Image",
+                )
+            except ValueError as error:
+                st.warning(str(error))
+                uploaded_image = None
 
         if uploaded_image is not None:
             preview, details = st.columns([1.35, 0.65])
@@ -598,10 +621,9 @@ with detection_tab:
                     progress.progress(100, text="Image analysis complete ✓")
                     result_card(prediction, confidence)
 
-            except Exception as error:
-                st.error("Image detection failed.")
-                with st.expander("Technical details"):
-                    st.code(str(error))
+            except Exception:
+                logger.exception("Image detection failed.")
+                st.error("Image detection failed. Check the file and try again.")
 
     # --------------------------------------------------------
     # VIDEO
@@ -611,41 +633,60 @@ with detection_tab:
         st.write(
             "Upload a video. STREESHIELD extracts a 16-frame face sequence and uses the 3D CNN."
         )
+        st.warning(
+            "The 3D CNN is still experimental: its current held-out test run "
+            "predicted every sequence as FAKE, with probabilities near 0.5. "
+            "A compact retraining candidate also reached only 50% validation "
+            "accuracy and was not promoted. Treat video results as unreliable."
+        )
 
         video_key = f"video_upload_{st.session_state.reset_counter}"
         uploaded_video = st.file_uploader(
             "Upload video",
             type=["mp4", "avi", "mov", "mkv"],
             key=video_key,
+            max_upload_size=MAX_VIDEO_UPLOAD_BYTES // (1024 * 1024),
         )
 
         if uploaded_video is not None:
-            st.video(uploaded_video)
+            try:
+                validate_upload_size(
+                    uploaded_video,
+                    MAX_VIDEO_UPLOAD_BYTES,
+                    "Video",
+                )
+                validate_upload_extension(
+                    uploaded_video,
+                    ALLOWED_VIDEO_SUFFIXES,
+                    "Video",
+                )
+            except ValueError as error:
+                st.warning(str(error))
+                uploaded_video = None
 
-            temp_video_path = os.path.join(
-                APP_DIR,
-                "temp_uploaded_video_professional.mp4",
-            )
+        if uploaded_video is not None:
+            st.video(uploaded_video)
 
             try:
                 progress = st.progress(0, text="Starting video analysis...")
 
                 progress.progress(15, text="Preparing video...")
-                with open(temp_video_path, "wb") as file:
-                    file.write(uploaded_video.getbuffer())
-
-                progress.progress(35, text="Extracting frames and detecting faces...")
-                sequence, metadata = process_video(
-                    temp_video_path,
-                    face_detector,
-                )
+                with temporary_uploaded_video(uploaded_video) as temp_video_path:
+                    progress.progress(
+                        35,
+                        text="Extracting frames and detecting faces...",
+                    )
+                    sequence, metadata = process_video(
+                        temp_video_path,
+                        face_detector,
+                    )
 
                 progress.progress(52, text="Building 16-frame sequence...")
                 video_input = np.expand_dims(sequence, axis=0)
 
                 expected_shape = (1, 16, 128, 128, 3)
                 if video_input.shape != expected_shape:
-                    raise ValueError(
+                    raise RuntimeError(
                         f"Unexpected video input shape: {video_input.shape}; "
                         f"expected {expected_shape}"
                     )
@@ -712,16 +753,9 @@ with detection_tab:
 
             except ValueError as error:
                 st.warning(str(error))
-            except Exception as error:
+            except Exception:
+                logger.exception("Video detection failed.")
                 st.error("Video detection failed.")
-                with st.expander("Technical details"):
-                    st.code(str(error))
-            finally:
-                if os.path.exists(temp_video_path):
-                    try:
-                        os.remove(temp_video_path)
-                    except OSError:
-                        pass
 
 
 # ============================================================
@@ -740,15 +774,15 @@ with analysis_tab:
         with a1:
             info_card("Prediction", current["prediction"])
         with a2:
-            info_card("Confidence", f"{current['confidence']:.2f}%")
+            info_card("Model score (uncalibrated)", f"{current['confidence']:.2f}%")
         with a3:
-            info_card("Risk", current["risk"])
+            info_card("Rule-based flag", current["risk"])
         with a4:
             info_card("Model", current["model"])
 
         st.progress(
             min(max(current["confidence"] / 100, 0.0), 1.0),
-            text=f"Model confidence: {current['confidence']:.2f}%",
+            text=f"Uncalibrated model score: {current['confidence']:.2f}%",
         )
 
         st.markdown("### AI Interpretation")
@@ -756,14 +790,14 @@ with analysis_tab:
 
         analysis_result = current["analysis_result"]
 
-        st.markdown("### Confidence Interpretation")
-        st.write(analysis_result.get("confidence_level", "Not available"))
+        st.markdown("### Score calibration")
+        st.write(analysis_result.get("score_note", "Uncalibrated model score."))
 
         st.markdown("### Possible Indicators")
         for indicator in analysis_result.get("possible_indicators", []):
             st.write(f"✓ {indicator}")
 
-        st.markdown("### Risk Assessment")
+        st.markdown("### Rule-based indicator")
         if current["risk"] == "HIGH":
             st.error(current["risk_description"])
         elif current["risk"] == "MEDIUM":
@@ -784,14 +818,14 @@ with analysis_tab:
 with assistant_tab:
     st.subheader("🧠 STREESHIELD AI Assistant")
     st.caption(
-        "Ask about your detection result, deepfakes, CNN, 3D CNN, OpenCV, confidence, or STREESHIELD."
+        "Ask about your detection result, deepfakes, CNN, 3D CNN, OpenCV, model scores, or STREESHIELD."
     )
 
     current = st.session_state.last_detection
     if current is not None:
         st.info(
             f"Current detection: {current['prediction']} • "
-            f"{current['confidence']:.2f}% confidence • "
+            f"uncalibrated score {current['confidence']:.2f}% • "
             f"{current['model']} • {current['media_type']}"
         )
 
@@ -802,11 +836,11 @@ with assistant_tab:
     with q2:
         st.button("Why was it classified this way?", width="stretch", disabled=True)
     with q3:
-        st.button("What does confidence mean?", width="stretch", disabled=True)
+        st.button("What does the model score mean?", width="stretch", disabled=True)
     with q4:
         st.button("How does 3D CNN work?", width="stretch", disabled=True)
 
-    render_chat()
+    render_chat(detection_context=current)
 
 
 # ============================================================
@@ -829,10 +863,10 @@ with report_tab:
         with r3:
             info_card("Prediction", current["prediction"])
         with r4:
-            info_card("Risk", current["risk"])
+            info_card("Rule-based flag", current["risk"])
 
-        st.markdown("### Confidence")
-        st.metric("Detection Confidence", f"{current['confidence']:.2f}%")
+        st.markdown("### Model score")
+        st.metric("Uncalibrated top-class score", f"{current['confidence']:.2f}%")
 
         st.markdown("### AI Interpretation")
         st.write(current["ai_explanation"])
@@ -890,8 +924,9 @@ with report_tab:
                     width="stretch",
                     key="combined_report_download",
                 )
-            except Exception as error:
-                st.warning(f"Combined report could not be generated: {error}")
+            except Exception:
+                logger.exception("Combined report generation failed.")
+                st.warning("Combined report could not be generated.")
 
 
 # ============================================================
@@ -929,19 +964,48 @@ with about_tab:
             st.write(f"**{name}**")
             st.caption(detail)
 
-    st.markdown("### Current Baseline Results")
+    st.markdown("### Historical exploratory metrics")
     st.dataframe(
         {
-            "Metric": ["Accuracy", "Precision", "Recall", "F1-score", "ROC-AUC"],
-            "Basic CNN": ["67.34%", "69.44%", "62.50%", "65.79%", "74.07%"],
-            "3D CNN": ["50.00%", "50.00%", "100.00%", "66.67%", "47.00%"],
+            "Metric": [
+                "Accuracy",
+                "Precision",
+                "Recall",
+                "F1-score",
+                "Macro F1-score",
+                "ROC-AUC",
+            ],
+            "Basic CNN": [
+                "68.34%",
+                "66.09%",
+                "76.00%",
+                "70.70%",
+                "68.14%",
+                "74.27%",
+            ],
+            "3D CNN": [
+                "50.00%",
+                "50.00%",
+                "100.00%",
+                "66.67%",
+                "33.33%",
+                "47.00%",
+            ],
         },
         hide_index=True,
         width="stretch",
     )
+    st.caption(
+        "Precision, recall, and F1-score are for FAKE at the fixed 0.5 "
+        "threshold; macro F1 averages REAL and FAKE. The image result is not "
+        "independent because a confirmed near-duplicate crossed train/test; "
+        "the leakage-aware candidates have validation-only results and were "
+        "not promoted."
+    )
 
     st.warning(
         "The current 3D CNN is a weak baseline and predicted all test video sequences as FAKE. "
+        "A compact retraining candidate stayed at 50% validation accuracy and was not promoted. "
         "Its 100% recall should therefore not be interpreted as superior overall performance."
     )
 

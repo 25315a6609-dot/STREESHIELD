@@ -50,7 +50,7 @@ class STREESHIELDAnalyzer:
             "REAL" or "FAKE"
 
         confidence : float
-            Confidence percentage, 0-100
+            Uncalibrated top-class model score, 0-100
 
         media_type : str
             "Image" or "Video"
@@ -88,17 +88,15 @@ class STREESHIELDAnalyzer:
         if not 0 <= confidence <= 100:
 
             raise ValueError(
-                "Confidence must be between 0 and 100."
+                "Model score must be between 0 and 100."
             )
 
         # ----------------------------------------------
-        # INTERPRET CONFIDENCE
+        # SCORE CALIBRATION NOTE
         # ----------------------------------------------
 
-        confidence_level = (
-            self.interpret_confidence(
-                confidence
-            )
+        score_note = (
+            "Uncalibrated model score; not a probability of correctness."
         )
 
         # ----------------------------------------------
@@ -110,7 +108,8 @@ class STREESHIELDAnalyzer:
             explanation = (
                 f"The {model_name} classified the "
                 f"uploaded {media_type.lower()} as FAKE "
-                f"with {confidence:.2f}% confidence."
+                f"with an uncalibrated top-class score of "
+                f"{confidence:.2f}%."
             )
 
         else:
@@ -118,7 +117,8 @@ class STREESHIELDAnalyzer:
             explanation = (
                 f"The {model_name} classified the "
                 f"uploaded {media_type.lower()} as REAL "
-                f"with {confidence:.2f}% confidence."
+                f"with an uncalibrated top-class score of "
+                f"{confidence:.2f}%."
             )
 
         # ----------------------------------------------
@@ -156,43 +156,15 @@ class STREESHIELDAnalyzer:
             "media_type": media_type,
             "prediction": prediction,
             "confidence": confidence,
-            "confidence_level": confidence_level,
+            "score_note": score_note,
             "explanation": explanation,
             "interpretation": interpretation,
             "possible_indicators": indicators
         }
 
     # ==================================================
-    # CONFIDENCE INTERPRETATION
+    # SCORE NOTE
     # ==================================================
-
-    def interpret_confidence(
-        self,
-        confidence
-    ):
-        """
-        Convert numerical confidence into
-        a simple interpretation.
-
-        This is an interpretation layer, not
-        a calibrated probability guarantee.
-        """
-
-        confidence = float(
-            confidence
-        )
-
-        if confidence >= 80:
-
-            return "High"
-
-        elif confidence >= 60:
-
-            return "Moderate"
-
-        else:
-
-            return "Low"
 
     # ==================================================
     # POSSIBLE INDICATORS

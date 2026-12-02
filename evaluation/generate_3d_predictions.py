@@ -8,13 +8,33 @@ import tensorflow as tf
 # PATHS
 # ==================================================
 
-MODEL_PATH = r"E:\streesheild\models\trained_3d_cnn.keras"
-
-DATASET_PATH = r"D:\STREESHIELD_VideoDataset\split_sequences"
-
-OUTPUT_PATH = (
-    r"E:\streesheild\evaluation\test_3d_predictions.csv"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.getenv(
+    "STREESHIELD_3D_MODEL",
+    os.path.join(PROJECT_ROOT, "models", "trained_3d_cnn.keras"),
 )
+DATASET_PATH = os.getenv("STREESHIELD_3D_EVALUATION_DATASET")
+if not DATASET_PATH:
+    raise RuntimeError(
+        "Set STREESHIELD_3D_EVALUATION_DATASET to a fresh source-independent "
+        "dataset root. The previously used test split is not eligible for "
+        "another final evaluation."
+    )
+OUTPUT_PATH = os.getenv(
+    "STREESHIELD_3D_PREDICTIONS",
+    os.path.join(
+        PROJECT_ROOT,
+        "evaluation",
+        "independent_3d_test_predictions.csv",
+    ),
+)
+if (
+    os.path.exists(OUTPUT_PATH)
+    and not os.getenv("STREESHIELD_3D_PREDICTIONS")
+):
+    raise FileExistsError(
+        f"Refusing to overwrite existing predictions: {OUTPUT_PATH}"
+    )
 
 
 # ==================================================

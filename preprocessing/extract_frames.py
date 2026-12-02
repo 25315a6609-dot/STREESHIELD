@@ -14,7 +14,7 @@ OUTPUT_PATH = r"D:\STREESHIELD_VideoDataset\frames"
 # SETTINGS
 # --------------------------------------------------
 
-FRAME_INTERVAL = 20
+from video_preprocessing import FRAME_INTERVAL
 
 classes = ["real", "fake"]
 

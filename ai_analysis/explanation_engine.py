@@ -15,7 +15,7 @@ class AIExplanationEngine:
 
 
     # ==================================================
-    # CONFIDENCE INTERPRETATION
+    # SCORE CALIBRATION NOTE
     # ==================================================
 
     def confidence_interpretation(
@@ -23,30 +23,11 @@ class AIExplanationEngine:
         confidence
     ):
 
-        confidence = float(
-            confidence
+        _ = float(confidence)
+        return (
+            "The top-class model score is uncalibrated and is not "
+            "the probability that this prediction is correct."
         )
-
-        if confidence >= 80:
-
-            return (
-                "The model is highly confident in "
-                "this prediction."
-            )
-
-        elif confidence >= 60:
-
-            return (
-                "The model has moderate confidence "
-                "in this prediction."
-            )
-
-        else:
-
-            return (
-                "The model has low confidence. "
-                "This result should be interpreted cautiously."
-            )
 
 
     # ==================================================

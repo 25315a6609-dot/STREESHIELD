@@ -1,24 +1,45 @@
+import json
 import os
 import numpy as np
 import tensorflow as tf
 
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score
-)
+from binary_metrics import calculate_binary_metrics
 
 
 # ==================================================
 # PATHS
 # ==================================================
 
-MODEL_PATH = r"E:\streesheild\models\trained_3d_cnn.keras"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-DATASET_PATH = (
-    r"D:\STREESHIELD_VideoDataset\split_sequences"
+MODEL_PATH = os.getenv(
+    "STREESHIELD_3D_MODEL",
+    os.path.join(PROJECT_ROOT, "models", "trained_3d_cnn.keras"),
 )
+
+DATASET_PATH = os.getenv("STREESHIELD_3D_EVALUATION_DATASET")
+if not DATASET_PATH:
+    raise RuntimeError(
+        "Set STREESHIELD_3D_EVALUATION_DATASET to a fresh source-independent "
+        "video dataset root containing test/real and test/fake. The current "
+        "small test split must not be reused for final evaluation."
+    )
+
+OUTPUT_PATH = os.getenv(
+    "STREESHIELD_3D_METRICS",
+    os.path.join(
+        PROJECT_ROOT,
+        "evaluation",
+        "independent_3d_test_metrics.json",
+    ),
+)
+if (
+    os.path.exists(OUTPUT_PATH)
+    and not os.getenv("STREESHIELD_3D_METRICS")
+):
+    raise FileExistsError(
+        f"Refusing to overwrite existing test metrics: {OUTPUT_PATH}"
+    )
 
 
 # ==================================================
@@ -28,6 +49,7 @@ DATASET_PATH = (
 INPUT_SHAPE = (16, 128, 128, 3)
 
 BATCH_SIZE = 2
+THRESHOLD = 0.5
 
 
 # ==================================================
@@ -43,6 +65,7 @@ def load_test_data():
 
     sequences = []
     labels = []
+    filenames = []
 
     # REAL = 0
     # FAKE = 1
@@ -114,6 +137,13 @@ def load_test_data():
                 )
 
                 labels.append(label)
+                filenames.append(
+                    os.path.join(
+                        class_name,
+                        video_name,
+                        sequence_file,
+                    )
+                )
 
     X_test = np.asarray(
         sequences,
@@ -125,7 +155,12 @@ def load_test_data():
         dtype=np.int32
     )
 
-    return X_test, y_test
+    if not len(y_test):
+        raise ValueError(
+            f"No test sequences found under: {test_path}"
+        )
+
+    return X_test, y_test, filenames
 
 
 # ==================================================
@@ -163,7 +198,7 @@ print(
 # LOAD TEST DATA
 # ==================================================
 
-X_test, y_test = load_test_data()
+X_test, y_test, test_filenames = load_test_data()
 
 print("\n========================================")
 print("          TEST DATASET")
@@ -222,7 +257,7 @@ probabilities = model.predict(
 # < 0.5  = REAL
 
 predicted_labels = (
-    probabilities >= 0.5
+    probabilities >= THRESHOLD
 ).astype(np.int32)
 
 
@@ -230,28 +265,18 @@ predicted_labels = (
 # CALCULATE METRICS
 # ==================================================
 
-accuracy = accuracy_score(
-    y_test,
-    predicted_labels
-)
-
-precision = precision_score(
+sequence_metrics = calculate_binary_metrics(
     y_test,
     predicted_labels,
-    zero_division=0
+    probabilities,
 )
 
-recall = recall_score(
-    y_test,
-    predicted_labels,
-    zero_division=0
-)
-
-f1 = f1_score(
-    y_test,
-    predicted_labels,
-    zero_division=0
-)
+accuracy = sequence_metrics["accuracy"]
+precision = sequence_metrics["precision"]
+recall = sequence_metrics["recall"]
+f1 = sequence_metrics["f1_score"]
+roc_auc = sequence_metrics["roc_auc"]
+matrix = sequence_metrics["confusion_matrix"]
 
 
 # ==================================================
@@ -291,4 +316,114 @@ print(
     f"({f1 * 100:.2f}%)"
 )
 
+print(
+    "ROC-AUC       :",
+    (
+        f"{roc_auc:.4f}"
+        if roc_auc is not None
+        else sequence_metrics["roc_auc_status"]
+    ),
+)
+
+print(
+    f"Confusion matrix:\n{matrix}"
+)
+
 print("========================================")
+
+
+# Aggregate repeated sequences from the same test video.
+video_probabilities = {}
+video_labels = {}
+
+for filename, actual, probability in zip(
+    test_filenames,
+    y_test,
+    probabilities,
+):
+    parts = filename.replace("\\", "/").split("/")
+    video_key = "/".join(parts[:2])
+    video_probabilities.setdefault(video_key, []).append(float(probability))
+    video_labels[video_key] = int(actual)
+
+video_actual = []
+video_predicted = []
+video_scores = []
+
+for video_key in sorted(video_probabilities):
+    mean_probability = float(
+        np.mean(video_probabilities[video_key])
+    )
+    video_actual.append(video_labels[video_key])
+    video_predicted.append(
+        int(mean_probability >= THRESHOLD)
+    )
+    video_scores.append(mean_probability)
+
+video_metrics = calculate_binary_metrics(
+    video_actual,
+    video_predicted,
+    video_scores,
+)
+
+video_metrics["test_videos"] = len(video_actual)
+video_metrics["aggregation_unit"] = (
+    "class/video folder; source-pair dependence is not removed"
+)
+video_metrics["video_probabilities"] = {
+    key: {
+        "mean_probability": float(np.mean(values)),
+        "sequence_count": len(values),
+        "label": int(video_labels[key]),
+    }
+    for key, values in sorted(video_probabilities.items())
+}
+
+metrics = {
+    "model_path": MODEL_PATH,
+    "dataset_path": DATASET_PATH,
+    "test_sequences": int(len(y_test)),
+    "class_counts": {
+        "real": int(np.sum(y_test == 0)),
+        "fake": int(np.sum(y_test == 1)),
+    },
+    "sequence_level": {
+        "test_loss": float(test_loss),
+        **sequence_metrics,
+        "probability_min": float(probabilities.min()),
+        "probability_max": float(probabilities.max()),
+        "probability_mean": float(probabilities.mean()),
+    },
+    "video_level": video_metrics,
+    "threshold": THRESHOLD,
+    "threshold_selection": "fixed default; not tuned on the test set",
+}
+
+os.makedirs(
+    os.path.dirname(OUTPUT_PATH),
+    exist_ok=True,
+)
+
+with open(
+    OUTPUT_PATH,
+    "w",
+    encoding="utf-8",
+) as file:
+    json.dump(metrics, file, indent=4)
+
+print(
+    "\nTest videos:",
+    video_metrics["test_videos"],
+)
+print(
+    "Video-level accuracy:",
+    f"{video_metrics['accuracy']:.4f}",
+)
+print(
+    "Video-level macro F1:",
+    f"{video_metrics['macro_average']['f1_score']:.4f}",
+)
+print(
+    "Metrics saved to:",
+    OUTPUT_PATH,
+)

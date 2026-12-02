@@ -1,16 +1,26 @@
 import os
+import sys
+
 import cv2
 import numpy as np
 
+PROJECT_ROOT = os.path.dirname(
+    os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__))
+    )
+)
+PROJECT_PREPROCESSING_DIR = os.path.join(PROJECT_ROOT, "preprocessing")
+if PROJECT_PREPROCESSING_DIR not in sys.path:
+    sys.path.insert(0, PROJECT_PREPROCESSING_DIR)
 
-# ==================================================
-# SETTINGS
-# ==================================================
-
-FRAME_INTERVAL = 20
-SEQUENCE_LENGTH = 16
-IMAGE_SIZE = (128, 128)
-
+from video_preprocessing import (
+    FRAME_INTERVAL,
+    IMAGE_SIZE,
+    MAX_VIDEO_FRAMES_TO_SCAN,
+    SEQUENCE_LENGTH,
+    extract_largest_face,
+    normalize_bgr_face,
+)
 
 # ==================================================
 # LOAD FACE DETECTOR
@@ -36,62 +46,6 @@ def load_face_detector():
 
 
 # ==================================================
-# PROCESS ONE FRAME
-# ==================================================
-
-def extract_face(
-    frame,
-    detector
-):
-
-    gray = cv2.cvtColor(
-        frame,
-        cv2.COLOR_BGR2GRAY
-    )
-
-    faces = detector.detectMultiScale(
-        gray,
-        scaleFactor=1.05,
-        minNeighbors=3,
-        minSize=(20, 20)
-    )
-
-    if len(faces) == 0:
-        return None
-
-    # Select largest face
-    largest_face = max(
-        faces,
-        key=lambda face:
-        face[2] * face[3]
-    )
-
-    x, y, w, h = largest_face
-
-    face = frame[
-        y:y + h,
-        x:x + w
-    ]
-
-    face = cv2.resize(
-        face,
-        IMAGE_SIZE
-    )
-
-    face = cv2.cvtColor(
-        face,
-        cv2.COLOR_BGR2RGB
-    )
-
-    face = (
-        face.astype(np.float32)
-        / 255.0
-    )
-
-    return face
-
-
-# ==================================================
 # PROCESS VIDEO
 # ==================================================
 
@@ -106,10 +60,6 @@ def process_video(
             f"Video not found:\n{video_path}"
         )
 
-
-    # ==================================================
-    # GET VIDEO INFORMATION
-    # ==================================================
 
     capture = cv2.VideoCapture(
         video_path
@@ -131,141 +81,48 @@ def process_video(
         cv2.CAP_PROP_FPS
     )
 
-    capture.release()
-
-
-    # ==================================================
-    # FIRST PASS
-    # NORMAL INTERVAL = 20
-    # ==================================================
-
     processed_faces = []
-
     sampled_frames = 0
-    faces_found = 0
-
-
-    capture = cv2.VideoCapture(
-        video_path
-    )
-
     frame_number = 0
 
-    while True:
-
-        success, frame = capture.read()
-
-        if not success:
-            break
-
-        if frame_number % FRAME_INTERVAL == 0:
-
-            sampled_frames += 1
-
-            face = extract_face(
-                frame,
-                face_detector
-            )
-
-            if face is not None:
-
-                faces_found += 1
-
-                processed_faces.append(
-                    face
-                )
-
-                if len(processed_faces) >= SEQUENCE_LENGTH:
-                    break
-
-        frame_number += 1
-
-    capture.release()
-
-
-    # ==================================================
-    # SECOND PASS
-    # FALLBACK TO DENSE SAMPLING
-    #
-    # Only used when interval-20 sampling
-    # does not provide 16 face frames.
-    # ==================================================
-
-    fallback_used = False
-    fallback_sampled_frames = 0
-    fallback_faces_found = 0
-
-
-    if len(processed_faces) < SEQUENCE_LENGTH:
-
-        fallback_used = True
-
-        capture = cv2.VideoCapture(
-            video_path
-        )
-
-        processed_faces = []
-
-        frame_number = 0
-
-
-        while True:
-
+    try:
+        while (
+            frame_number < MAX_VIDEO_FRAMES_TO_SCAN
+            and len(processed_faces) < SEQUENCE_LENGTH
+        ):
             success, frame = capture.read()
-
             if not success:
                 break
 
-            fallback_sampled_frames += 1
-
-            face = extract_face(
-                frame,
-                face_detector
-            )
-
-            if face is not None:
-
-                fallback_faces_found += 1
-
-                processed_faces.append(
-                    face
-                )
-
-                if len(processed_faces) >= SEQUENCE_LENGTH:
-                    break
-
+            if frame_number % FRAME_INTERVAL == 0:
+                sampled_frames += 1
+                face = extract_largest_face(frame, face_detector)
+                if face is not None:
+                    processed_faces.append(normalize_bgr_face(face))
             frame_number += 1
 
+    finally:
         capture.release()
 
-
-    # ==================================================
-    # VERIFY
-    # ==================================================
-
     if len(processed_faces) < SEQUENCE_LENGTH:
-
+        limit_note = (
+            f" within the first {MAX_VIDEO_FRAMES_TO_SCAN} video frames"
+            if frame_number >= MAX_VIDEO_FRAMES_TO_SCAN
+            else ""
+        )
         raise ValueError(
-            "Not enough face frames for prediction.\n"
+            "Not enough interval-20 face frames for prediction"
+            f"{limit_note}.\n"
             f"Total video frames: {total_frames}\n"
             f"Interval-20 sampled: {sampled_frames}\n"
-            f"Interval-20 faces: {faces_found}\n"
-            f"Fallback frames scanned: {fallback_sampled_frames}\n"
-            f"Fallback faces found: {fallback_faces_found}\n"
             f"Usable face frames: {len(processed_faces)}\n"
             f"Required: {SEQUENCE_LENGTH}"
         )
 
-
-    # ==================================================
-    # CREATE SEQUENCE
-    # ==================================================
-
     sequence = np.array(
-        processed_faces[:SEQUENCE_LENGTH],
+        processed_faces,
         dtype=np.float32
     )
-
 
     expected_shape = (
         SEQUENCE_LENGTH,
@@ -282,37 +139,17 @@ def process_video(
             f"{sequence.shape}"
         )
 
-
-    # ==================================================
-    # METADATA
-    # ==================================================
-
     metadata = {
-
         "total_video_frames":
             total_frames,
-
         "fps":
             fps,
-
         "sampled_frames":
             sampled_frames,
-
         "faces_detected":
-            faces_found,
-
-        "fallback_used":
-            fallback_used,
-
-        "fallback_frames_scanned":
-            fallback_sampled_frames,
-
-        "fallback_faces_detected":
-            fallback_faces_found,
-
+            len(processed_faces),
         "usable_face_frames":
             len(processed_faces),
-
         "sequence_shape":
             sequence.shape
     }

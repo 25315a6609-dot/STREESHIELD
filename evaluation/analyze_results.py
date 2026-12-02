@@ -2,15 +2,15 @@ import os
 
 
 # ==================================================
-# VERIFIED RESULTS
+# HISTORICAL EXPLORATORY RESULTS
 # ==================================================
 
 basic = {
-    "accuracy": 0.6734,
-    "precision": 0.6944,
-    "recall": 0.6250,
-    "f1": 0.6579,
-    "roc_auc": 0.7407
+    "accuracy": 0.6834,
+    "precision": 0.6609,
+    "recall": 0.7600,
+    "f1": 0.7070,
+    "roc_auc": 0.7427
 }
 
 cnn3d = {
@@ -63,17 +63,7 @@ for metric in basic:
 # DETERMINE OVERALL MODEL
 # ==================================================
 
-if basic_wins > cnn3d_wins:
-
-    overall_winner = "Basic CNN"
-
-elif cnn3d_wins > basic_wins:
-
-    overall_winner = "3D CNN"
-
-else:
-
-    overall_winner = "Tie"
+overall_winner = "None; independent validity has not been established"
 
 
 # ==================================================
@@ -153,7 +143,7 @@ print(
 # METRIC WINNERS
 # ==================================================
 
-print("\n========== METRIC COMPARISON ==========")
+print("\n========== HISTORICAL METRIC COMPARISON ==========")
 
 metrics = [
     ("Accuracy", "accuracy"),
@@ -177,16 +167,14 @@ for display_name, metric in metrics:
 
         winner = "Tie"
 
-    print(
-        f"{display_name:10s}: {winner}"
-    )
+    print(f"{display_name:10s}: {winner} (historical only)")
 
 
 # ==================================================
 # OVERALL WINNER
 # ==================================================
 
-print("\n========== OVERALL RESULT ==========")
+print("\n========== VALIDITY ==========")
 
 print(
     "Basic CNN metric wins :",
@@ -199,8 +187,16 @@ print(
 )
 
 print(
-    "Overall baseline winner:",
+    "Overall model winner:",
     overall_winner
+)
+print(
+    "The image result is not independent because confirmed near-duplicates "
+    "crossed train/validation/test."
+)
+print(
+    "The 3D CNN predicted all 20 test sequences as FAKE on a small test set "
+    "with unproven source independence."
 )
 
 
@@ -217,15 +213,15 @@ print(
 )
 
 print(
-    "- Its precision is 69.44%, meaning many predicted FAKE samples are correct."
+    "- Its historical precision is 66.09%; the test split is not independent."
 )
 
 print(
-    "- Its recall is 62.50%, so it misses some actual FAKE samples."
+    "- Its historical recall is 76.00%; this does not establish performance on independent data."
 )
 
 print(
-    "- Its ROC-AUC of 74.07% indicates useful discrimination between the classes."
+    "- Its historical ROC-AUC is 74.27%; this does not establish independent ranking performance."
 )
 
 
@@ -261,11 +257,11 @@ print("\n========== STRENGTHS ==========")
 print("\nBasic CNN strengths:")
 
 print(
-    "- Better overall baseline performance."
+    "- It produced a higher historical score on the recorded image test; that test is not independent."
 )
 
 print(
-    "- Higher accuracy, precision, and ROC-AUC."
+    "- No reliable performance advantage has been established."
 )
 
 print(
@@ -288,7 +284,7 @@ print(
 )
 
 print(
-    "- Achieved 100% recall on this particular test set."
+    "- Its historical 100% recall reflects its all-FAKE predictions and is not evidence of reliability."
 )
 
 
@@ -328,7 +324,7 @@ print(
 )
 
 print(
-    "- Therefore the comparison is useful as a baseline but is not a perfectly controlled apples-to-apples experiment."
+    "- Its source independence is unproven, and it cannot be fairly compared with the contaminated image test."
 )
 
 
@@ -339,9 +335,9 @@ print(
 print("\n========== INTERPRETATION ==========")
 
 print(
-    "The Basic CNN performed better in this experiment primarily because "
-    "it was trained/evaluated with substantially more image-level examples "
-    "than the 3D CNN had video-sequence examples."
+    "The recorded image metrics are higher than some video metrics, but the "
+    "image test is contaminated and the video test is small. No causal "
+    "explanation or overall winner is established."
 )
 
 print(
@@ -364,9 +360,11 @@ OUTPUT_PATH = (
 )
 
 analysis_text = f"""
-PHASE 8G — RESULTS ANALYSIS
+PHASE 8G — HISTORICAL EXPLORATORY ANALYSIS
 
-Overall baseline winner: {overall_winner}
+Overall validated winner: None
+Validity: historical metrics only; image near-duplicate leakage confirmed;
+video sample is small and source independence is unproven.
 
 Basic CNN:
 Accuracy: {basic['accuracy'] * 100:.2f}%
@@ -385,9 +383,8 @@ ROC-AUC: {cnn3d['roc_auc'] * 100:.2f}%
 Basic CNN metric wins: {basic_wins}
 3D CNN metric wins: {cnn3d_wins}
 
-The Basic CNN is the stronger baseline in this experiment.
-The 3D CNN has temporal modeling capability but generalized poorly
-on the small video-sequence test set.
+No independent model comparison is valid from these results. The historical
+3D CNN evaluation predicted all test sequences as FAKE.
 """
 
 with open(

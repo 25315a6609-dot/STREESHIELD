@@ -7,9 +7,38 @@ import tensorflow as tf
 # PATHS
 # --------------------------------------------------
 
-MODEL_PATH = r"E:\streesheild\models\trained_basic_cnn.keras"
-DATASET_PATH = r"D:\STREESHIELD_Dataset\processed\test"
-OUTPUT_PATH = r"E:\streesheild\evaluation\test_predictions.csv"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.getenv(
+    "STREESHIELD_IMAGE_OUTPUT_MODEL",
+    os.path.join(
+        PROJECT_ROOT,
+        "models",
+        "basic_cnn_leakage_aware_candidate.keras",
+    ),
+)
+DATASET_PATH = os.getenv("STREESHIELD_IMAGE_EVALUATION_DATASET")
+if not DATASET_PATH:
+    raise RuntimeError(
+        "Set STREESHIELD_IMAGE_EVALUATION_DATASET to a fresh independent "
+        "test directory containing real/ and fake/ folders. The previously "
+        "used test split is not eligible for another final evaluation."
+    )
+OUTPUT_PATH = os.getenv(
+    "STREESHIELD_IMAGE_PREDICTIONS",
+    os.path.join(
+        PROJECT_ROOT,
+        "evaluation",
+        "independent_image_test_predictions.csv",
+    ),
+)
+
+if (
+    os.path.exists(OUTPUT_PATH)
+    and not os.getenv("STREESHIELD_IMAGE_PREDICTIONS")
+):
+    raise FileExistsError(
+        f"Refusing to overwrite existing predictions: {OUTPUT_PATH}"
+    )
 
 
 # --------------------------------------------------

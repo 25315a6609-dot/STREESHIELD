@@ -1,0 +1,99 @@
+{
+  "evaluation_status": "validation_only_used_for_checkpoint_selection_not_independent",
+  "dataset_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware",
+  "dataset_manifest_sha256": "65720501d944113ee39030c6cf2310e6fd44c8a047d8c34e120d463e4615703a",
+  "model_path": "E:\\streesheild\\models\\basic_cnn_leakage_aware_candidate.keras",
+  "model_sha256": "26a044909e28972e28489b2667798cb969605ced6664af3ca596354290d8106d",
+  "sample_count": 396,
+  "class_counts": {
+    "real": 196,
+    "fake": 200
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "sample_count": 396,
+    "class_counts": {
+      "real": 196,
+      "fake": 200
+    },
+    "accuracy": 0.7222222222222222,
+    "precision": 0.7445652173913043,
+    "recall": 0.685,
+    "f1_score": 0.7135416666666666,
+    "roc_auc": 0.7921938775510204,
+    "roc_auc_status": "defined",
+    "brier_score": 0.19011311521681368,
+    "expected_calibration_error": 0.056527283273148154,
+    "calibration_bins": [
+      {
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "count": 63,
+        "mean_confidence": 0.5544067569195278,
+        "accuracy": 0.5396825396825397
+      },
+      {
+        "lower_bound": 0.6,
+        "upper_bound": 0.7,
+        "count": 75,
+        "mean_confidence": 0.654712458451589,
+        "accuracy": 0.6133333333333333
+      },
+      {
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "count": 63,
+        "mean_confidence": 0.7534579412331657,
+        "accuracy": 0.6666666666666666
+      },
+      {
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "count": 83,
+        "mean_confidence": 0.8505994798727783,
+        "accuracy": 0.8192771084337349
+      },
+      {
+        "lower_bound": 0.9,
+        "upper_bound": 1.0,
+        "count": 112,
+        "mean_confidence": 0.9489833658860464,
+        "accuracy": 0.8571428571428571
+      }
+    ],
+    "confusion_matrix": [
+      [
+        149,
+        47
+      ],
+      [
+        63,
+        137
+      ]
+    ],
+    "per_class": {
+      "real": {
+        "precision": 0.7028301886792453,
+        "recall": 0.7602040816326531,
+        "f1_score": 0.7303921568627451,
+        "support": 196
+      },
+      "fake": {
+        "precision": 0.7445652173913043,
+        "recall": 0.685,
+        "f1_score": 0.7135416666666666,
+        "support": 200
+      }
+    },
+    "macro_average": {
+      "precision": 0.7236977030352748,
+      "recall": 0.7226020408163265,
+      "f1_score": 0.7219669117647058
+    },
+    "weighted_average": {
+      "precision": 0.7239084860085682,
+      "recall": 0.7222222222222222,
+      "f1_score": 0.7218818082788672
+    }
+  }
+}

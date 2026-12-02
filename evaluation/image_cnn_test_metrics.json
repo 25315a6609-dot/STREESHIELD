@@ -1,0 +1,50 @@
+{
+    "evaluation": "historical exploratory test evaluation; not independent after cross-split near-duplicates were confirmed",
+    "evaluation_status": "exploratory_not_independent",
+    "independent_test_valid": false,
+    "validity_limitations": [
+        "The candidate was trained on processed_corrected, which quarantined only two previously reviewed train/validation groups.",
+        "Later review confirmed additional train/validation and train/test near-duplicate groups whose training-side members remained in training.",
+        "The recorded metrics are descriptive historical results and do not establish independent performance or a reliable improvement."
+    ],
+    "threshold": 0.5,
+    "test_samples": 398,
+    "class_counts": {
+        "real": 198,
+        "fake": 200
+    },
+    "training": {
+        "epochs_run": 14,
+        "best_validation_loss": 0.5870121121406555,
+        "selected_checkpoint_validation_accuracy": 0.6802030205726624,
+        "training_images": 1979,
+        "validation_images": 394,
+        "augmentation": "random horizontal flip on training images only",
+        "split_correction": "two groups handled in the earlier processed_corrected copy; later review found additional leakage groups, so this correction was incomplete"
+    },
+    "baseline": {
+        "accuracy": 0.6734,
+        "precision_fake": 0.6944,
+        "recall_fake": 0.625,
+        "f1_fake": 0.6579,
+        "macro_f1": 0.6727,
+        "roc_auc": 0.7407,
+        "confusion_matrix_real_fake": [
+            [143, 55],
+            [75, 125]
+        ]
+    },
+    "trained_model": {
+        "accuracy": 0.6834,
+        "precision_fake": 0.6609,
+        "recall_fake": 0.76,
+        "f1_fake": 0.707,
+        "macro_f1": 0.6814,
+        "roc_auc": 0.7427,
+        "confusion_matrix_real_fake": [
+            [120, 78],
+            [48, 152]
+        ]
+    },
+    "interpretation": "The candidate's measured 1.00 percentage-point accuracy increase over the saved baseline is exploratory only; the candidate's test set is not independent because reviewed near-duplicates crossed splits."
+}

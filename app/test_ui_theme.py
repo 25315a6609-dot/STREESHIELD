@@ -169,8 +169,8 @@ with ai1:
 with ai2:
 
     render_info_card(
-        "Confidence Level",
-        "Moderate"
+        "Uncalibrated model score",
+        "50.12%"
     )
 
 
@@ -255,7 +255,7 @@ with report_col1:
 
 with report_col2:
 
-    st.write("Confidence")
+    st.write("Model score (uncalibrated)")
     st.write("86.70%")
 
     st.write("Risk")

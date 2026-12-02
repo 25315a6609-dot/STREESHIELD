@@ -1,6 +1,10 @@
 import os
 import cv2
 
+from video_preprocessing import (
+    extract_largest_face,
+)
+
 
 # --------------------------------------------------
 # PATHS
@@ -13,8 +17,6 @@ OUTPUT_PATH = r"D:\STREESHIELD_VideoDataset\processed_frames"
 # --------------------------------------------------
 # SETTINGS
 # --------------------------------------------------
-
-IMAGE_SIZE = (128, 128)
 
 classes = ["real", "fake"]
 
@@ -161,70 +163,13 @@ for class_name in classes:
                 continue
 
 
-            # --------------------------------------------------
-            # GRAYSCALE
-            # --------------------------------------------------
-
-            gray = cv2.cvtColor(
-                image,
-                cv2.COLOR_BGR2GRAY
-            )
-
-
-            # --------------------------------------------------
-            # FACE DETECTION
-            # --------------------------------------------------
-
-            faces = face_detector.detectMultiScale(
-                gray,
-                scaleFactor=1.05,
-                minNeighbors=3,
-                minSize=(20, 20)
-            )
-
-
-            # --------------------------------------------------
-            # NO FACE
-            # --------------------------------------------------
-
-            if len(faces) == 0:
+            face_resized = extract_largest_face(image, face_detector)
+            if face_resized is None:
 
                 no_face += 1
                 video_no_face += 1
 
                 continue
-
-
-            # --------------------------------------------------
-            # SELECT LARGEST FACE
-            # --------------------------------------------------
-
-            largest_face = max(
-                faces,
-                key=lambda face: face[2] * face[3]
-            )
-
-            x, y, w, h = largest_face
-
-
-            # --------------------------------------------------
-            # CROP FACE
-            # --------------------------------------------------
-
-            face = image[
-                y:y + h,
-                x:x + w
-            ]
-
-
-            # --------------------------------------------------
-            # RESIZE
-            # --------------------------------------------------
-
-            face_resized = cv2.resize(
-                face,
-                IMAGE_SIZE
-            )
 
 
             # --------------------------------------------------

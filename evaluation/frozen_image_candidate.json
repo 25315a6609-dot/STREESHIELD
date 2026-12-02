@@ -1,0 +1,27 @@
+{
+  "status": "frozen_for_one_time_preserved_test_evaluation_not_promoted",
+  "frozen_at_utc": "2026-12-02T11:59:00.861345+00:00",
+  "model_path": "models/basic_cnn_leakage_aware_candidate.keras",
+  "model_sha256": "26a044909e28972e28489b2667798cb969605ced6664af3ca596354290d8106d",
+  "dataset_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware",
+  "dataset_manifest_sha256": "65720501d944113ee39030c6cf2310e6fd44c8a047d8c34e120d463e4615703a",
+  "validation_report_path": "evaluation/image_candidate_validation.json",
+  "validation_report_sha256": "8a0c867f98e8891746cb2163d493abf37bfb372cb417f9d3c2b07ee07358c600",
+  "baseline_report_path": "evaluation/image_baseline_validation.json",
+  "baseline_report_sha256": "9a5fe471eb0a082cfd5b5be0eb78391427358a5804731c35b3b166a9ddd248ee",
+  "training_metadata_path": "training/image_leakage_aware_candidate_metadata.json",
+  "training_metadata_sha256": "f415b7691d2718e90964b3e3620d08ba0a5b2af21051ce1ad7faaa265c4cabf7",
+  "selection_rule": "Freeze only if accuracy, macro-F1, and ROC-AUC all exceed the matching no-augmentation baseline on the same validation split.",
+  "validation_comparison": {
+    "threshold": 0.5,
+    "sample_count": 396,
+    "candidate_accuracy": 0.7222222222222222,
+    "baseline_accuracy": 0.6540404040404041,
+    "candidate_macro_f1": 0.7219669117647058,
+    "baseline_macro_f1": 0.653861613551536,
+    "candidate_roc_auc": 0.7921938775510204,
+    "baseline_roc_auc": 0.7215051020408163
+  },
+  "promotion_status": "not_promoted",
+  "source_identity_independence_established": false
+}

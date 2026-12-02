@@ -30,10 +30,10 @@ os.makedirs(
 # ==================================================
 
 basic_metrics = {
-    "Accuracy": 0.6734,
-    "Precision": 0.6944,
-    "Recall": 0.6250,
-    "F1-score": 0.6579
+    "Accuracy": 0.6834,
+    "Precision": 0.6609,
+    "Recall": 0.7600,
+    "F1-score": 0.7070
 }
 
 cnn3d_metrics = {

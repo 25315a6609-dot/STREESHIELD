@@ -1,0 +1,104 @@
+{
+  "policy": {
+    "raw_dataset": "preserve without modification",
+    "validation_membership": "preserve",
+    "test_membership": "preserve exactly",
+    "confirmed_cross_split_image_groups": "quarantine each training-side counterpart; leave non-training members in their original split",
+    "unresolved_cross_split_candidate": "conservatively quarantine its training-side candidate without claiming it is a duplicate",
+    "identity_claims": "visual similarity establishes image-content overlap only, not person identity or source-video provenance"
+  },
+  "source_processed_counts": {
+    "test/fake": 200,
+    "test/real": 198,
+    "train/fake": 997,
+    "train/real": 980,
+    "valid/fake": 200,
+    "valid/real": 196
+  },
+  "active_counts": {
+    "test/fake": 200,
+    "test/real": 198,
+    "train/fake": 992,
+    "train/real": 979,
+    "valid/fake": 200,
+    "valid/real": 196
+  },
+  "counts_including_quarantine": {
+    "quarantine/fake": 5,
+    "quarantine/real": 1,
+    "test/fake": 200,
+    "test/real": 198,
+    "train/fake": 992,
+    "train/real": 979,
+    "valid/fake": 200,
+    "valid/real": 196
+  },
+  "confirmed_groups": [
+    {
+      "group_id": "image-near-duplicate-1",
+      "members": [
+        "train/fake/07YKRRAH71.jpg",
+        "valid/fake/0EHOYJ8U9E.jpg"
+      ],
+      "kind": "confirmed_near_duplicate",
+      "active_split": "valid"
+    },
+    {
+      "group_id": "image-near-duplicate-2",
+      "members": [
+        "train/fake/07PBF3GJ1L.jpg",
+        "valid/fake/0IDB8MW3ZB.jpg"
+      ],
+      "kind": "confirmed_near_duplicate",
+      "active_split": "valid"
+    },
+    {
+      "group_id": "image-near-duplicate-3",
+      "members": [
+        "train/fake/030ZSEFH3P.jpg",
+        "valid/fake/0179HQK52V.jpg",
+        "valid/fake/062U7MAFP7.jpg"
+      ],
+      "kind": "confirmed_near_duplicate",
+      "active_split": "valid"
+    },
+    {
+      "group_id": "image-near-duplicate-4",
+      "members": [
+        "train/fake/0C3SNOUVEY.jpg",
+        "valid/fake/0CSC8SIMA9.jpg"
+      ],
+      "kind": "confirmed_near_duplicate",
+      "active_split": "valid"
+    },
+    {
+      "group_id": "image-near-duplicate-5",
+      "members": [
+        "test/fake/05U5CQI8UO.jpg",
+        "train/fake/0E3FZDRYBU.jpg"
+      ],
+      "kind": "confirmed_near_duplicate",
+      "active_split": "test"
+    },
+    {
+      "group_id": "unresolved-image-candidate-1",
+      "members": [
+        "train/real/01272.jpg",
+        "valid/real/01244.jpg"
+      ],
+      "kind": "unresolved_candidate",
+      "active_split": "valid"
+    }
+  ],
+  "quarantined_training_members": [
+    "train/fake/030ZSEFH3P.jpg",
+    "train/fake/07PBF3GJ1L.jpg",
+    "train/fake/07YKRRAH71.jpg",
+    "train/fake/0C3SNOUVEY.jpg",
+    "train/fake/0E3FZDRYBU.jpg",
+    "train/real/01272.jpg"
+  ],
+  "test_membership_preserved": true,
+  "output_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware",
+  "test_evaluation_policy": "Do not rerun this previously observed test set for final claims."
+}

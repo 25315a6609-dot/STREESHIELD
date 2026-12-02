@@ -13,7 +13,7 @@ STREESHIELD_KNOWLEDGE = """
 
 STREESHIELD is an AI-assisted deepfake detection
 system that analyzes images and videos and provides
-prediction, confidence, AI analysis, risk assessment,
+prediction, model score, AI analysis, rule-based flags,
 reporting, and conversational assistance.
 
 
@@ -47,16 +47,37 @@ The Basic CNN performs image-level deepfake detection.
 It learns image-level visual patterns from the training
 dataset and classifies an input face as REAL or FAKE.
 
-Current verified results:
+Historical legacy image results (not independent):
 
-Accuracy: 67.34%
-Precision: 69.44%
-Recall: 62.50%
-F1-score: 65.79%
-ROC-AUC: 74.07%
+Accuracy: 68.34%
+Precision: 66.09%
+Recall: 76.00%
+F1-score: 70.70%
+Macro-F1: 68.14%
+ROC-AUC: 74.27%
 
-The Basic CNN is currently the stronger baseline model
-in the STREESHIELD experiment.
+These legacy metrics came from a test split with reviewed cross-split
+near-duplicates and are not an independent performance estimate.
+
+Leakage-aware horizontal-flip candidate:
+
+Validation (used for checkpoint selection):
+Accuracy: 72.22%
+Macro-F1: 72.20%
+ROC-AUC: 79.22%
+
+One controlled evaluation on the preserved 398-image test split:
+Accuracy: 68.09%
+Macro-F1: 68.05%
+ROC-AUC: 75.98%
+Brier score: 0.2082
+Top-label expected calibration error: 0.0952
+
+The test split has prior historical use and source/identity independence is
+unproven. This result is exploratory, not independent; the candidate is not
+promoted and the active application continues to load its configured trained
+model artifacts. Calibration figures are descriptive only; no calibration or
+threshold fitting was performed.
 
 
 # ==================================================
@@ -77,10 +98,10 @@ Expected model input shape:
 
 (16, 128, 128, 3)
 
-If normal interval sampling does not produce enough
-usable face frames, the preprocessing pipeline performs
-denser fallback scanning to obtain 16 usable face frames
-when possible.
+Training and inference must use the same interval-20 sampling and
+face-crop/normalization implementation. Videos without 16 usable sampled
+face frames are rejected rather than densely sampled into a distribution
+different from the training sequences.
 
 
 # ==================================================
@@ -98,7 +119,7 @@ What the face looks like.
 Temporal information:
 How the face changes across frames.
 
-Current verified results:
+Historical test results:
 
 Accuracy: 50.00%
 Precision: 50.00%
@@ -108,7 +129,9 @@ ROC-AUC: 47.00%
 
 Important limitation:
 
-The current 3D CNN predicted every test sequence as FAKE.
+The current 3D CNN predicted every one of the 20 test sequences as FAKE.
+Source-level independence is unproven and the sample is too small for a
+reliability claim.
 
 Therefore, its 100% recall should not be interpreted as
 evidence that it is better overall than the Basic CNN.
@@ -183,7 +206,7 @@ It uses:
 
 - Model name
 - Prediction
-- Confidence
+- Uncalibrated model score
 - Media type
 - Raw model probability
 - Media information
@@ -191,7 +214,7 @@ It uses:
 The analysis layer generates:
 
 - Prediction explanation
-- Confidence interpretation
+- Score calibration note
 - Possible manipulation indicators
 
 Important:
@@ -202,17 +225,13 @@ artifact exists in the uploaded media.
 
 
 # ==================================================
-# CONFIDENCE
+# MODEL SCORE
 # ==================================================
 
-Confidence represents how strongly the model output
-favors the predicted class.
-
-High confidence indicates a stronger model output.
-
-A confidence value near 50% indicates uncertainty.
-
-Confidence is not a guarantee of correctness.
+The displayed score is the maximum sigmoid output for the predicted class.
+It is uncalibrated and is not the probability that a prediction is correct.
+A score near 50% is close to the model's 0.5 class-decision boundary; it is
+not a calibrated measure of uncertainty.
 
 
 # ==================================================
@@ -220,7 +239,7 @@ Confidence is not a guarantee of correctness.
 # ==================================================
 
 STREESHIELD includes a risk-assessment layer that
-interprets the model result and confidence.
+applies fixed rules to the predicted class and uncalibrated model score.
 
 Possible levels:
 
@@ -228,9 +247,9 @@ LOW
 MEDIUM
 HIGH
 
-Risk level is an application-level interpretation and
-should not be treated as absolute proof of authenticity
-or manipulation.
+The LOW / MEDIUM / HIGH label is not a calibrated estimate of deepfake
+likelihood or validated forensic risk, and is not proof of authenticity or
+manipulation.
 
 
 # ==================================================
@@ -245,7 +264,7 @@ The STREESHIELD AI Assistant can answer questions about:
 - OpenCV
 - Image preprocessing
 - Video preprocessing
-- Confidence scores
+- Uncalibrated model scores
 - Risk assessment
 - AI analysis
 - Streamlit
@@ -264,7 +283,7 @@ Why was this image classified as REAL?
 
 Why was this image classified as FAKE?
 
-What does confidence mean?
+What does the model score mean?
 
 How does the Basic CNN work?
 
@@ -285,41 +304,42 @@ What are the limitations of the current system?
 # PROJECT COMPARISON
 # ==================================================
 
-Basic CNN:
+Leakage-aware horizontal-flip image candidate (not promoted; exploratory):
 
-Accuracy: 67.34%
-Precision: 69.44%
-Recall: 62.50%
-F1-score: 65.79%
-ROC-AUC: 74.07%
+Validation accuracy: 72.22%
+Validation macro-F1: 72.20%
+Validation ROC-AUC: 79.22%
+Preserved-test accuracy: 68.09%
+Preserved-test macro-F1: 68.05%
+Preserved-test ROC-AUC: 75.98%
 
-3D CNN:
+3D CNN (unreliable; all 20 test sequences predicted FAKE):
 
 Accuracy: 50.00%
 Precision: 50.00%
 Recall: 100.00%
 F1-score: 66.67%
+Macro-F1: 33.33%
 ROC-AUC: 47.00%
 
-Overall baseline winner:
-
-Basic CNN
-
-The 3D CNN has higher recall and slightly higher F1-score,
-but its accuracy and ROC-AUC are lower, and it predicts all
-test sequences as FAKE.
+The image test split has prior historical use and source/identity independence
+is unproven. The video test is small with unproven source independence. These
+results do not establish an overall model winner or independent model quality.
+The leakage-aware candidate remains frozen but not promoted; the application
+loads its separately configured trained artifacts.
 
 
 # ==================================================
 # ERROR ANALYSIS
 # ==================================================
 
-Basic CNN confusion matrix:
+Leakage-aware candidate confusion matrix from the single preserved-test run
+(exploratory; not independent):
 
 TN = 143
 FP = 55
-FN = 75
-TP = 125
+FN = 72
+TP = 128
 
 Basic CNN may produce false positives when REAL images
 contain unusual lighting, blur, compression artifacts,
@@ -351,7 +371,7 @@ The current project has several limitations.
 
 2. The 3D CNN shows strong bias toward the FAKE class.
 
-3. Model confidence is not perfectly calibrated.
+3. Model scores are not calibrated probabilities of correctness.
 
 4. A single model prediction cannot prove that a specific
    forensic artifact exists.
@@ -372,7 +392,7 @@ Possible improvements include:
 - Improved temporal architectures
 - Transformer-based video models
 - Explainable AI visualizations
-- Better confidence calibration
+- Score calibration
 - More extensive real-world testing
 - Cloud deployment
 - Advanced forensic report generation
@@ -388,7 +408,7 @@ Preprocessing
     ↓
 Image CNN / Video 3D CNN
     ↓
-REAL / FAKE + Confidence
+REAL / FAKE + Uncalibrated model score
     ↓
 AI Analysis
     ↓

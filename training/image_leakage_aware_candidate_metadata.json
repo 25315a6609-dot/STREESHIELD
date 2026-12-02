@@ -1,0 +1,26 @@
+{
+  "evaluation_status": "training_only_no_test_evaluation",
+  "dataset_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware",
+  "dataset_manifest": "D:\\STREESHIELD_Dataset\\processed_leakage_aware\\dataset_manifest.json",
+  "dataset_manifest_sha256": "65720501d944113ee39030c6cf2310e6fd44c8a047d8c34e120d463e4615703a",
+  "seed": 42,
+  "deterministic_ops": true,
+  "input_shape": [
+    128,
+    128,
+    3
+  ],
+  "batch_size": 32,
+  "maximum_epochs": 30,
+  "epochs_run": 17,
+  "selected_epoch": 14,
+  "checkpoint_selection": "minimum validation loss",
+  "augmentation": "horizontal_flip",
+  "warm_start_model": null,
+  "model_path": "E:\\streesheild\\models\\basic_cnn_leakage_aware_candidate.keras",
+  "checkpoint_path": "E:\\streesheild\\models\\basic_cnn_leakage_aware_candidate_best.keras",
+  "history_path": "E:\\streesheild\\training\\training_history_leakage_aware_candidate.json",
+  "duration_seconds": 527.71,
+  "tensorflow_version": "2.21.0",
+  "numpy_version": "2.4.6"
+}

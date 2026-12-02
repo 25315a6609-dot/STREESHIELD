@@ -4,9 +4,9 @@ Combined AI Report
 
 Combines:
 - Basic CNN prediction
-- Basic CNN confidence
+- Basic CNN uncalibrated model score
 - 3D CNN prediction
-- 3D CNN confidence
+- 3D CNN uncalibrated model score
 - AI explanation
 
 This module does NOT modify the existing
@@ -79,7 +79,8 @@ BASIC CNN RESULT
 ----------------------------------------
 
 Prediction     : {cnn_prediction}
-Confidence     : {cnn_confidence:.2f}%
+Model score
+(uncalibrated) : {cnn_confidence:.2f}%
 
 
 ----------------------------------------
@@ -87,7 +88,8 @@ Confidence     : {cnn_confidence:.2f}%
 ----------------------------------------
 
 Prediction     : {cnn3d_prediction}
-Confidence     : {cnn3d_confidence:.2f}%
+Model score
+(uncalibrated) : {cnn3d_confidence:.2f}%
 
 
 ----------------------------------------
@@ -104,9 +106,8 @@ IMPORTANT NOTE
 The predictions are based on patterns
 learned by the detection models.
 
-Model confidence represents the strength
-of the model output and is not a guarantee
-of correctness.
+The model scores are derived from sigmoid outputs and are not calibrated.
+They are not probabilities that the predictions are correct.
 
 A FAKE prediction should not be interpreted
 as definitive proof of manipulation without
@@ -157,7 +158,7 @@ if __name__ == "__main__":
 
     ai_explanation = (
         "The Basic CNN produced a FAKE prediction "
-        "with relatively high confidence. The model "
+        "with an uncalibrated top-class score of 87.42%. The model "
         "output was more strongly associated with the "
         "FAKE class based on visual features learned "
         "during training. The 3D CNN also produced a "

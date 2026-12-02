@@ -1,0 +1,107 @@
+{
+  "generated_at_utc": "2026-12-02T07:45:16.742313+00:00",
+  "plan_path": "E:\\streesheild\\evaluation\\corrected_image_split_plan.json",
+  "planner_source": "E:\\streesheild\\preprocessing\\plan_image_split.py",
+  "plan_applied": false,
+  "reconstruction": {
+    "source_images": 2800,
+    "assigned_images": 2800,
+    "exactly_once": true,
+    "unique_targets": 2800,
+    "target_collisions": 0,
+    "assignment_hash": "83af3a9ac63c279c924009bfc1a84bc8f35e0a0dc6a80ede658f57a5d26e330f",
+    "repeat_hash": "83af3a9ac63c279c924009bfc1a84bc8f35e0a0dc6a80ede658f57a5d26e330f",
+    "deterministic": true,
+    "matches_preexisting_validation_hash": true
+  },
+  "before_class_split_counts": {
+    "test/fake": 200,
+    "test/real": 200,
+    "train/fake": 1000,
+    "train/real": 1000,
+    "valid/fake": 200,
+    "valid/real": 200
+  },
+  "proposed_class_split_counts": {
+    "test/fake": 200,
+    "test/real": 200,
+    "train/fake": 1002,
+    "train/real": 1000,
+    "valid/fake": 198,
+    "valid/real": 200
+  },
+  "test_membership": {
+    "before_count": 400,
+    "after_count": 400,
+    "preserved_exactly": true
+  },
+  "manifest_group_assignment_checks": [
+    {
+      "group_id": "image-near-duplicate-1",
+      "members": [
+        "train/fake/07YKRRAH71.jpg",
+        "valid/fake/0EHOYJ8U9E.jpg"
+      ],
+      "all_members_assigned": true,
+      "proposed_splits": [
+        "train"
+      ],
+      "same_proposed_split": true
+    },
+    {
+      "group_id": "image-near-duplicate-2",
+      "members": [
+        "train/fake/07PBF3GJ1L.jpg",
+        "valid/fake/0IDB8MW3ZB.jpg"
+      ],
+      "all_members_assigned": true,
+      "proposed_splits": [
+        "train"
+      ],
+      "same_proposed_split": true
+    }
+  ],
+  "exact_duplicate_groups_crossing_proposed_splits": [],
+  "newly_confirmed_near_duplicate_pairs_still_split": [
+    {
+      "left": "train/fake/030ZSEFH3P.jpg",
+      "right": "valid/fake/0179HQK52V.jpg",
+      "proposed_splits": [
+        "train",
+        "valid"
+      ],
+      "contains_test": false
+    },
+    {
+      "left": "train/fake/030ZSEFH3P.jpg",
+      "right": "valid/fake/062U7MAFP7.jpg",
+      "proposed_splits": [
+        "train",
+        "valid"
+      ],
+      "contains_test": false
+    },
+    {
+      "left": "train/fake/0C3SNOUVEY.jpg",
+      "right": "valid/fake/0CSC8SIMA9.jpg",
+      "proposed_splits": [
+        "train",
+        "valid"
+      ],
+      "contains_test": false
+    },
+    {
+      "left": "train/fake/0E3FZDRYBU.jpg",
+      "right": "test/fake/05U5CQI8UO.jpg",
+      "proposed_splits": [
+        "train",
+        "test"
+      ],
+      "contains_test": true
+    }
+  ],
+  "audited_candidate_pair_count_not_encoded_in_original_plan": 17,
+  "fixed_seed_note": "Validation report says seed 42, but inspected plan builder is a fixed rule and does not use randomness or the seed.",
+  "assignment_detail_note": "The proposed JSON holds group actions, not a 2800-row manifest. The complete mapping was reconstructed in memory only.",
+  "assessment": "Complete for the current 2800 relative paths and preserves TEST, but not complete against newly confirmed near-duplicate evidence. The proposal leaves new train/valid groups apart and a confirmed train/TEST pair split."
+}

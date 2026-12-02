@@ -53,10 +53,10 @@ PROJECT_KNOWLEDGE = {
         "image and video deepfake detection."
     ),
 
-    "confidence": (
-        "Confidence is the model's probability-based "
-        "prediction strength. It should not be interpreted "
-        "as a guarantee of correctness."
+    "model_score": (
+        "The displayed model score is the maximum sigmoid output "
+        "for the predicted class. It is not calibrated and is not "
+        "the probability that the prediction is correct."
     ),
 
     "limitations": (
@@ -66,9 +66,16 @@ PROJECT_KNOWLEDGE = {
     ),
 
     "best_model": (
-        "The Basic CNN is the stronger baseline in the "
-        "current experiment, with 67.34% accuracy and "
-        "74.07% ROC-AUC."
+        "No independently validated model winner is established. The prior "
+        "Basic CNN result (68.34% accuracy, 68.14% macro-F1, 0.7427 ROC-AUC "
+        "on 398 images) is exploratory because reviewed near-duplicates "
+        "crossed the training/validation/test splits. Two leakage-aware image "
+        "candidates were trained from scratch; on the 396-image validation "
+        "split, horizontal flip reached 72.22% accuracy versus 65.40% without "
+        "augmentation. Validation was used for checkpoint selection, so these "
+        "results are not independent, and neither candidate was promoted. "
+        "The 3D CNN predicted all 20 test sequences as FAKE, and its test set "
+        "is too small to establish reliability."
     )
 }
 
@@ -172,7 +179,7 @@ class STREESHIELDAssistant:
             response = (
                 "Hello! I am the STREESHIELD assistant. "
                 "I can explain the project's CNN, 3D CNN, "
-                "preprocessing, confidence scores, and "
+                "preprocessing, uncalibrated model scores, and "
                 "deepfake detection workflow."
             )
 
@@ -199,15 +206,13 @@ class STREESHIELDAssistant:
         # CONFIDENCE
         # ----------------------------------------------
 
-        elif "confidence" in question_clean:
+        elif "confidence" in question_clean or "model score" in question_clean:
 
             response = (
-                "Confidence represents how strongly the "
-                "model's output favors the predicted class. "
-                "A confidence near 50% indicates uncertainty, "
-                "while a higher value indicates a stronger "
-                "model output. It is not a guarantee that the "
-                "prediction is correct."
+                "The displayed score is the maximum sigmoid output "
+                "for the predicted class. It is uncalibrated: it "
+                "does not measure the probability that the prediction "
+                "is correct or the likelihood of manipulation."
             )
 
 
@@ -325,7 +330,7 @@ class STREESHIELDAssistant:
                 "I can answer questions about STREESHIELD, "
                 "deepfake detection, Basic CNN, 3D CNN, "
                 "OpenCV, preprocessing, Streamlit, "
-                "confidence scores, limitations, and "
+                "model scores, limitations, and "
                 "the project's methodology."
             )
 
@@ -364,7 +369,7 @@ if __name__ == "__main__":
     questions = [
         "Hello",
         "How does CNN work?",
-        "What does confidence mean?",
+        "What does the model score mean?",
         "How does 3D CNN work?",
         "Why is this fake?"
     ]

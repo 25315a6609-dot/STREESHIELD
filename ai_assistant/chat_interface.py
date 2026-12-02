@@ -1,8 +1,14 @@
+import logging
+
 import streamlit as st
 
 from openai_assistant import (
-    OpenAISTREESHIELDAssistant
+    AssistantConfigurationError,
+    AssistantRequestError,
+    OpenAISTREESHIELDAssistant,
 )
+
+logger = logging.getLogger(__name__)
 
 
 # ==================================================
@@ -16,7 +22,7 @@ def render_chat(
     Render the STREESHIELD AI Assistant.
 
     detection_context can contain the current
-    image/video prediction, confidence, model,
+    image/video prediction, model score, model,
     and risk information.
     """
 
@@ -26,8 +32,12 @@ def render_chat(
 
     st.caption(
         "Ask about your detection result, deepfakes, "
-        "CNN, 3D CNN, OpenCV, confidence, or "
+        "CNN, 3D CNN, OpenCV, model score, or "
         "STREESHIELD."
+    )
+    st.caption(
+        "Your question and text detection details are sent to OpenAI; "
+        "uploaded media is not. Do not enter sensitive personal information."
     )
 
 
@@ -50,7 +60,7 @@ def render_chat(
             "Current detection: "
             f"{detection_context.get('prediction', 'N/A')} • "
             f"{detection_context.get('confidence', 0):.2f}% "
-            "confidence • "
+            "uncalibrated model score • "
             f"{detection_context.get('model', 'N/A')} • "
             f"{detection_context.get('media_type', 'N/A')}"
         )
@@ -71,7 +81,7 @@ def render_chat(
 
         st.button(
             "What is CNN?",
-            use_container_width=True,
+            width="stretch",
             key="suggest_cnn",
             disabled=True
         )
@@ -80,8 +90,8 @@ def render_chat(
     with q2:
 
         st.button(
-            "What does confidence mean?",
-            use_container_width=True,
+            "What does the model score mean?",
+            width="stretch",
             key="suggest_confidence",
             disabled=True
         )
@@ -91,7 +101,7 @@ def render_chat(
 
         st.button(
             "How does 3D CNN work?",
-            use_container_width=True,
+            width="stretch",
             key="suggest_3dcnn",
             disabled=True
         )
@@ -101,7 +111,7 @@ def render_chat(
 
         st.button(
             "Why was it classified this way?",
-            use_container_width=True,
+            width="stretch",
             key="suggest_prediction",
             disabled=True
         )
@@ -172,7 +182,7 @@ def render_chat(
                 f"{detection_context.get('model', 'N/A')}\n"
                 f"Prediction: "
                 f"{detection_context.get('prediction', 'N/A')}\n"
-                f"Confidence: "
+                f"Uncalibrated model score: "
                 f"{detection_context.get('confidence', 0):.2f}%\n"
                 f"Risk: "
                 f"{detection_context.get('risk', 'N/A')}\n"
@@ -219,19 +229,21 @@ def render_chat(
             )
 
 
-        except Exception as error:
+        except AssistantConfigurationError as error:
 
             with st.chat_message(
                 "assistant"
             ):
 
-                st.error(
-                    "The AI Assistant could not respond."
-                )
+                st.error(str(error))
 
-                st.caption(
-                    str(error)
-                )
+        except AssistantRequestError as error:
+            cause = error.__cause__
+            cause_name = type(cause).__name__ if cause is not None else "unknown"
+            logger.error("OpenAI assistant request failed (%s).", cause_name)
+
+            with st.chat_message("assistant"):
+                st.error(str(error))
 
 
     # ==================================================

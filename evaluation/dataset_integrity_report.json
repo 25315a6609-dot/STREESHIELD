@@ -1,0 +1,836 @@
+{
+    "image_dataset": "D:\\STREESHIELD_Dataset",
+    "video_dataset": "D:\\STREESHIELD_VideoDataset",
+    "image_split_counts": {
+        "train": {
+            "real": 1000,
+            "fake": 1000
+        },
+        "valid": {
+            "real": 200,
+            "fake": 200
+        },
+        "test": {
+            "real": 200,
+            "fake": 200
+        }
+    },
+    "processed_image_split_counts": {
+        "train": {
+            "real": 980,
+            "fake": 997
+        },
+        "valid": {
+            "real": 196,
+            "fake": 200
+        },
+        "test": {
+            "real": 198,
+            "fake": 200
+        }
+    },
+    "raw_exact_duplicate_groups": {},
+    "processed_exact_duplicate_groups": {},
+    "raw_and_processed_corrupted": [],
+    "raw_and_processed_dimensions": {
+        "256x256": 2800,
+        "128x128": 2771
+    },
+    "missing_processed_images": [
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00013.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00013.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00061.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00061.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00107.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00107.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00385.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00385.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00533.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00533.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00645.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00645.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00702.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00702.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00724.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00724.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00759.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00759.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00763.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00763.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00772.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00772.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00846.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00846.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00859.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00859.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00916.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00916.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "00960.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\00960.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "01096.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\01096.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "01107.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\01107.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "01162.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\01162.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "01174.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\01174.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "real",
+            "filename": "01201.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\real\\01201.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "fake",
+            "filename": "06QA6E1WUK.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\fake\\06QA6E1WUK.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "fake",
+            "filename": "0HQIID8DIP.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\fake\\0HQIID8DIP.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "train",
+            "class": "fake",
+            "filename": "0M2TOUNZL3.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\train\\fake\\0M2TOUNZL3.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "valid",
+            "class": "real",
+            "filename": "00024.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\valid\\real\\00024.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "valid",
+            "class": "real",
+            "filename": "00112.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\valid\\real\\00112.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "valid",
+            "class": "real",
+            "filename": "00118.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\valid\\real\\00118.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "valid",
+            "class": "real",
+            "filename": "00970.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\valid\\real\\00970.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "test",
+            "class": "real",
+            "filename": "00743.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\test\\real\\00743.jpg",
+            "face_status": "no_face"
+        },
+        {
+            "split": "test",
+            "class": "real",
+            "filename": "01268.jpg",
+            "path": "D:\\STREESHIELD_Dataset\\test\\real\\01268.jpg",
+            "face_status": "no_face"
+        }
+    ],
+    "missing_processed_count": 29,
+    "near_duplicate_candidates": [
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00387.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\real\\00389.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00621.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\real\\01264.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00621.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0NL7FYX6F9.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00641.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0HNOXY87MA.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00653.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\09DU9JB0F1.jpg"
+        },
+        {
+            "distance": 3,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00691.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\real\\00064.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00840.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0GKITJV66S.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00928.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0L8XHOIHYB.jpg"
+        },
+        {
+            "distance": 3,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\00936.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\fake\\0716HUJOL9.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\01037.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\07VWPM2OWF.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\01065.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0J3J5TIG1U.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\01099.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0AFDSP8FHN.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\01099.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\real\\01244.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\01176.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\05K5SJSWTZ.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\real\\01272.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\real\\01244.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\003QUB4VC9.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\06MVHI3T28.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\00NDQUECJA.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\fake\\0ARJBWDKA1.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\00QZ9OQ733.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\07PBF3GJ1L.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\030ZSEFH3P.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0179HQK52V.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\030ZSEFH3P.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\062U7MAFP7.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\03L164DXI2.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0DOSS81OZ6.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\03MQCT6SCX.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\06V02037EF.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\03MQCT6SCX.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\fake\\0716HUJOL9.jpg"
+        },
+        {
+            "distance": 0,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\05EJ75D79H.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0GSWB2JEKW.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\05K5SJSWTZ.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\09VJ3S7KD4.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\06Y0RPT5R4.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0GVTEPKN52.jpg"
+        },
+        {
+            "distance": 1,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07PBF3GJ1L.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0IDB8MW3ZB.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07VWPM2OWF.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\08FDG3WWVE.jpg"
+        },
+        {
+            "distance": 2,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07YKRRAH71.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0EHOYJ8U9E.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\084NX1P420.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0M0F0F925Q.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\08FDG3WWVE.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0BH0TO9YB5.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0B925CPFSK.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0KZ5M7OGUD.jpg"
+        },
+        {
+            "distance": 3,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0C3SNOUVEY.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0CSC8SIMA9.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0DL4GN5H8P.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0PORFDWPC5.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0DL4GN5H8P.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\fake\\025TMVT114.jpg"
+        },
+        {
+            "distance": 2,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0E3FZDRYBU.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\fake\\05U5CQI8UO.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0E9KSGB89L.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0FIYOD7QAR.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0GN8SJ3PYF.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0JHNR9SEXC.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0HUG2LSO30.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\train\\fake\\0IC4FWQ6SC.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0KZ5M7OGUD.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\real\\01244.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\0LRXPB9DZ6.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\real\\00673.jpg"
+        },
+        {
+            "distance": 5,
+            "left": "D:\\STREESHIELD_Dataset\\valid\\real\\00620.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\test\\fake\\0EDS0OZ1XY.jpg"
+        },
+        {
+            "distance": 4,
+            "left": "D:\\STREESHIELD_Dataset\\valid\\fake\\0179HQK52V.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\062U7MAFP7.jpg"
+        }
+    ],
+    "near_duplicate_candidate_count": 43,
+    "confirmed_near_duplicates": [
+        {
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07YKRRAH71.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0EHOYJ8U9E.jpg",
+            "status": "confirmed_near_duplicate",
+            "grayscale_mae": 7.2346649169921875,
+            "orb_good_matches": 205,
+            "left_keypoints": 369,
+            "right_keypoints": 371
+        },
+        {
+            "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07PBF3GJ1L.jpg",
+            "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0IDB8MW3ZB.jpg",
+            "status": "confirmed_near_duplicate",
+            "grayscale_mae": 9.745803833007812,
+            "orb_good_matches": 175,
+            "left_keypoints": 347,
+            "right_keypoints": 352
+        }
+    ],
+    "manifest_image_split_groups": [
+        {
+            "group_id": "image-near-duplicate-1",
+            "members": [
+                "train/fake/07YKRRAH71.jpg",
+                "valid/fake/0EHOYJ8U9E.jpg"
+            ],
+            "locations": {
+                "train": [
+                    "train/fake/07YKRRAH71.jpg"
+                ],
+                "valid": [
+                    "valid/fake/0EHOYJ8U9E.jpg"
+                ]
+            },
+            "cross_split": true,
+            "test_set_preserved": true,
+            "identity_origin_claim": "not established"
+        },
+        {
+            "group_id": "image-near-duplicate-2",
+            "members": [
+                "train/fake/07PBF3GJ1L.jpg",
+                "valid/fake/0IDB8MW3ZB.jpg"
+            ],
+            "locations": {
+                "train": [
+                    "train/fake/07PBF3GJ1L.jpg"
+                ],
+                "valid": [
+                    "valid/fake/0IDB8MW3ZB.jpg"
+                ]
+            },
+            "cross_split": true,
+            "test_set_preserved": true,
+            "identity_origin_claim": "not established"
+        }
+    ],
+    "confirmed_image_cross_split_groups": [
+        {
+            "group_id": "image-near-duplicate-1",
+            "members": [
+                "train/fake/07YKRRAH71.jpg",
+                "valid/fake/0EHOYJ8U9E.jpg"
+            ],
+            "locations": {
+                "train": [
+                    "train/fake/07YKRRAH71.jpg"
+                ],
+                "valid": [
+                    "valid/fake/0EHOYJ8U9E.jpg"
+                ]
+            },
+            "cross_split": true,
+            "test_set_preserved": true,
+            "identity_origin_claim": "not established"
+        },
+        {
+            "group_id": "image-near-duplicate-2",
+            "members": [
+                "train/fake/07PBF3GJ1L.jpg",
+                "valid/fake/0IDB8MW3ZB.jpg"
+            ],
+            "locations": {
+                "train": [
+                    "train/fake/07PBF3GJ1L.jpg"
+                ],
+                "valid": [
+                    "valid/fake/0IDB8MW3ZB.jpg"
+                ]
+            },
+            "cross_split": true,
+            "test_set_preserved": true,
+            "identity_origin_claim": "not established"
+        }
+    ],
+    "missing_real_sequences": [
+        {
+            "source": "192",
+            "original_video_exists": true,
+            "processed_frame_count": 15,
+            "sequence_count": 0,
+            "reason": "fewer than 16 usable processed frames"
+        },
+        {
+            "source": "241",
+            "original_video_exists": true,
+            "processed_frame_count": 15,
+            "sequence_count": 0,
+            "reason": "fewer than 16 usable processed frames"
+        },
+        {
+            "source": "263",
+            "original_video_exists": true,
+            "processed_frame_count": 15,
+            "sequence_count": 0,
+            "reason": "fewer than 16 usable processed frames"
+        }
+    ],
+    "video_integrity": {
+        "class_counts": {
+            "real": 50,
+            "fake": 50
+        },
+        "corrupted": [],
+        "properties": {
+            "real|frames=809|fps=25.0|shape=(480, 854)": 1,
+            "real|frames=423|fps=25.0|shape=(480, 640)": 1,
+            "real|frames=337|fps=25.0|shape=(480, 640)": 1,
+            "real|frames=335|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=394|fps=30.0|shape=(480, 640)": 1,
+            "real|frames=478|fps=25.0|shape=(480, 640)": 1,
+            "real|frames=346|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=667|fps=30.0|shape=(480, 600)": 1,
+            "real|frames=325|fps=25.0|shape=(480, 600)": 1,
+            "real|frames=504|fps=25.0|shape=(480, 640)": 1,
+            "real|frames=390|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=287|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=839|fps=30.0|shape=(480, 654)": 1,
+            "real|frames=292|fps=30.0|shape=(480, 854)": 1,
+            "real|frames=572|fps=25.0|shape=(480, 800)": 1,
+            "real|frames=501|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=300|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=465|fps=25.0|shape=(480, 720)": 1,
+            "real|frames=323|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=483|fps=30.0|shape=(1080, 1920)": 1,
+            "real|frames=457|fps=30.0|shape=(480, 640)": 1,
+            "real|frames=1496|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=525|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=414|fps=30.0|shape=(480, 854)": 1,
+            "real|frames=414|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=359|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=398|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=413|fps=25.0|shape=(480, 854)": 1,
+            "real|frames=471|fps=25.0|shape=(720, 1280)": 1,
+            "real|frames=410|fps=25.0|shape=(480, 640)": 1,
+            "real|frames=546|fps=25.0|shape=(480, 656)": 1,
+            "real|frames=541|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=550|fps=25.0|shape=(720, 1280)": 1,
+            "real|frames=628|fps=25.0|shape=(480, 600)": 1,
+            "real|frames=564|fps=30.0|shape=(480, 656)": 1,
+            "real|frames=542|fps=25.0|shape=(720, 1280)": 1,
+            "real|frames=319|fps=25.0|shape=(480, 640)": 1,
+            "real|frames=511|fps=25.0|shape=(480, 600)": 1,
+            "real|frames=509|fps=30.0|shape=(1080, 1920)": 1,
+            "real|frames=736|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=448|fps=25.0|shape=(480, 656)": 1,
+            "real|frames=371|fps=25.0|shape=(1080, 1920)": 1,
+            "real|frames=1248|fps=25.0|shape=(480, 600)": 1,
+            "real|frames=495|fps=25.0|shape=(720, 1280)": 1,
+            "real|frames=470|fps=25.0|shape=(720, 1280)": 1,
+            "real|frames=761|fps=30.0|shape=(720, 1280)": 1,
+            "real|frames=383|fps=25.0|shape=(480, 656)": 1,
+            "real|frames=828|fps=25.0|shape=(720, 1280)": 1,
+            "real|frames=718|fps=25.0|shape=(480, 600)": 1,
+            "real|frames=316|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=809|fps=25.0|shape=(480, 854)": 1,
+            "fake|frames=423|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=337|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=335|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=394|fps=30.0|shape=(480, 640)": 1,
+            "fake|frames=478|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=346|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=667|fps=30.0|shape=(480, 600)": 1,
+            "fake|frames=325|fps=25.0|shape=(480, 600)": 1,
+            "fake|frames=504|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=390|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=287|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=839|fps=30.0|shape=(480, 654)": 1,
+            "fake|frames=292|fps=30.0|shape=(480, 854)": 1,
+            "fake|frames=572|fps=25.0|shape=(480, 800)": 1,
+            "fake|frames=501|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=300|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=465|fps=25.0|shape=(480, 720)": 1,
+            "fake|frames=323|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=483|fps=30.0|shape=(1080, 1920)": 1,
+            "fake|frames=457|fps=30.0|shape=(480, 640)": 1,
+            "fake|frames=1496|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=525|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=414|fps=30.0|shape=(480, 854)": 1,
+            "fake|frames=414|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=359|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=398|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=413|fps=25.0|shape=(480, 854)": 1,
+            "fake|frames=471|fps=25.0|shape=(720, 1280)": 1,
+            "fake|frames=410|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=546|fps=25.0|shape=(480, 656)": 1,
+            "fake|frames=541|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=550|fps=25.0|shape=(720, 1280)": 1,
+            "fake|frames=628|fps=25.0|shape=(480, 600)": 1,
+            "fake|frames=564|fps=30.0|shape=(480, 656)": 1,
+            "fake|frames=542|fps=25.0|shape=(720, 1280)": 1,
+            "fake|frames=319|fps=25.0|shape=(480, 640)": 1,
+            "fake|frames=511|fps=25.0|shape=(480, 600)": 1,
+            "fake|frames=509|fps=30.0|shape=(1080, 1920)": 1,
+            "fake|frames=736|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=448|fps=25.0|shape=(480, 656)": 1,
+            "fake|frames=371|fps=25.0|shape=(1080, 1920)": 1,
+            "fake|frames=1248|fps=25.0|shape=(480, 600)": 1,
+            "fake|frames=495|fps=25.0|shape=(720, 1280)": 1,
+            "fake|frames=470|fps=25.0|shape=(720, 1280)": 1,
+            "fake|frames=761|fps=30.0|shape=(720, 1280)": 1,
+            "fake|frames=383|fps=25.0|shape=(480, 656)": 1,
+            "fake|frames=828|fps=25.0|shape=(720, 1280)": 1,
+            "fake|frames=718|fps=25.0|shape=(480, 600)": 1,
+            "fake|frames=316|fps=25.0|shape=(480, 640)": 1
+        }
+    },
+    "sequence_integrity": {
+        "counts": {
+            "train/real": 40,
+            "train/fake": 40,
+            "valid/real": 10,
+            "valid/fake": 10,
+            "test/real": 10,
+            "test/fake": 10
+        },
+        "invalid": [],
+        "exact_duplicate_groups": {},
+        "cross_split_exact_duplicate_groups": {}
+    },
+    "source_grouping": {
+        "real_source_names": [
+            "033",
+            "035",
+            "036",
+            "044",
+            "055",
+            "097",
+            "134",
+            "147",
+            "159",
+            "175",
+            "183",
+            "210",
+            "252",
+            "253",
+            "266",
+            "272",
+            "284",
+            "339",
+            "392",
+            "396",
+            "469",
+            "481",
+            "585",
+            "599",
+            "644",
+            "648",
+            "654",
+            "657",
+            "672",
+            "712",
+            "716",
+            "720",
+            "811",
+            "828",
+            "830",
+            "866",
+            "878",
+            "917",
+            "920",
+            "924",
+            "942",
+            "943",
+            "945",
+            "980",
+            "986",
+            "992",
+            "994"
+        ],
+        "fake_source_names": [
+            "033_097",
+            "035_036",
+            "036_035",
+            "044_945",
+            "055_147",
+            "097_033",
+            "134_192",
+            "147_055",
+            "159_175",
+            "175_159",
+            "183_253",
+            "210_241",
+            "252_266",
+            "253_183",
+            "266_252",
+            "272_396",
+            "284_263",
+            "339_392",
+            "392_339",
+            "396_272",
+            "469_481",
+            "481_469",
+            "585_599",
+            "599_585",
+            "644_657",
+            "648_654",
+            "654_648",
+            "657_644",
+            "672_720",
+            "712_716",
+            "716_712",
+            "720_672",
+            "811_920",
+            "828_830",
+            "830_828",
+            "866_878",
+            "878_866",
+            "917_924",
+            "920_811",
+            "924_917",
+            "942_943",
+            "943_942",
+            "945_044",
+            "980_992",
+            "986_994",
+            "992_980",
+            "994_986"
+        ],
+        "cross_split_names": [],
+        "unrecognized_fake_names": [],
+        "orphan_fake_names": [
+            "134_192",
+            "210_241",
+            "284_263"
+        ],
+        "missing_real_sources": [
+            {
+                "fake": "134_192",
+                "missing_real_sources": [
+                    "192"
+                ]
+            },
+            {
+                "fake": "210_241",
+                "missing_real_sources": [
+                    "241"
+                ]
+            },
+            {
+                "fake": "284_263",
+                "missing_real_sources": [
+                    "263"
+                ]
+            }
+        ],
+        "split_video_folder_counts": {
+            "train": 64,
+            "valid": 14,
+            "test": 16
+        }
+    }
+}

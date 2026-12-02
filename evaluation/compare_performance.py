@@ -12,7 +12,7 @@ OUTPUT_PATH = (
 
 
 # ==================================================
-# VERIFIED METRICS FROM PHASE 8B
+# HISTORICAL EXPLORATORY METRICS FROM PHASE 8B
 # ==================================================
 
 metrics = {
@@ -25,11 +25,11 @@ metrics = {
     ],
 
     "Basic CNN": [
-        0.6734,
-        0.6944,
-        0.6250,
-        0.6579,
-        0.7407
+        0.6834,
+        0.6609,
+        0.7600,
+        0.7070,
+        0.7427
     ],
 
     "3D CNN": [
@@ -78,6 +78,11 @@ for _, row in comparison.iterrows():
 
 
 comparison["Best Model"] = best_models
+comparison["Historical metric leader"] = comparison["Best Model"]
+comparison["Best Model"] = "Not established"
+comparison["Validity"] = (
+    "Historical only: image leakage confirmed; video test unreliable"
+)
 
 
 # ==================================================
@@ -95,7 +100,7 @@ comparison.to_csv(
 # ==================================================
 
 print("\n========================================")
-print("       PHASE 8E — PERFORMANCE")
+print("       PHASE 8E — HISTORICAL PERFORMANCE")
 print("========================================")
 
 print("\nPerformance comparison:\n")
@@ -112,14 +117,15 @@ print(
 
 
 print("\n========================================")
-print("          METRIC WINNERS")
+print("        VALIDITY STATUS")
 print("========================================")
 
 for _, row in comparison.iterrows():
 
     print(
         f"{row['Metric']:10s} : "
-        f"{row['Best Model']}"
+        f"historical leader: {row['Historical metric leader']}; "
+        "validated winner: not established"
     )
 
 
@@ -127,45 +133,9 @@ for _, row in comparison.iterrows():
 # OVERALL OBSERVATION
 # ==================================================
 
-print("\n========================================")
-print("        OVERALL OBSERVATION")
-print("========================================")
-
-basic_wins = sum(
-    comparison["Best Model"] == "Basic CNN"
-)
-
-cnn3d_wins = sum(
-    comparison["Best Model"] == "3D CNN"
-)
-
-print(
-    "Basic CNN metric wins :",
-    basic_wins
-)
-
-print(
-    "3D CNN metric wins    :",
-    cnn3d_wins
-)
-
-if basic_wins > cnn3d_wins:
-
-    print(
-        "\nOverall baseline winner: Basic CNN"
-    )
-
-elif cnn3d_wins > basic_wins:
-
-    print(
-        "\nOverall baseline winner: 3D CNN"
-    )
-
-else:
-
-    print(
-        "\nOverall result: Tie"
-    )
+print("\nNo independent overall winner is established.")
+print("The image test metrics are contaminated by confirmed cross-split duplicates.")
+print("The video model predicted all test sequences as FAKE on a small test set.")
 
 
 # ==================================================

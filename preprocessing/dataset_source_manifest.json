@@ -1,0 +1,177 @@
+{
+  "schema_version": 2,
+  "review_date": "2026-12-02",
+  "identity_and_source_provenance": "not established",
+  "split_policy": {
+    "raw_dataset": "preserve without modification",
+    "validation_membership": "preserve",
+    "test_membership": "preserve exactly",
+    "confirmed_cross_split_image_groups": "quarantine each training-side counterpart; leave non-training members in their original split",
+    "unresolved_cross_split_candidate": "conservatively quarantine its training-side candidate without claiming it is a duplicate",
+    "identity_claims": "visual similarity establishes image-content overlap only, not person identity or source-video provenance"
+  },
+  "confirmed_near_duplicate_image_groups": [
+    {
+      "id": "image-near-duplicate-1",
+      "members": [
+        "train/fake/07YKRRAH71.jpg",
+        "valid/fake/0EHOYJ8U9E.jpg"
+      ],
+      "evidence": {
+        "summary": "Task 9 visual review described near-identical framing; Task 9 recorded grayscale MAE 7.2347 and 205 ORB matches.",
+        "reference": "evaluation/task10_readonly_audit/source_manifest_audit.json"
+      },
+      "identity_origin_claim": "not established",
+      "disposition": "quarantine training-side member; keep validation member in validation"
+    },
+    {
+      "id": "image-near-duplicate-2",
+      "members": [
+        "train/fake/07PBF3GJ1L.jpg",
+        "valid/fake/0IDB8MW3ZB.jpg"
+      ],
+      "evidence": {
+        "summary": "Task 9 visual review described near-identical framing; Task 9 recorded grayscale MAE 9.7458 and 175 ORB matches.",
+        "reference": "evaluation/task10_readonly_audit/source_manifest_audit.json"
+      },
+      "identity_origin_claim": "not established",
+      "disposition": "quarantine training-side member; keep validation member in validation"
+    },
+    {
+      "id": "image-near-duplicate-3",
+      "members": [
+        "train/fake/030ZSEFH3P.jpg",
+        "valid/fake/0179HQK52V.jpg",
+        "valid/fake/062U7MAFP7.jpg"
+      ],
+      "pairwise_evidence": [
+        {
+          "members": [
+            "train/fake/030ZSEFH3P.jpg",
+            "valid/fake/0179HQK52V.jpg"
+          ],
+          "dhash64_hamming": 4,
+          "phash64_hamming": 8,
+          "ssim": 0.56412,
+          "grayscale_mae": 15.3121,
+          "orb_ratio_matches": 294,
+          "orb_ransac_inliers": 282
+        },
+        {
+          "members": [
+            "train/fake/030ZSEFH3P.jpg",
+            "valid/fake/062U7MAFP7.jpg"
+          ],
+          "dhash64_hamming": 4,
+          "phash64_hamming": 4,
+          "ssim": 0.556124,
+          "grayscale_mae": 16.5299,
+          "orb_ratio_matches": 249,
+          "orb_ransac_inliers": 240
+        },
+        {
+          "members": [
+            "valid/fake/0179HQK52V.jpg",
+            "valid/fake/062U7MAFP7.jpg"
+          ],
+          "dhash64_hamming": 4,
+          "phash64_hamming": 8,
+          "ssim": 0.563096,
+          "grayscale_mae": 15.2756,
+          "orb_ratio_matches": 269,
+          "orb_ransac_inliers": 253
+        }
+      ],
+      "evidence_reference": "evaluation/task10_followup_investigation/STEP_02_IMAGE_SIMILARITY.md",
+      "identity_origin_claim": "not established",
+      "disposition": "quarantine training-side member; keep validation members in validation"
+    },
+    {
+      "id": "image-near-duplicate-4",
+      "members": [
+        "train/fake/0C3SNOUVEY.jpg",
+        "valid/fake/0CSC8SIMA9.jpg"
+      ],
+      "pairwise_evidence": [
+        {
+          "dhash64_hamming": 3,
+          "phash64_hamming": 10,
+          "ssim": 0.615226,
+          "grayscale_mae": 10.861,
+          "orb_ratio_matches": 163,
+          "orb_ransac_inliers": 159
+        }
+      ],
+      "evidence_reference": "evaluation/task10_followup_investigation/STEP_02_IMAGE_SIMILARITY.md",
+      "identity_origin_claim": "not established",
+      "disposition": "quarantine training-side member; keep validation member in validation"
+    },
+    {
+      "id": "image-near-duplicate-5",
+      "members": [
+        "train/fake/0E3FZDRYBU.jpg",
+        "test/fake/05U5CQI8UO.jpg"
+      ],
+      "pairwise_evidence": [
+        {
+          "dhash64_hamming": 2,
+          "phash64_hamming": 2,
+          "ssim": 0.59471,
+          "grayscale_mae": 11.9993,
+          "orb_ratio_matches": 253,
+          "orb_ransac_inliers": 242
+        }
+      ],
+      "evidence_reference": "evaluation/task10_followup_investigation/STEP_02_IMAGE_SIMILARITY.md",
+      "identity_origin_claim": "not established",
+      "disposition": "quarantine training-side member; preserve test member and test membership"
+    }
+  ],
+  "unresolved_cross_split_candidates": [
+    {
+      "id": "unresolved-image-candidate-1",
+      "members": [
+        "train/real/01272.jpg",
+        "valid/real/01244.jpg"
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 18,
+      "ssim": 0.336938,
+      "grayscale_mae": 37.4861,
+      "orb_ratio_matches": 19,
+      "orb_ransac_inliers": 8,
+      "evidence_reference": "evaluation/task10_followup_investigation/STEP_02_IMAGE_SIMILARITY.md",
+      "identity_origin_claim": "not established",
+      "disposition": "unresolved; conservatively quarantine training-side candidate and retain validation candidate"
+    }
+  ],
+  "candidate_audit": {
+    "prior_confirmed_groups": 2,
+    "new_cross_split_candidates_reviewed": 17,
+    "new_cross_split_candidates_after_followup": {
+      "confirmed_pair_edges": 4,
+      "false_positive": 12,
+      "unresolved": 1
+    },
+    "additional_confirmed_within_validation_pair_edges": 1,
+    "dhash_candidate_threshold_bits": 5,
+    "evidence_references": [
+      "evaluation/task10_readonly_audit/image_candidate_investigation.json",
+      "evaluation/task10_followup_investigation/STEP_02_IMAGE_SIMILARITY.md",
+      "evaluation/task10_followup_investigation/STEP_03_RAW_PROCESSED_IMAGE_LINEAGE.md"
+    ],
+    "limitations": [
+      "Visual and local-feature evidence establishes image-content similarity only; person identity and source-video provenance are unavailable.",
+      "The 17 candidates were generated from a perceptual-hash filter; absence from the candidate list does not prove global source or identity independence.",
+      "U2 (train/fake/0KZ5M7OGUD.jpg and valid/real/01244.jpg) was reclassified as a false positive for near-duplicate image content in the fresh follow-up review; identity remains unknown."
+    ]
+  },
+  "quarantine_training_members": [
+    "train/fake/07YKRRAH71.jpg",
+    "train/fake/07PBF3GJ1L.jpg",
+    "train/fake/030ZSEFH3P.jpg",
+    "train/fake/0C3SNOUVEY.jpg",
+    "train/fake/0E3FZDRYBU.jpg",
+    "train/real/01272.jpg"
+  ]
+}

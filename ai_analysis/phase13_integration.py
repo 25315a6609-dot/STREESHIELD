@@ -434,7 +434,7 @@ if __name__ == "__main__":
     )
 
     print(
-        f"Confidence : "
+        f"Uncalibrated model score : "
         f"{result['confidence']:.2f}%"
     )
 

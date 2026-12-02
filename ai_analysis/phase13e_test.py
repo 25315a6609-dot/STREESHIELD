@@ -348,14 +348,14 @@ try:
 
 
     print(
-        f"Confidence : "
+        f"Uncalibrated model score : "
         f"{result['confidence']:.2f}%"
     )
 
 
     print(
-        "Confidence Level :",
-        result["confidence_level"]
+        "Score calibration note:",
+        result["score_note"]
     )
 
 

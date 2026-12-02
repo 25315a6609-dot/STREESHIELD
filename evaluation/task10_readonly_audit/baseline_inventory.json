@@ -1,0 +1,809 @@
+{
+  "generated_at_utc": "2026-12-02T07:25:31.566855+00:00",
+  "authoritative_runtime_paths": {
+    "image_raw": "D:\\STREESHIELD_Dataset",
+    "image_training_input": "D:\\STREESHIELD_Dataset\\processed",
+    "video_original": "D:\\STREESHIELD_VideoDataset\\original",
+    "video_training_input": "D:\\STREESHIELD_VideoDataset\\split_sequences",
+    "basis": "Defaults in training/train_cnn.py, training/train_3d_cnn.py and preprocessing pipeline scripts; repository-local dataset/ and processed/ are separate auxiliary trees."
+  },
+  "image_dataset": {
+    "raw_counts_by_split_class": {
+      "train": {
+        "real": 1000,
+        "fake": 1000
+      },
+      "valid": {
+        "real": 200,
+        "fake": 200
+      },
+      "test": {
+        "real": 200,
+        "fake": 200
+      }
+    },
+    "raw_total_images": 2800,
+    "processed_counts_by_split_class": {
+      "train": {
+        "real": 980,
+        "fake": 997
+      },
+      "valid": {
+        "real": 196,
+        "fake": 200
+      },
+      "test": {
+        "real": 198,
+        "fake": 200
+      }
+    },
+    "processed_total_images": 2771,
+    "raw_missing_processed_count": 29,
+    "raw_missing_processed_by_split_class": {
+      "train/real": 20,
+      "train/fake": 3,
+      "valid/real": 4,
+      "test/real": 2
+    },
+    "raw_missing_processed_files": [
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00013.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00013.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00061.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00061.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00107.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00107.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00385.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00385.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00533.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00533.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00645.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00645.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00702.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00702.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00724.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00724.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00759.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00759.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00763.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00763.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00772.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00772.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00846.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00846.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00859.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00859.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00916.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00916.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "00960.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\00960.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "01096.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\01096.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "01107.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\01107.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "01162.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\01162.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "01174.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\01174.jpg"
+      },
+      {
+        "split": "train",
+        "class": "real",
+        "filename": "01201.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\real\\01201.jpg"
+      },
+      {
+        "split": "train",
+        "class": "fake",
+        "filename": "06QA6E1WUK.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\fake\\06QA6E1WUK.jpg"
+      },
+      {
+        "split": "train",
+        "class": "fake",
+        "filename": "0HQIID8DIP.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\fake\\0HQIID8DIP.jpg"
+      },
+      {
+        "split": "train",
+        "class": "fake",
+        "filename": "0M2TOUNZL3.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\train\\fake\\0M2TOUNZL3.jpg"
+      },
+      {
+        "split": "valid",
+        "class": "real",
+        "filename": "00024.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\valid\\real\\00024.jpg"
+      },
+      {
+        "split": "valid",
+        "class": "real",
+        "filename": "00112.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\valid\\real\\00112.jpg"
+      },
+      {
+        "split": "valid",
+        "class": "real",
+        "filename": "00118.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\valid\\real\\00118.jpg"
+      },
+      {
+        "split": "valid",
+        "class": "real",
+        "filename": "00970.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\valid\\real\\00970.jpg"
+      },
+      {
+        "split": "test",
+        "class": "real",
+        "filename": "00743.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\test\\real\\00743.jpg"
+      },
+      {
+        "split": "test",
+        "class": "real",
+        "filename": "01268.jpg",
+        "raw_path": "D:\\STREESHIELD_Dataset\\test\\real\\01268.jpg"
+      }
+    ],
+    "processed_without_raw_count": 0,
+    "processed_without_raw_files": [],
+    "no_face_samples_counts": {
+      "train": {
+        "real": 5,
+        "fake": 5
+      },
+      "valid": {
+        "real": 5,
+        "fake": 0
+      },
+      "test": {
+        "real": 5,
+        "fake": 2
+      }
+    },
+    "retry_results_counts": {
+      "train": {
+        "real": 35,
+        "fake": 8
+      },
+      "valid": {
+        "real": 8,
+        "fake": 0
+      },
+      "test": {
+        "real": 10,
+        "fake": 2
+      }
+    }
+  },
+  "video_dataset": {
+    "original_video_counts": {
+      "real": 50,
+      "fake": 50
+    },
+    "original_video_folders": {
+      "real": {},
+      "fake": {}
+    },
+    "extracted_frame_counts_by_class_and_source": {
+      "real": {
+        "folder_count": 50,
+        "file_count": 1320,
+        "per_folder_file_counts": {
+          "033": 41,
+          "035": 22,
+          "036": 17,
+          "044": 17,
+          "055": 20,
+          "097": 24,
+          "134": 18,
+          "147": 34,
+          "159": 17,
+          "175": 26,
+          "183": 20,
+          "192": 15,
+          "210": 42,
+          "241": 15,
+          "252": 29,
+          "253": 26,
+          "263": 15,
+          "266": 24,
+          "272": 17,
+          "284": 25,
+          "339": 23,
+          "392": 75,
+          "396": 27,
+          "469": 21,
+          "481": 21,
+          "585": 18,
+          "599": 20,
+          "644": 21,
+          "648": 24,
+          "654": 21,
+          "657": 28,
+          "672": 28,
+          "712": 28,
+          "716": 32,
+          "720": 29,
+          "811": 28,
+          "828": 16,
+          "830": 26,
+          "866": 26,
+          "878": 37,
+          "917": 23,
+          "920": 19,
+          "924": 63,
+          "942": 25,
+          "943": 24,
+          "945": 39,
+          "980": 20,
+          "986": 42,
+          "992": 36,
+          "994": 16
+        },
+        "empty_folders": []
+      },
+      "fake": {
+        "folder_count": 50,
+        "file_count": 1320,
+        "per_folder_file_counts": {
+          "033_097": 41,
+          "035_036": 22,
+          "036_035": 17,
+          "044_945": 17,
+          "055_147": 20,
+          "097_033": 24,
+          "134_192": 18,
+          "147_055": 34,
+          "159_175": 17,
+          "175_159": 26,
+          "183_253": 20,
+          "192_134": 15,
+          "210_241": 42,
+          "241_210": 15,
+          "252_266": 29,
+          "253_183": 26,
+          "263_284": 15,
+          "266_252": 24,
+          "272_396": 17,
+          "284_263": 25,
+          "339_392": 23,
+          "392_339": 75,
+          "396_272": 27,
+          "469_481": 21,
+          "481_469": 21,
+          "585_599": 18,
+          "599_585": 20,
+          "644_657": 21,
+          "648_654": 24,
+          "654_648": 21,
+          "657_644": 28,
+          "672_720": 28,
+          "712_716": 28,
+          "716_712": 32,
+          "720_672": 29,
+          "811_920": 28,
+          "828_830": 16,
+          "830_828": 26,
+          "866_878": 26,
+          "878_866": 37,
+          "917_924": 23,
+          "920_811": 19,
+          "924_917": 63,
+          "942_943": 25,
+          "943_942": 24,
+          "945_044": 39,
+          "980_992": 20,
+          "986_994": 42,
+          "992_980": 36,
+          "994_986": 16
+        },
+        "empty_folders": []
+      }
+    },
+    "processed_frame_counts_by_class_and_source": {
+      "real": {
+        "folder_count": 50,
+        "file_count": 1317,
+        "per_folder_file_counts": {
+          "033": 41,
+          "035": 22,
+          "036": 17,
+          "044": 17,
+          "055": 20,
+          "097": 24,
+          "134": 18,
+          "147": 34,
+          "159": 17,
+          "175": 26,
+          "183": 20,
+          "192": 15,
+          "210": 42,
+          "241": 15,
+          "252": 29,
+          "253": 26,
+          "263": 15,
+          "266": 24,
+          "272": 17,
+          "284": 25,
+          "339": 23,
+          "392": 75,
+          "396": 27,
+          "469": 21,
+          "481": 21,
+          "585": 18,
+          "599": 20,
+          "644": 21,
+          "648": 24,
+          "654": 21,
+          "657": 28,
+          "672": 28,
+          "712": 28,
+          "716": 32,
+          "720": 26,
+          "811": 28,
+          "828": 16,
+          "830": 26,
+          "866": 26,
+          "878": 37,
+          "917": 23,
+          "920": 19,
+          "924": 63,
+          "942": 25,
+          "943": 24,
+          "945": 39,
+          "980": 20,
+          "986": 42,
+          "992": 36,
+          "994": 16
+        },
+        "empty_folders": []
+      },
+      "fake": {
+        "folder_count": 50,
+        "file_count": 1319,
+        "per_folder_file_counts": {
+          "033_097": 41,
+          "035_036": 22,
+          "036_035": 17,
+          "044_945": 17,
+          "055_147": 20,
+          "097_033": 24,
+          "134_192": 18,
+          "147_055": 34,
+          "159_175": 17,
+          "175_159": 26,
+          "183_253": 20,
+          "192_134": 15,
+          "210_241": 42,
+          "241_210": 15,
+          "252_266": 29,
+          "253_183": 26,
+          "263_284": 15,
+          "266_252": 24,
+          "272_396": 17,
+          "284_263": 25,
+          "339_392": 23,
+          "392_339": 75,
+          "396_272": 27,
+          "469_481": 21,
+          "481_469": 21,
+          "585_599": 18,
+          "599_585": 20,
+          "644_657": 21,
+          "648_654": 24,
+          "654_648": 21,
+          "657_644": 28,
+          "672_720": 28,
+          "712_716": 28,
+          "716_712": 32,
+          "720_672": 28,
+          "811_920": 28,
+          "828_830": 16,
+          "830_828": 26,
+          "866_878": 26,
+          "878_866": 37,
+          "917_924": 23,
+          "920_811": 19,
+          "924_917": 63,
+          "942_943": 25,
+          "943_942": 24,
+          "945_044": 39,
+          "980_992": 20,
+          "986_994": 42,
+          "992_980": 36,
+          "994_986": 16
+        },
+        "empty_folders": []
+      }
+    },
+    "sequence_counts_by_class_and_source": {
+      "real": {
+        "folder_count": 47,
+        "file_count": 60,
+        "per_folder_file_counts": {
+          "033": 2,
+          "035": 1,
+          "036": 1,
+          "044": 1,
+          "055": 1,
+          "097": 1,
+          "134": 1,
+          "147": 2,
+          "159": 1,
+          "175": 1,
+          "183": 1,
+          "210": 2,
+          "252": 1,
+          "253": 1,
+          "266": 1,
+          "272": 1,
+          "284": 1,
+          "339": 1,
+          "392": 4,
+          "396": 1,
+          "469": 1,
+          "481": 1,
+          "585": 1,
+          "599": 1,
+          "644": 1,
+          "648": 1,
+          "654": 1,
+          "657": 1,
+          "672": 1,
+          "712": 1,
+          "716": 2,
+          "720": 1,
+          "811": 1,
+          "828": 1,
+          "830": 1,
+          "866": 1,
+          "878": 2,
+          "917": 1,
+          "920": 1,
+          "924": 3,
+          "942": 1,
+          "943": 1,
+          "945": 2,
+          "980": 1,
+          "986": 2,
+          "992": 2,
+          "994": 1
+        },
+        "empty_folders": []
+      },
+      "fake": {
+        "folder_count": 47,
+        "file_count": 60,
+        "per_folder_file_counts": {
+          "033_097": 2,
+          "035_036": 1,
+          "036_035": 1,
+          "044_945": 1,
+          "055_147": 1,
+          "097_033": 1,
+          "134_192": 1,
+          "147_055": 2,
+          "159_175": 1,
+          "175_159": 1,
+          "183_253": 1,
+          "210_241": 2,
+          "252_266": 1,
+          "253_183": 1,
+          "266_252": 1,
+          "272_396": 1,
+          "284_263": 1,
+          "339_392": 1,
+          "392_339": 4,
+          "396_272": 1,
+          "469_481": 1,
+          "481_469": 1,
+          "585_599": 1,
+          "599_585": 1,
+          "644_657": 1,
+          "648_654": 1,
+          "654_648": 1,
+          "657_644": 1,
+          "672_720": 1,
+          "712_716": 1,
+          "716_712": 2,
+          "720_672": 1,
+          "811_920": 1,
+          "828_830": 1,
+          "830_828": 1,
+          "866_878": 1,
+          "878_866": 2,
+          "917_924": 1,
+          "920_811": 1,
+          "924_917": 3,
+          "942_943": 1,
+          "943_942": 1,
+          "945_044": 2,
+          "980_992": 1,
+          "986_994": 2,
+          "992_980": 2,
+          "994_986": 1
+        },
+        "empty_folders": []
+      }
+    },
+    "split_sequence_counts": {
+      "train": {
+        "real": 40,
+        "fake": 40
+      },
+      "valid": {
+        "real": 10,
+        "fake": 10
+      },
+      "test": {
+        "real": 10,
+        "fake": 10
+      }
+    },
+    "split_source_video_folders_and_sequence_counts": {
+      "train": {
+        "real": {
+          "033": 2,
+          "035": 1,
+          "036": 1,
+          "044": 1,
+          "097": 1,
+          "134": 1,
+          "183": 1,
+          "253": 1,
+          "272": 1,
+          "284": 1,
+          "339": 1,
+          "392": 4,
+          "396": 1,
+          "469": 1,
+          "481": 1,
+          "585": 1,
+          "599": 1,
+          "644": 1,
+          "657": 1,
+          "811": 1,
+          "828": 1,
+          "830": 1,
+          "866": 1,
+          "878": 2,
+          "920": 1,
+          "942": 1,
+          "943": 1,
+          "945": 2,
+          "980": 1,
+          "986": 2,
+          "992": 2,
+          "994": 1
+        },
+        "fake": {
+          "033_097": 2,
+          "035_036": 1,
+          "036_035": 1,
+          "044_945": 1,
+          "097_033": 1,
+          "134_192": 1,
+          "183_253": 1,
+          "253_183": 1,
+          "272_396": 1,
+          "284_263": 1,
+          "339_392": 1,
+          "392_339": 4,
+          "396_272": 1,
+          "469_481": 1,
+          "481_469": 1,
+          "585_599": 1,
+          "599_585": 1,
+          "644_657": 1,
+          "657_644": 1,
+          "811_920": 1,
+          "828_830": 1,
+          "830_828": 1,
+          "866_878": 1,
+          "878_866": 2,
+          "920_811": 1,
+          "942_943": 1,
+          "943_942": 1,
+          "945_044": 2,
+          "980_992": 1,
+          "986_994": 2,
+          "992_980": 2,
+          "994_986": 1
+        }
+      },
+      "valid": {
+        "real": {
+          "159": 1,
+          "175": 1,
+          "210": 2,
+          "672": 1,
+          "720": 1,
+          "917": 1,
+          "924": 3
+        },
+        "fake": {
+          "159_175": 1,
+          "175_159": 1,
+          "210_241": 2,
+          "672_720": 1,
+          "720_672": 1,
+          "917_924": 1,
+          "924_917": 3
+        }
+      },
+      "test": {
+        "real": {
+          "055": 1,
+          "147": 2,
+          "252": 1,
+          "266": 1,
+          "648": 1,
+          "654": 1,
+          "712": 1,
+          "716": 2
+        },
+        "fake": {
+          "055_147": 1,
+          "147_055": 2,
+          "252_266": 1,
+          "266_252": 1,
+          "648_654": 1,
+          "654_648": 1,
+          "712_716": 1,
+          "716_712": 2
+        }
+      }
+    },
+    "processed_sources_with_fewer_than_16_frames_or_no_sequences": [
+      {
+        "class": "real",
+        "source_folder": "192",
+        "processed_frame_count": 15,
+        "sequence_count": 0,
+        "original_video_exists": true
+      },
+      {
+        "class": "real",
+        "source_folder": "241",
+        "processed_frame_count": 15,
+        "sequence_count": 0,
+        "original_video_exists": true
+      },
+      {
+        "class": "real",
+        "source_folder": "263",
+        "processed_frame_count": 15,
+        "sequence_count": 0,
+        "original_video_exists": true
+      },
+      {
+        "class": "fake",
+        "source_folder": "192_134",
+        "processed_frame_count": 15,
+        "sequence_count": 0,
+        "original_video_exists": true
+      },
+      {
+        "class": "fake",
+        "source_folder": "241_210",
+        "processed_frame_count": 15,
+        "sequence_count": 0,
+        "original_video_exists": true
+      },
+      {
+        "class": "fake",
+        "source_folder": "263_284",
+        "processed_frame_count": 15,
+        "sequence_count": 0,
+        "original_video_exists": true
+      }
+    ]
+  },
+  "auxiliary_repository_trees": {
+    "repo_dataset_top_level": [
+      "images",
+      "vedios"
+    ],
+    "repo_processed_counts_by_split_class": {
+      "train": {
+        "real": 0,
+        "fake": 0
+      },
+      "valid": {
+        "real": 0,
+        "fake": 0
+      },
+      "test": {
+        "real": 0,
+        "fake": 0
+      }
+    },
+    "repo_processed_total_images": 0
+  },
+  "file_hash_manifest_summary": {
+    "file_count": 11279,
+    "total_bytes": 1889080670,
+    "membership_and_content_digest_sha256": "47393db5e27f4bab861a5d35053478eac4bd3e0aada4ec6d9e4f06a5affea4a3"
+  },
+  "historical_reports_not_treated_as_current_observation": [
+    "E:\\streesheild\\dataset_report.txt",
+    "D:\\STREESHIELD_VideoDataset\\video_dataset_report.json"
+  ]
+}

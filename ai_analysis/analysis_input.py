@@ -63,7 +63,7 @@ class AIAnalysisInput:
         if not 0 <= self.confidence <= 100:
 
             raise ValueError(
-                "Confidence must be between 0 and 100."
+                "Model score must be between 0 and 100."
             )
 
         if self.raw_probability is not None:

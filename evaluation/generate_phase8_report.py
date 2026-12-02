@@ -79,7 +79,7 @@ artifacts = [
 basic_wins = 3
 cnn3d_wins = 2
 
-overall_winner = "Basic CNN"
+overall_winner = "None; no independently validated winner"
 
 
 # ==================================================
@@ -207,7 +207,7 @@ also classified as FAKE.
 
 
 ============================================================
-7. METRIC WINNERS
+7. HISTORICAL METRIC LEADERS - NOT VALIDATED
 ============================================================
 
 Accuracy   -> Basic CNN
@@ -221,16 +221,20 @@ Basic CNN metric wins = 3
 
 
 ============================================================
-8. OVERALL WINNER
+8. VALIDITY
 ============================================================
 
-OVERALL BASELINE WINNER: BASIC CNN
+OVERALL VALIDATED WINNER: NONE
+
+The image test metrics are not independent because later review confirmed
+near-duplicates across train/validation/test. The video model predicted all
+test sequences as FAKE on a small test set with unproven source independence.
 
 
 Reason:
 
-The Basic CNN achieved higher Accuracy, Precision, and
-ROC-AUC and produced substantially more balanced predictions.
+The Basic CNN had higher historical Accuracy, Precision, and
+ROC-AUC on a test split that is not independent.
 
 The 3D CNN achieved higher Recall and a slightly higher
 F1-score, but this occurred because it classified every
@@ -241,9 +245,9 @@ test sequence as FAKE.
 9. BASIC CNN STRENGTHS
 ============================================================
 
-1. Better overall baseline accuracy.
-2. Higher precision.
-3. Higher ROC-AUC.
+1. Higher historical accuracy, precision, and ROC-AUC on a non-independent split.
+2. No reliable performance advantage has been established.
+3. Independent testing remains required.
 4. Produces both REAL and FAKE predictions.
 5. Simpler image-based inference.
 6. Requires fewer temporal resources than a 3D CNN.
@@ -267,7 +271,7 @@ test sequence as FAKE.
 1. Processes multiple frames simultaneously.
 2. Can learn spatial and temporal features jointly.
 3. Has the potential to detect temporal inconsistencies.
-4. Achieved 100% recall on this particular test set.
+4. Its historical 100% recall reflects its all-FAKE predictions and is not evidence of reliability.
 
 
 ============================================================
@@ -289,19 +293,18 @@ test sequence as FAKE.
 13. FINAL INTERPRETATION
 ============================================================
 
-The Basic CNN is the stronger model in the current
-STREESHIELD baseline experiment.
+Historical metrics favored the image model on some measures,
+but its test split is not independent after near-duplicate
+leakage was confirmed. The video model also failed to separate
+classes on its small, source-uncertain test set. No validated
+winner or causal explanation is established.
 
 The result does NOT mean that Basic CNNs are inherently
 better than 3D CNNs for deepfake detection.
 
-Instead, the result indicates that the current 3D CNN
-did not have sufficient video-sequence training diversity
-to generalize reliably.
-
-The 3D CNN successfully demonstrated that the architecture
-can learn from the sequences during the overfitting sanity
-test, but it failed to generalize on the held-out test set.
+The 3D CNN's overfitting sanity test does not demonstrate
+generalization; it predicted every sequence in the historical
+test evaluation as FAKE.
 
 A larger video dataset, more independent source videos,
 more temporal sequences per video, and stronger video-model
@@ -356,8 +359,14 @@ Basic CNN:
 66.67% F1-score
 47.00% ROC-AUC
 
-Overall baseline winner:
-BASIC CNN
+Overall validated winner:
+NONE
+
+Validity warning:
+The historical image metrics are not independent because later review
+confirmed near-duplicates across train/validation/test. The video model
+predicted all test sequences as FAKE on a small test set with unproven
+source independence. These metrics must not be used to claim a winner.
 
 ============================================================
                   END OF PHASE 8

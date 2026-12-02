@@ -112,7 +112,7 @@ print(
 )
 
 print(
-    f"Confidence: {confidence:.2f}%"
+    f"Uncalibrated model score: {confidence:.2f}%"
 )
 
 print("========================================")

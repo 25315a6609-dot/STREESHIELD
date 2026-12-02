@@ -102,14 +102,14 @@ def render_result_card(
 
         st.success(
             f"🟢 REAL\n\n"
-            f"**{confidence:.2f}% Confidence**"
+            f"**Uncalibrated model score: {confidence:.2f}%**"
         )
 
     else:
 
         st.error(
             f"🔴 FAKE\n\n"
-            f"**{confidence:.2f}% Confidence**"
+            f"**Uncalibrated model score: {confidence:.2f}%**"
         )
 
 

@@ -1,3 +1,5 @@
+import os
+
 import tensorflow as tf
 
 
@@ -5,8 +7,22 @@ import tensorflow as tf
 # PATHS
 # --------------------------------------------------
 
-MODEL_PATH = r"E:\streesheild\models\trained_basic_cnn.keras"
-DATASET_PATH = r"D:\STREESHIELD_Dataset\processed"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.getenv(
+    "STREESHIELD_IMAGE_OUTPUT_MODEL",
+    os.path.join(
+        PROJECT_ROOT,
+        "models",
+        "basic_cnn_leakage_aware_candidate.keras",
+    ),
+)
+DATASET_PATH = os.getenv("STREESHIELD_IMAGE_EVALUATION_DATASET")
+if not DATASET_PATH:
+    raise RuntimeError(
+        "Set STREESHIELD_IMAGE_EVALUATION_DATASET to a fresh independent "
+        "test directory. The previously used test split is not eligible for "
+        "another final evaluation."
+    )
 
 
 # --------------------------------------------------
@@ -33,7 +49,7 @@ print("Model output shape:", model.output_shape)
 # --------------------------------------------------
 
 test_dataset = tf.keras.utils.image_dataset_from_directory(
-    rf"{DATASET_PATH}\test",
+    DATASET_PATH,
     labels="inferred",
     label_mode="binary",
     class_names=["real", "fake"],

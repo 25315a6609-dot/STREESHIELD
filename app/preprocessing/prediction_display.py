@@ -7,7 +7,7 @@ import streamlit as st
 
 def display_prediction(label, confidence):
     """
-    Display a REAL/FAKE prediction with confidence.
+    Display a REAL/FAKE prediction with its uncalibrated model score.
     """
 
     st.divider()
@@ -25,13 +25,13 @@ def display_prediction(label, confidence):
         )
 
     st.metric(
-        "Confidence",
+        "Uncalibrated model score",
         f"{confidence:.2f}%"
     )
 
     st.caption(
-        "Confidence represents the model's probability-based "
-        "prediction for the displayed class."
+        "This is the maximum sigmoid output for the displayed class, "
+        "not a calibrated probability of correctness."
     )
 
 

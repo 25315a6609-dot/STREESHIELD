@@ -1,0 +1,196 @@
+{
+    "evaluation_status": "historical_unreliable_small_test",
+    "independent_source_test_valid": false,
+    "validity_warning": "The model predicted every test sequence as FAKE. The test contains only 20 sequences and source independence is unproven.",
+    "model_path": "E:\\streesheild\\models\\trained_3d_cnn.keras",
+    "dataset_path": "D:\\STREESHIELD_VideoDataset\\split_sequences",
+    "test_sequences": 20,
+    "class_counts": {
+        "real": 10,
+        "fake": 10
+    },
+    "sequence_level": {
+        "test_loss": 0.6931334733963013,
+        "sample_count": 20,
+        "class_counts": {
+            "real": 10,
+            "fake": 10
+        },
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1_score": 0.6666666666666666,
+        "roc_auc": 0.47,
+        "roc_auc_status": "defined",
+        "confusion_matrix": [
+            [
+                0,
+                10
+            ],
+            [
+                0,
+                10
+            ]
+        ],
+        "per_class": {
+            "real": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "support": 10
+            },
+            "fake": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1_score": 0.6666666666666666,
+                "support": 10
+            }
+        },
+        "macro_average": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1_score": 0.3333333333333333
+        },
+        "weighted_average": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1_score": 0.3333333333333333
+        },
+        "probability_min": 0.500714898109436,
+        "probability_max": 0.5014483332633972,
+        "probability_mean": 0.5010272264480591
+    },
+    "video_level": {
+        "sample_count": 16,
+        "class_counts": {
+            "real": 8,
+            "fake": 8
+        },
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1_score": 0.6666666666666666,
+        "roc_auc": 0.546875,
+        "roc_auc_status": "defined",
+        "confusion_matrix": [
+            [
+                0,
+                8
+            ],
+            [
+                0,
+                8
+            ]
+        ],
+        "per_class": {
+            "real": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1_score": 0.0,
+                "support": 8
+            },
+            "fake": {
+                "precision": 0.5,
+                "recall": 1.0,
+                "f1_score": 0.6666666666666666,
+                "support": 8
+            }
+        },
+        "macro_average": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1_score": 0.3333333333333333
+        },
+        "weighted_average": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1_score": 0.3333333333333333
+        },
+        "test_videos": 16,
+        "aggregation_unit": "class/video folder; source-pair dependence is not removed",
+        "video_probabilities": {
+            "fake/055_147": {
+                "mean_probability": 0.5013555288314819,
+                "sequence_count": 1,
+                "label": 1
+            },
+            "fake/147_055": {
+                "mean_probability": 0.5007712543010712,
+                "sequence_count": 2,
+                "label": 1
+            },
+            "fake/252_266": {
+                "mean_probability": 0.5014483332633972,
+                "sequence_count": 1,
+                "label": 1
+            },
+            "fake/266_252": {
+                "mean_probability": 0.5007390975952148,
+                "sequence_count": 1,
+                "label": 1
+            },
+            "fake/648_654": {
+                "mean_probability": 0.5008857846260071,
+                "sequence_count": 1,
+                "label": 1
+            },
+            "fake/654_648": {
+                "mean_probability": 0.5011247992515564,
+                "sequence_count": 1,
+                "label": 1
+            },
+            "fake/712_716": {
+                "mean_probability": 0.5013343691825867,
+                "sequence_count": 1,
+                "label": 1
+            },
+            "fake/716_712": {
+                "mean_probability": 0.5009609758853912,
+                "sequence_count": 2,
+                "label": 1
+            },
+            "real/055": {
+                "mean_probability": 0.5012046694755554,
+                "sequence_count": 1,
+                "label": 0
+            },
+            "real/147": {
+                "mean_probability": 0.5009260475635529,
+                "sequence_count": 2,
+                "label": 0
+            },
+            "real/252": {
+                "mean_probability": 0.5010441541671753,
+                "sequence_count": 1,
+                "label": 0
+            },
+            "real/266": {
+                "mean_probability": 0.500715970993042,
+                "sequence_count": 1,
+                "label": 0
+            },
+            "real/648": {
+                "mean_probability": 0.5009169578552246,
+                "sequence_count": 1,
+                "label": 0
+            },
+            "real/654": {
+                "mean_probability": 0.5012232065200806,
+                "sequence_count": 1,
+                "label": 0
+            },
+            "real/712": {
+                "mean_probability": 0.5011825561523438,
+                "sequence_count": 1,
+                "label": 0
+            },
+            "real/716": {
+                "mean_probability": 0.5010268092155457,
+                "sequence_count": 2,
+                "label": 0
+            }
+        }
+    },
+    "threshold": 0.5,
+    "threshold_selection": "fixed default; not tuned on the test set"
+}

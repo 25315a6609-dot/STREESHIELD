@@ -1,0 +1,131 @@
+{
+  "valid": true,
+  "issues": [],
+  "raw_images": 2800,
+  "processed_source_images": 2771,
+  "active_images": 2765,
+  "quarantined_images": 6,
+  "raw_counts": {
+    "test/fake": 200,
+    "test/real": 200,
+    "train/fake": 1000,
+    "train/real": 1000,
+    "valid/fake": 200,
+    "valid/real": 200
+  },
+  "processed_source_counts": {
+    "test/fake": 200,
+    "test/real": 198,
+    "train/fake": 997,
+    "train/real": 980,
+    "valid/fake": 200,
+    "valid/real": 196
+  },
+  "active_counts": {
+    "test/fake": 200,
+    "test/real": 198,
+    "train/fake": 992,
+    "train/real": 979,
+    "valid/fake": 200,
+    "valid/real": 196
+  },
+  "test_membership_preserved": true,
+  "test_images": 398,
+  "missing_processed_counterparts": [
+    "test/real/00743.jpg",
+    "test/real/01268.jpg",
+    "train/fake/06QA6E1WUK.jpg",
+    "train/fake/0HQIID8DIP.jpg",
+    "train/fake/0M2TOUNZL3.jpg",
+    "train/real/00013.jpg",
+    "train/real/00061.jpg",
+    "train/real/00107.jpg",
+    "train/real/00385.jpg",
+    "train/real/00533.jpg",
+    "train/real/00645.jpg",
+    "train/real/00702.jpg",
+    "train/real/00724.jpg",
+    "train/real/00759.jpg",
+    "train/real/00763.jpg",
+    "train/real/00772.jpg",
+    "train/real/00846.jpg",
+    "train/real/00859.jpg",
+    "train/real/00916.jpg",
+    "train/real/00960.jpg",
+    "train/real/01096.jpg",
+    "train/real/01107.jpg",
+    "train/real/01162.jpg",
+    "train/real/01174.jpg",
+    "train/real/01201.jpg",
+    "valid/real/00024.jpg",
+    "valid/real/00112.jpg",
+    "valid/real/00118.jpg",
+    "valid/real/00970.jpg"
+  ],
+  "orphan_processed_images": [],
+  "quarantined_training_members": [
+    "train/fake/030ZSEFH3P.jpg",
+    "train/fake/07PBF3GJ1L.jpg",
+    "train/fake/07YKRRAH71.jpg",
+    "train/fake/0C3SNOUVEY.jpg",
+    "train/fake/0E3FZDRYBU.jpg",
+    "train/real/01272.jpg"
+  ],
+  "reviewed_groups": [
+    {
+      "id": "image-near-duplicate-1",
+      "kind": "confirmed_near_duplicate",
+      "active_splits": [
+        "valid"
+      ],
+      "all_members_accounted_for": true
+    },
+    {
+      "id": "image-near-duplicate-2",
+      "kind": "confirmed_near_duplicate",
+      "active_splits": [
+        "valid"
+      ],
+      "all_members_accounted_for": true
+    },
+    {
+      "id": "image-near-duplicate-3",
+      "kind": "confirmed_near_duplicate",
+      "active_splits": [
+        "valid"
+      ],
+      "all_members_accounted_for": true
+    },
+    {
+      "id": "image-near-duplicate-4",
+      "kind": "confirmed_near_duplicate",
+      "active_splits": [
+        "valid"
+      ],
+      "all_members_accounted_for": true
+    },
+    {
+      "id": "image-near-duplicate-5",
+      "kind": "confirmed_near_duplicate",
+      "active_splits": [
+        "test"
+      ],
+      "all_members_accounted_for": true
+    },
+    {
+      "id": "unresolved-image-candidate-1",
+      "kind": "unresolved_candidate",
+      "active_splits": [
+        "valid"
+      ],
+      "all_members_accounted_for": true
+    }
+  ],
+  "active_exact_duplicate_groups": [],
+  "cross_split_exact_duplicate_groups": [],
+  "source_data_modified": false,
+  "generated_at_utc": "2026-12-02T10:57:42.054851+00:00",
+  "raw_dataset_root": "D:\\STREESHIELD_Dataset",
+  "processed_source_root": "D:\\STREESHIELD_Dataset\\processed",
+  "output_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware"
+}

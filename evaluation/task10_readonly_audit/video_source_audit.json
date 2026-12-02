@@ -1,0 +1,2782 @@
+{
+  "generated_at_utc": "2026-12-02T07:45:21.361315+00:00",
+  "dataset_root": "D:\\STREESHIELD_VideoDataset",
+  "training_input": "D:\\STREESHIELD_VideoDataset\\split_sequences",
+  "read_only": true,
+  "original_video_counts_by_class": {
+    "real": 50,
+    "fake": 50
+  },
+  "original_video_stems_by_class": {
+    "real": [
+      "033",
+      "035",
+      "036",
+      "044",
+      "055",
+      "097",
+      "134",
+      "147",
+      "159",
+      "175",
+      "183",
+      "192",
+      "210",
+      "241",
+      "252",
+      "253",
+      "263",
+      "266",
+      "272",
+      "284",
+      "339",
+      "392",
+      "396",
+      "469",
+      "481",
+      "585",
+      "599",
+      "644",
+      "648",
+      "654",
+      "657",
+      "672",
+      "712",
+      "716",
+      "720",
+      "811",
+      "828",
+      "830",
+      "866",
+      "878",
+      "917",
+      "920",
+      "924",
+      "942",
+      "943",
+      "945",
+      "980",
+      "986",
+      "992",
+      "994"
+    ],
+    "fake": [
+      "033_097",
+      "035_036",
+      "036_035",
+      "044_945",
+      "055_147",
+      "097_033",
+      "134_192",
+      "147_055",
+      "159_175",
+      "175_159",
+      "183_253",
+      "192_134",
+      "210_241",
+      "241_210",
+      "252_266",
+      "253_183",
+      "263_284",
+      "266_252",
+      "272_396",
+      "284_263",
+      "339_392",
+      "392_339",
+      "396_272",
+      "469_481",
+      "481_469",
+      "585_599",
+      "599_585",
+      "644_657",
+      "648_654",
+      "654_648",
+      "657_644",
+      "672_720",
+      "712_716",
+      "716_712",
+      "720_672",
+      "811_920",
+      "828_830",
+      "830_828",
+      "866_878",
+      "878_866",
+      "917_924",
+      "920_811",
+      "924_917",
+      "942_943",
+      "943_942",
+      "945_044",
+      "980_992",
+      "986_994",
+      "992_980",
+      "994_986"
+    ]
+  },
+  "fake_filename_source_relationships": {
+    "parsed_fake_original_count": 50,
+    "all_fake_original_names_parse": true,
+    "pairs_with_both_real_originals_present": 50,
+    "missing_real_original_source_pairs": [],
+    "malformed_names": [],
+    "assumption": "fake a_b names are interpreted as derived from real source IDs a and b; filenames do not independently prove source identity."
+  },
+  "inventory": {
+    "extracted_frames_by_class": {
+      "real": 1320,
+      "fake": 1320
+    },
+    "processed_frames_by_class": {
+      "real": 1317,
+      "fake": 1319
+    },
+    "source_sequences_by_class": {
+      "real": 60,
+      "fake": 60
+    },
+    "sequence_folders_by_class": {
+      "real": 47,
+      "fake": 47
+    },
+    "split_sequence_counts": {
+      "train": {
+        "real": 40,
+        "fake": 40
+      },
+      "valid": {
+        "real": 10,
+        "fake": 10
+      },
+      "test": {
+        "real": 10,
+        "fake": 10
+      }
+    },
+    "split_video_folders": {
+      "train": {
+        "real": 32,
+        "fake": 32
+      },
+      "valid": {
+        "real": 7,
+        "fake": 7
+      },
+      "test": {
+        "real": 8,
+        "fake": 8
+      }
+    },
+    "frame_processing_gaps": [
+      {
+        "class": "real",
+        "source_folder": "720",
+        "missing_processed": [
+          "720_frame_00000.jpg",
+          "720_frame_00020.jpg",
+          "720_frame_00560.jpg"
+        ],
+        "processed_without_extracted": []
+      },
+      {
+        "class": "fake",
+        "source_folder": "720_672",
+        "missing_processed": [
+          "720_672_frame_00000.jpg"
+        ],
+        "processed_without_extracted": []
+      }
+    ],
+    "frame_to_sequence_chunk_mismatches": [],
+    "sequence_metadata_errors": []
+  },
+  "source_to_split_sequence_hash_validation": {
+    "source_sequence_files": 120,
+    "copies_missing_nonunique_or_hash_mismatched": [],
+    "sequence_hash_records": [
+      {
+        "class": "real",
+        "relative_path": "033\\033_sequence_000.npy",
+        "source_sha256": "4bc594f7080ed4a83b016e98a0e12691b9af777f569d303a62313391c5fbbc5a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "4bc594f7080ed4a83b016e98a0e12691b9af777f569d303a62313391c5fbbc5a"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "033\\033_sequence_001.npy",
+        "source_sha256": "eb1d1678975dde4e13c0eed0c5b48e82c90fa41afebd5797a1547e1b5efe9f2b",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "eb1d1678975dde4e13c0eed0c5b48e82c90fa41afebd5797a1547e1b5efe9f2b"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "035\\035_sequence_000.npy",
+        "source_sha256": "f728ec7fd55f094105784e79224a5f51d33011aee741d6e95a4d35ae16fe698e",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "f728ec7fd55f094105784e79224a5f51d33011aee741d6e95a4d35ae16fe698e"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "036\\036_sequence_000.npy",
+        "source_sha256": "e375df531e05ec51778d18e55289e6dac99970dfdb3ecd538a593e7066b5220e",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "e375df531e05ec51778d18e55289e6dac99970dfdb3ecd538a593e7066b5220e"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "044\\044_sequence_000.npy",
+        "source_sha256": "e439cc9a498f81443bdd9b4a8e8cdf13e8c413caa87a7422cdf9b0b62ae04846",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "e439cc9a498f81443bdd9b4a8e8cdf13e8c413caa87a7422cdf9b0b62ae04846"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "055\\055_sequence_000.npy",
+        "source_sha256": "042ddd2594e989c337453b5197db01b53ada3160010ca45d9989f36750722244",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "042ddd2594e989c337453b5197db01b53ada3160010ca45d9989f36750722244"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "097\\097_sequence_000.npy",
+        "source_sha256": "1311e0201a3806dd530d9f3e344fdf0e96abf0db3fe64950dced82619c1d02a2",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "1311e0201a3806dd530d9f3e344fdf0e96abf0db3fe64950dced82619c1d02a2"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "134\\134_sequence_000.npy",
+        "source_sha256": "1625e90aa4fa496b9589a28120f29459e40ef2388f580be56b23b87aa57e296e",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "1625e90aa4fa496b9589a28120f29459e40ef2388f580be56b23b87aa57e296e"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "147\\147_sequence_000.npy",
+        "source_sha256": "d1ae9f8681e5e133751f4319ca3b6fd4c2e3752ffc8d0c4a2f27b3461aaf5c69",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "d1ae9f8681e5e133751f4319ca3b6fd4c2e3752ffc8d0c4a2f27b3461aaf5c69"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "147\\147_sequence_001.npy",
+        "source_sha256": "8a17814a76ef9bf544e0d9aa526d69c4e9ca65965f94ece4cebae0b7d42c90d7",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "8a17814a76ef9bf544e0d9aa526d69c4e9ca65965f94ece4cebae0b7d42c90d7"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "159\\159_sequence_000.npy",
+        "source_sha256": "8006c3299cacbb902b218b1af345bb5f02def4c87242dd8a40369f67fb6145f2",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "8006c3299cacbb902b218b1af345bb5f02def4c87242dd8a40369f67fb6145f2"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "175\\175_sequence_000.npy",
+        "source_sha256": "f679294dce39fdb0b67386fde093fced8002125ec4d37a3d32d88a14d5a6f8e2",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "f679294dce39fdb0b67386fde093fced8002125ec4d37a3d32d88a14d5a6f8e2"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "183\\183_sequence_000.npy",
+        "source_sha256": "5979f7ca44f9d143f62ccfe3e2cdb762311fc337989b896905bd411183acca7a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "5979f7ca44f9d143f62ccfe3e2cdb762311fc337989b896905bd411183acca7a"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "210\\210_sequence_000.npy",
+        "source_sha256": "410e50819781497b16094cdb7a50771447e76d6f87b415491152cb5aa094f175",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "410e50819781497b16094cdb7a50771447e76d6f87b415491152cb5aa094f175"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "210\\210_sequence_001.npy",
+        "source_sha256": "ae21ef329e34234968dc13a85e203878ccdca219919151b09dd98b630bacaa98",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "ae21ef329e34234968dc13a85e203878ccdca219919151b09dd98b630bacaa98"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "252\\252_sequence_000.npy",
+        "source_sha256": "51a2cba933495c12e8ce28d9b6ce1fad751e35ffc1c90735e07fb473cbd95f95",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "51a2cba933495c12e8ce28d9b6ce1fad751e35ffc1c90735e07fb473cbd95f95"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "253\\253_sequence_000.npy",
+        "source_sha256": "7c84b0e8b0f9fbfd41d79a0e7636abd9514b50871bba86e4f844648267bd980c",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "7c84b0e8b0f9fbfd41d79a0e7636abd9514b50871bba86e4f844648267bd980c"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "266\\266_sequence_000.npy",
+        "source_sha256": "fc35f42fcead8229ab2e69fc1592a232e9106158987b8e3030c5b28795c4af64",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "fc35f42fcead8229ab2e69fc1592a232e9106158987b8e3030c5b28795c4af64"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "272\\272_sequence_000.npy",
+        "source_sha256": "4973818dda28dba04ef21a03aa9334b13d484a07b5a1ec6d26a6d1981a1f4d57",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "4973818dda28dba04ef21a03aa9334b13d484a07b5a1ec6d26a6d1981a1f4d57"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "284\\284_sequence_000.npy",
+        "source_sha256": "d34024b4e2e15163eadd35492e7fa107472236e28a19bb70047cf648df461417",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "d34024b4e2e15163eadd35492e7fa107472236e28a19bb70047cf648df461417"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "339\\339_sequence_000.npy",
+        "source_sha256": "5e5dec5179c5189c982a35815f583b70298a44c1deb3aa8bc14a4f6666b9856a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "5e5dec5179c5189c982a35815f583b70298a44c1deb3aa8bc14a4f6666b9856a"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "392\\392_sequence_000.npy",
+        "source_sha256": "0ee7424b580e85c618191fc8ff267b88fa7be27e9a59d6d38d548214af010b41",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "0ee7424b580e85c618191fc8ff267b88fa7be27e9a59d6d38d548214af010b41"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "392\\392_sequence_001.npy",
+        "source_sha256": "3512c6cd7ef6c9753602bec9820408cd5a6d02708ef0336db1d913ee2d8df8c7",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "3512c6cd7ef6c9753602bec9820408cd5a6d02708ef0336db1d913ee2d8df8c7"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "392\\392_sequence_002.npy",
+        "source_sha256": "835974b18d66c08fa901c617c1774d0a445776f0005cc6f33a060f258b433ca4",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "835974b18d66c08fa901c617c1774d0a445776f0005cc6f33a060f258b433ca4"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "392\\392_sequence_003.npy",
+        "source_sha256": "f4e63d68b46793a2448080e1196686611d115747bbd6fb9f3e55571d2edd7952",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "f4e63d68b46793a2448080e1196686611d115747bbd6fb9f3e55571d2edd7952"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "396\\396_sequence_000.npy",
+        "source_sha256": "06d8a2e26976cd0d0cbf6aa7c4b8c6c763f9855d353353fd5756146e1d58bae1",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "06d8a2e26976cd0d0cbf6aa7c4b8c6c763f9855d353353fd5756146e1d58bae1"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "469\\469_sequence_000.npy",
+        "source_sha256": "6eade7d9a2701ef8481cd374441b27dbd48fcaa5e9d79f0f9c0630dfbb5f7be4",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "6eade7d9a2701ef8481cd374441b27dbd48fcaa5e9d79f0f9c0630dfbb5f7be4"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "481\\481_sequence_000.npy",
+        "source_sha256": "0afd874ceffb3cb692e2bd6278f8a01eeda52b39eef840f105e8ef95bc359294",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "0afd874ceffb3cb692e2bd6278f8a01eeda52b39eef840f105e8ef95bc359294"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "585\\585_sequence_000.npy",
+        "source_sha256": "c57f262269a8853b5d8a340457c18fb7581a78263e5e8de6e7e1f5b55c48744a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "c57f262269a8853b5d8a340457c18fb7581a78263e5e8de6e7e1f5b55c48744a"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "599\\599_sequence_000.npy",
+        "source_sha256": "10e99b1d007e9877c5a2e18aaf943ea22da1bc66a959ec9ccf90c7256747cd3d",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "10e99b1d007e9877c5a2e18aaf943ea22da1bc66a959ec9ccf90c7256747cd3d"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "644\\644_sequence_000.npy",
+        "source_sha256": "b932ed793f2f4b195284dc22b9d7e7f26067a624078f3ecebb95bf4ce4f35631",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b932ed793f2f4b195284dc22b9d7e7f26067a624078f3ecebb95bf4ce4f35631"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "648\\648_sequence_000.npy",
+        "source_sha256": "b07377229f10f2b7116c356a8de8a23cfd6ecf71177a6aa99b1e98ad83681075",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "b07377229f10f2b7116c356a8de8a23cfd6ecf71177a6aa99b1e98ad83681075"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "654\\654_sequence_000.npy",
+        "source_sha256": "5c4adde139e5c6d21a7f971cb7fe8132efc5f05dee791f90b386cac9bd311459",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "5c4adde139e5c6d21a7f971cb7fe8132efc5f05dee791f90b386cac9bd311459"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "657\\657_sequence_000.npy",
+        "source_sha256": "6d8bec8c8336edb467d3ab8fd0f19cd2c57de44e66bec5a0fdf430b5c0e721ca",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "6d8bec8c8336edb467d3ab8fd0f19cd2c57de44e66bec5a0fdf430b5c0e721ca"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "672\\672_sequence_000.npy",
+        "source_sha256": "8c3f2db1df23ba0816a91e0d7dd4e43bd71395dd5055d29c2efd5b476cc0c71f",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "8c3f2db1df23ba0816a91e0d7dd4e43bd71395dd5055d29c2efd5b476cc0c71f"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "712\\712_sequence_000.npy",
+        "source_sha256": "2f42791f8ddfd9d8247d4d7c1115d62e40cd3cec13b4ed7dd196519be10a600d",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "2f42791f8ddfd9d8247d4d7c1115d62e40cd3cec13b4ed7dd196519be10a600d"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "716\\716_sequence_000.npy",
+        "source_sha256": "efdce6f8fbd65a4a9ddab658221d2c54f1e1f7fffc0688d0465687aed98260d2",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "efdce6f8fbd65a4a9ddab658221d2c54f1e1f7fffc0688d0465687aed98260d2"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "716\\716_sequence_001.npy",
+        "source_sha256": "6152ffaf84c2282c21b6bb7b487b188bbf8adedec01c871a91b9cd322e4c0b70",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "6152ffaf84c2282c21b6bb7b487b188bbf8adedec01c871a91b9cd322e4c0b70"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "720\\720_sequence_000.npy",
+        "source_sha256": "2c51084178ce8a4b6906a26ee003669fadac06da48454932b5a7d7aee2bcb680",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "2c51084178ce8a4b6906a26ee003669fadac06da48454932b5a7d7aee2bcb680"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "811\\811_sequence_000.npy",
+        "source_sha256": "11a2b47795caed4239363de5f7b4c3e52001245cec59d9d7c292600082b17d8a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "11a2b47795caed4239363de5f7b4c3e52001245cec59d9d7c292600082b17d8a"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "828\\828_sequence_000.npy",
+        "source_sha256": "5ed2a6ece6058169f6003bc633bf8868efbdde7dacab4d0c10238759ce782bc1",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "5ed2a6ece6058169f6003bc633bf8868efbdde7dacab4d0c10238759ce782bc1"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "830\\830_sequence_000.npy",
+        "source_sha256": "c07d95d719bc5759ccbad447f15b6ca45d4f4b63f7d6baa024b012992b7bec5f",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "c07d95d719bc5759ccbad447f15b6ca45d4f4b63f7d6baa024b012992b7bec5f"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "866\\866_sequence_000.npy",
+        "source_sha256": "4ffab7f7d907f96bc5de9bcba3a47f475718c784e6a490929768fd7945e5ec97",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "4ffab7f7d907f96bc5de9bcba3a47f475718c784e6a490929768fd7945e5ec97"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "878\\878_sequence_000.npy",
+        "source_sha256": "93247bc41a64732a8838f7c6ce4bc31cfba5c1e1483885ff68cb0e2c438bfc13",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "93247bc41a64732a8838f7c6ce4bc31cfba5c1e1483885ff68cb0e2c438bfc13"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "878\\878_sequence_001.npy",
+        "source_sha256": "65e6bec95fd97fe7b2a86f92a47d714ead926ec42492b4ad2ea8873d1475a9e0",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "65e6bec95fd97fe7b2a86f92a47d714ead926ec42492b4ad2ea8873d1475a9e0"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "917\\917_sequence_000.npy",
+        "source_sha256": "41777b116188b744974f2c8ad8637dd526bcb7c546547ae57ed42d2fb74dfd28",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "41777b116188b744974f2c8ad8637dd526bcb7c546547ae57ed42d2fb74dfd28"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "920\\920_sequence_000.npy",
+        "source_sha256": "2b254c63e4c54d7d4229c48ae586ee5f60cb3aadceeae60037561e8794dbadcd",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "2b254c63e4c54d7d4229c48ae586ee5f60cb3aadceeae60037561e8794dbadcd"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "924\\924_sequence_000.npy",
+        "source_sha256": "e7d4d71a5bd9f1233b07dc2520dfb33c8f7ed018d674b0e761ba7e5e79bfed03",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "e7d4d71a5bd9f1233b07dc2520dfb33c8f7ed018d674b0e761ba7e5e79bfed03"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "924\\924_sequence_001.npy",
+        "source_sha256": "e103b3ea23adec7dbc9f81f3a09ecbb9752a98027a4e5d815ccbe23817dca92c",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "e103b3ea23adec7dbc9f81f3a09ecbb9752a98027a4e5d815ccbe23817dca92c"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "924\\924_sequence_002.npy",
+        "source_sha256": "d717e9f3d8f11d400526a4d638a6e2e4a759de8854477bafc2ad5bbb5e8c931a",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "d717e9f3d8f11d400526a4d638a6e2e4a759de8854477bafc2ad5bbb5e8c931a"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "942\\942_sequence_000.npy",
+        "source_sha256": "e4d9371872074c5dc3ffde031fa334d203405cc112cef94fcb235c30a282597e",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "e4d9371872074c5dc3ffde031fa334d203405cc112cef94fcb235c30a282597e"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "943\\943_sequence_000.npy",
+        "source_sha256": "ed2330769bfc61e3586debb059d3fc8249992d0d98531e978c7f04db0263b745",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "ed2330769bfc61e3586debb059d3fc8249992d0d98531e978c7f04db0263b745"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "945\\945_sequence_000.npy",
+        "source_sha256": "b4ede3e280d947017b6204b3dde8bd45c6bba8a5327799bcea7402f7d8cef572",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b4ede3e280d947017b6204b3dde8bd45c6bba8a5327799bcea7402f7d8cef572"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "945\\945_sequence_001.npy",
+        "source_sha256": "a401e7bb656602a483b89a980cba9d6920c5d7d4257210cb2a2ecaf98c228f10",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "a401e7bb656602a483b89a980cba9d6920c5d7d4257210cb2a2ecaf98c228f10"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "980\\980_sequence_000.npy",
+        "source_sha256": "625f6d5f5974788566dfd931f3f95a15b61bf028e8b073dd253e75239c02fcad",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "625f6d5f5974788566dfd931f3f95a15b61bf028e8b073dd253e75239c02fcad"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "986\\986_sequence_000.npy",
+        "source_sha256": "60402707dcc6b4607217b63158eb623117bc1e81b4b2512c11f53953e35b703e",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "60402707dcc6b4607217b63158eb623117bc1e81b4b2512c11f53953e35b703e"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "986\\986_sequence_001.npy",
+        "source_sha256": "058b3ceb2dc20ec42bdf3eeec6bde81bfb5d2b25bb4811c6f57cf2d999596c68",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "058b3ceb2dc20ec42bdf3eeec6bde81bfb5d2b25bb4811c6f57cf2d999596c68"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "992\\992_sequence_000.npy",
+        "source_sha256": "b3133a2b2df8aadc31f3b63132e81518d4ae7d49784c167dad29a156190ba3f4",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b3133a2b2df8aadc31f3b63132e81518d4ae7d49784c167dad29a156190ba3f4"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "992\\992_sequence_001.npy",
+        "source_sha256": "0c608e79ad8a37de8e44b0401d5192b9e9de8044651e96d71a864d4ab3ef8cb9",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "0c608e79ad8a37de8e44b0401d5192b9e9de8044651e96d71a864d4ab3ef8cb9"
+          }
+        ]
+      },
+      {
+        "class": "real",
+        "relative_path": "994\\994_sequence_000.npy",
+        "source_sha256": "9707b3d6f67dedb12929cbf104f6e3f3d9b64e721fc7c409223428dcd8dd47ff",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "9707b3d6f67dedb12929cbf104f6e3f3d9b64e721fc7c409223428dcd8dd47ff"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "033_097\\033_097_sequence_000.npy",
+        "source_sha256": "eb2e7547481e260cd32c16deaa7e9be5614a25ad47363e8d6913369eb0f61f59",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "eb2e7547481e260cd32c16deaa7e9be5614a25ad47363e8d6913369eb0f61f59"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "033_097\\033_097_sequence_001.npy",
+        "source_sha256": "35d99996c888a9e96ad47e5adaf9a085dc40fb730682381b7d025a16b848a670",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "35d99996c888a9e96ad47e5adaf9a085dc40fb730682381b7d025a16b848a670"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "035_036\\035_036_sequence_000.npy",
+        "source_sha256": "e577817512d54f68157b20799fec2756d7ac930438a4b9062bc112a601cecf6a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "e577817512d54f68157b20799fec2756d7ac930438a4b9062bc112a601cecf6a"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "036_035\\036_035_sequence_000.npy",
+        "source_sha256": "21d82eb2cae8ebbba2ecd6900ab896da29f44fa3188206c3a7035b2989d655cd",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "21d82eb2cae8ebbba2ecd6900ab896da29f44fa3188206c3a7035b2989d655cd"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "044_945\\044_945_sequence_000.npy",
+        "source_sha256": "422234e5e7c9fda2a6b84829013304cb13891a506700ea3d8f0dc9bbe338b746",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "422234e5e7c9fda2a6b84829013304cb13891a506700ea3d8f0dc9bbe338b746"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "055_147\\055_147_sequence_000.npy",
+        "source_sha256": "f1242ef1c9f25a962ef4c2ad627c1448e205f3b94d5b45857acb3fb8160ba73a",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "f1242ef1c9f25a962ef4c2ad627c1448e205f3b94d5b45857acb3fb8160ba73a"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "097_033\\097_033_sequence_000.npy",
+        "source_sha256": "79b249fd7d0ce6b0e462eaf65c5ca1aad64935685255278ac8bf6b7d3a87b5b3",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "79b249fd7d0ce6b0e462eaf65c5ca1aad64935685255278ac8bf6b7d3a87b5b3"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "134_192\\134_192_sequence_000.npy",
+        "source_sha256": "58622ad70f09fff6fe44f3ff0fb32ab2cb3355e1b5272fd25d939e235acf9ec1",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "58622ad70f09fff6fe44f3ff0fb32ab2cb3355e1b5272fd25d939e235acf9ec1"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "147_055\\147_055_sequence_000.npy",
+        "source_sha256": "0e56d0e0f4fc923b55d549dfb35a26bd86cd8fc8e338c706d0a1f9f01578068d",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "0e56d0e0f4fc923b55d549dfb35a26bd86cd8fc8e338c706d0a1f9f01578068d"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "147_055\\147_055_sequence_001.npy",
+        "source_sha256": "cc128b7626daa8be90066f69a70f105384456c7e5817e33904e8a679c4df4474",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "cc128b7626daa8be90066f69a70f105384456c7e5817e33904e8a679c4df4474"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "159_175\\159_175_sequence_000.npy",
+        "source_sha256": "e1d966a29cdbaa030138eaff30ec1c6df858ab263a49f4997ecd7e3bc88c3fa0",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "e1d966a29cdbaa030138eaff30ec1c6df858ab263a49f4997ecd7e3bc88c3fa0"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "175_159\\175_159_sequence_000.npy",
+        "source_sha256": "482b539b8628459bf7ce326d12ae273bbdf74a94dda6655d95d3acb4affd2469",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "482b539b8628459bf7ce326d12ae273bbdf74a94dda6655d95d3acb4affd2469"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "183_253\\183_253_sequence_000.npy",
+        "source_sha256": "f84c2470d8a2f54fce2f2dfd455325f80ea82d715bb10e1cfe8e5d6128c82775",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "f84c2470d8a2f54fce2f2dfd455325f80ea82d715bb10e1cfe8e5d6128c82775"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "210_241\\210_241_sequence_000.npy",
+        "source_sha256": "239135c02fa56dbb2a59f7c1961198d5c620d42f06a3bc92b61f5d082a873acf",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "239135c02fa56dbb2a59f7c1961198d5c620d42f06a3bc92b61f5d082a873acf"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "210_241\\210_241_sequence_001.npy",
+        "source_sha256": "3017b85b7efca755ecb58158da380bd734ea02d70a18dc828f0ecca1a36ce9bf",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "3017b85b7efca755ecb58158da380bd734ea02d70a18dc828f0ecca1a36ce9bf"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "252_266\\252_266_sequence_000.npy",
+        "source_sha256": "b6a491c1b3da812752eae5ac250adaa6bff0b4eace5519a00887376a63bd7f1d",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "b6a491c1b3da812752eae5ac250adaa6bff0b4eace5519a00887376a63bd7f1d"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "253_183\\253_183_sequence_000.npy",
+        "source_sha256": "47008b22c3dc296e345883d2334e0ebb52182d55cf4b9d142d684838ef907741",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "47008b22c3dc296e345883d2334e0ebb52182d55cf4b9d142d684838ef907741"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "266_252\\266_252_sequence_000.npy",
+        "source_sha256": "d96996952bbd49e41bb305fe5997e518516dee7bb4c02e072257fcf8240ce901",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "d96996952bbd49e41bb305fe5997e518516dee7bb4c02e072257fcf8240ce901"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "272_396\\272_396_sequence_000.npy",
+        "source_sha256": "ccfe89b0580313c47ef8b4d9b4e2f28df198f8d8e84dc14eec68f5d72e77b54f",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "ccfe89b0580313c47ef8b4d9b4e2f28df198f8d8e84dc14eec68f5d72e77b54f"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "284_263\\284_263_sequence_000.npy",
+        "source_sha256": "705276dbaf406c1251957c0bfd15b3878056425c85620a9507f84d327863701a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "705276dbaf406c1251957c0bfd15b3878056425c85620a9507f84d327863701a"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "339_392\\339_392_sequence_000.npy",
+        "source_sha256": "80e297e877d08b3886b3722e382d02dfab1e9a784f4bf373e6c935d3530ae23a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "80e297e877d08b3886b3722e382d02dfab1e9a784f4bf373e6c935d3530ae23a"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "392_339\\392_339_sequence_000.npy",
+        "source_sha256": "116b08a538252020174d943acb9a42b74770bc13f102dd5d54952e72527bb841",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "116b08a538252020174d943acb9a42b74770bc13f102dd5d54952e72527bb841"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "392_339\\392_339_sequence_001.npy",
+        "source_sha256": "1c8efa5dd9f680af71a5c17347b778601752ee2e7c74167c7024f4338b92c491",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "1c8efa5dd9f680af71a5c17347b778601752ee2e7c74167c7024f4338b92c491"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "392_339\\392_339_sequence_002.npy",
+        "source_sha256": "13ee6fe17961f1a35fd1f4fc076e11209d83a6bfd4e446854fd3de0ebd95f548",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "13ee6fe17961f1a35fd1f4fc076e11209d83a6bfd4e446854fd3de0ebd95f548"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "392_339\\392_339_sequence_003.npy",
+        "source_sha256": "57cf328fd8e4829b43c5f88a583ef81c2cba38e93c28c2c24ce8268337384820",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "57cf328fd8e4829b43c5f88a583ef81c2cba38e93c28c2c24ce8268337384820"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "396_272\\396_272_sequence_000.npy",
+        "source_sha256": "0b3e0122c6a933b7055f121c0457bfffaac25f502fe5b48d87b2c4072a981966",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "0b3e0122c6a933b7055f121c0457bfffaac25f502fe5b48d87b2c4072a981966"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "469_481\\469_481_sequence_000.npy",
+        "source_sha256": "b0d4a81d87065beb32fbac5c5eadf5582ad89961c62537e7c5d2d99ed31c1258",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b0d4a81d87065beb32fbac5c5eadf5582ad89961c62537e7c5d2d99ed31c1258"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "481_469\\481_469_sequence_000.npy",
+        "source_sha256": "c8107b6bdd56313f59229e66977a354364b61f04ae2c687066263f8af22983d5",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "c8107b6bdd56313f59229e66977a354364b61f04ae2c687066263f8af22983d5"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "585_599\\585_599_sequence_000.npy",
+        "source_sha256": "758c40b83b7a41b5416eaefade741ec590dca487421c438062b6bb7c687e74c2",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "758c40b83b7a41b5416eaefade741ec590dca487421c438062b6bb7c687e74c2"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "599_585\\599_585_sequence_000.npy",
+        "source_sha256": "82017843701ab9ba3bd4fb0948607d305b9e70fed5ad8e9b2aaa50889c874e96",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "82017843701ab9ba3bd4fb0948607d305b9e70fed5ad8e9b2aaa50889c874e96"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "644_657\\644_657_sequence_000.npy",
+        "source_sha256": "1eb95fe9844eee1efe00480eb40fef4abe1a2d39fd689d9b884d14eaf1c6842d",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "1eb95fe9844eee1efe00480eb40fef4abe1a2d39fd689d9b884d14eaf1c6842d"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "648_654\\648_654_sequence_000.npy",
+        "source_sha256": "59323218d191db55277e891f6938a0af2163345b6288bfaa7c8c1a318e224db8",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "59323218d191db55277e891f6938a0af2163345b6288bfaa7c8c1a318e224db8"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "654_648\\654_648_sequence_000.npy",
+        "source_sha256": "c4672948174517a7a62759d3afad5b3822c447e97d2729ced1d2cd3af2318e65",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "c4672948174517a7a62759d3afad5b3822c447e97d2729ced1d2cd3af2318e65"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "657_644\\657_644_sequence_000.npy",
+        "source_sha256": "65dd687169c70de3cca19f257a4a2d34265357a266c0898fa87e45717d6ae915",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "65dd687169c70de3cca19f257a4a2d34265357a266c0898fa87e45717d6ae915"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "672_720\\672_720_sequence_000.npy",
+        "source_sha256": "6e1dc78ecd7f686a6c549e34e277f6234f1d414e7d06f0d8e4f8291716cd2a10",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "6e1dc78ecd7f686a6c549e34e277f6234f1d414e7d06f0d8e4f8291716cd2a10"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "712_716\\712_716_sequence_000.npy",
+        "source_sha256": "77b813275d442d64b0104e6be45863ef5bdc4a261c910ec9d577b4cec00a1342",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "77b813275d442d64b0104e6be45863ef5bdc4a261c910ec9d577b4cec00a1342"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "716_712\\716_712_sequence_000.npy",
+        "source_sha256": "c61b093106998196edcff31a18f83f47b47091143a443cafc1b701994e36f382",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "c61b093106998196edcff31a18f83f47b47091143a443cafc1b701994e36f382"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "716_712\\716_712_sequence_001.npy",
+        "source_sha256": "f5afcedd4045ff80a0127cbab4116d03aa75b13fdbf86964130078d7705a01f3",
+        "split_copies": [
+          {
+            "split": "test",
+            "sha256": "f5afcedd4045ff80a0127cbab4116d03aa75b13fdbf86964130078d7705a01f3"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "720_672\\720_672_sequence_000.npy",
+        "source_sha256": "8d871a1361bc0fd221029691d7087cb3dd653e2bad7538c29a797b80166ffb5b",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "8d871a1361bc0fd221029691d7087cb3dd653e2bad7538c29a797b80166ffb5b"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "811_920\\811_920_sequence_000.npy",
+        "source_sha256": "b9f73b12097fb8b43933a7e873c9793904edff8013ff810a9341a078d3b25558",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b9f73b12097fb8b43933a7e873c9793904edff8013ff810a9341a078d3b25558"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "828_830\\828_830_sequence_000.npy",
+        "source_sha256": "a30c955765553220c3410fe60c23f405617aaf01efb71249b8362b727f83c989",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "a30c955765553220c3410fe60c23f405617aaf01efb71249b8362b727f83c989"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "830_828\\830_828_sequence_000.npy",
+        "source_sha256": "3a67fa27c10f814b83e95fa3856211a27b66cea7a4826da67b3c7dbe1aedb397",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "3a67fa27c10f814b83e95fa3856211a27b66cea7a4826da67b3c7dbe1aedb397"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "866_878\\866_878_sequence_000.npy",
+        "source_sha256": "0b603fa22828d76395c733a1442d4df9a2c51af3b01c6148c2eba580c51bae42",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "0b603fa22828d76395c733a1442d4df9a2c51af3b01c6148c2eba580c51bae42"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "878_866\\878_866_sequence_000.npy",
+        "source_sha256": "02e27743b8b7e1bd9a61eebb451eec545500e632619f5331323386bba896a11d",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "02e27743b8b7e1bd9a61eebb451eec545500e632619f5331323386bba896a11d"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "878_866\\878_866_sequence_001.npy",
+        "source_sha256": "127bc4285601a1adc741372f0d551b1282711c069eeb95fc8962ca3b4d7515ff",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "127bc4285601a1adc741372f0d551b1282711c069eeb95fc8962ca3b4d7515ff"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "917_924\\917_924_sequence_000.npy",
+        "source_sha256": "7aa97692fba0748a6b38616278fdb13e0eacf9be6658455663d7f8f439c98a49",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "7aa97692fba0748a6b38616278fdb13e0eacf9be6658455663d7f8f439c98a49"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "920_811\\920_811_sequence_000.npy",
+        "source_sha256": "cf6b6398baa5ecd4723390d3154a1129b423605ce2a28e5043856a717e1b4f6d",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "cf6b6398baa5ecd4723390d3154a1129b423605ce2a28e5043856a717e1b4f6d"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "924_917\\924_917_sequence_000.npy",
+        "source_sha256": "463585c36ac4c84478aac56d08365894120328e64c45e81c758aac70fbd6e005",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "463585c36ac4c84478aac56d08365894120328e64c45e81c758aac70fbd6e005"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "924_917\\924_917_sequence_001.npy",
+        "source_sha256": "00f461e4370d32da7ec5c1cce37db034ec97b861467aa07597a6bf92d40d1172",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "00f461e4370d32da7ec5c1cce37db034ec97b861467aa07597a6bf92d40d1172"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "924_917\\924_917_sequence_002.npy",
+        "source_sha256": "528d18b9bf243e7c93d79ea29b1dcd7903cd5e3f873264d5606cf1cb724ac795",
+        "split_copies": [
+          {
+            "split": "valid",
+            "sha256": "528d18b9bf243e7c93d79ea29b1dcd7903cd5e3f873264d5606cf1cb724ac795"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "942_943\\942_943_sequence_000.npy",
+        "source_sha256": "d86a81f24704a180d7d01f85e475e7358c7e7adb5d68e7614dd81a73f350be36",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "d86a81f24704a180d7d01f85e475e7358c7e7adb5d68e7614dd81a73f350be36"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "943_942\\943_942_sequence_000.npy",
+        "source_sha256": "b7fc77b659a2534b81e88017e10b71cbe26c744f77b183cf0d19a5f60af38a45",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b7fc77b659a2534b81e88017e10b71cbe26c744f77b183cf0d19a5f60af38a45"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "945_044\\945_044_sequence_000.npy",
+        "source_sha256": "db4a5481b7d123e3552a3e3607b9943a75a41ca5e811ca32161dfca7e5313670",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "db4a5481b7d123e3552a3e3607b9943a75a41ca5e811ca32161dfca7e5313670"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "945_044\\945_044_sequence_001.npy",
+        "source_sha256": "ad3baabcec1113b4b4f55f317b2b1e2b310e732a893d142897bcd95110bd880b",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "ad3baabcec1113b4b4f55f317b2b1e2b310e732a893d142897bcd95110bd880b"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "980_992\\980_992_sequence_000.npy",
+        "source_sha256": "ab470a997ffa3ce7989fce8acf807565725201f1a8c688b095574664f0ee964f",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "ab470a997ffa3ce7989fce8acf807565725201f1a8c688b095574664f0ee964f"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "986_994\\986_994_sequence_000.npy",
+        "source_sha256": "b69fff29aeb000fb5512da13a0ea8df3f04f4780194da693e363a8c35098fa2a",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "b69fff29aeb000fb5512da13a0ea8df3f04f4780194da693e363a8c35098fa2a"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "986_994\\986_994_sequence_001.npy",
+        "source_sha256": "c33586dd7910285bdf14912e3ca697ea47f2bcef9bd6c0356c141240f9c8fcd7",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "c33586dd7910285bdf14912e3ca697ea47f2bcef9bd6c0356c141240f9c8fcd7"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "992_980\\992_980_sequence_000.npy",
+        "source_sha256": "4a44e9183aa29d931712e17c0d82c774e245f61f7594a0ccd4e8bd517e236a29",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "4a44e9183aa29d931712e17c0d82c774e245f61f7594a0ccd4e8bd517e236a29"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "992_980\\992_980_sequence_001.npy",
+        "source_sha256": "59ece24319a27bbc7b058967669fc365d015e0cc6a98a81c109ccc1112186481",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "59ece24319a27bbc7b058967669fc365d015e0cc6a98a81c109ccc1112186481"
+          }
+        ]
+      },
+      {
+        "class": "fake",
+        "relative_path": "994_986\\994_986_sequence_000.npy",
+        "source_sha256": "c87a24b470027bc24146c1e51fef7f3e2590af03fbdffa7c481fbec2fe08aa70",
+        "split_copies": [
+          {
+            "split": "train",
+            "sha256": "c87a24b470027bc24146c1e51fef7f3e2590af03fbdffa7c481fbec2fe08aa70"
+          }
+        ]
+      }
+    ]
+  },
+  "split_grouping": {
+    "sequence_video_nodes": 94,
+    "connected_components": 25,
+    "components_crossing_splits": [],
+    "video_folders_repeated_across_splits": [],
+    "unique_unordered_fake_pair_groups_by_split": {
+      "train": 17,
+      "valid": 4,
+      "test": 4
+    },
+    "unordered_pairs_spanning_splits": [],
+    "fake_sequence_pair_references": [
+      {
+        "fake": "033_097",
+        "parsed": true,
+        "sources": [
+          "033",
+          "097"
+        ],
+        "real_sequence_sources_present": [
+          "033",
+          "097"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "035_036",
+        "parsed": true,
+        "sources": [
+          "035",
+          "036"
+        ],
+        "real_sequence_sources_present": [
+          "035",
+          "036"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "036_035",
+        "parsed": true,
+        "sources": [
+          "036",
+          "035"
+        ],
+        "real_sequence_sources_present": [
+          "036",
+          "035"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "044_945",
+        "parsed": true,
+        "sources": [
+          "044",
+          "945"
+        ],
+        "real_sequence_sources_present": [
+          "044",
+          "945"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "055_147",
+        "parsed": true,
+        "sources": [
+          "055",
+          "147"
+        ],
+        "real_sequence_sources_present": [
+          "055",
+          "147"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "097_033",
+        "parsed": true,
+        "sources": [
+          "097",
+          "033"
+        ],
+        "real_sequence_sources_present": [
+          "097",
+          "033"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "134_192",
+        "parsed": true,
+        "sources": [
+          "134",
+          "192"
+        ],
+        "real_sequence_sources_present": [
+          "134"
+        ],
+        "real_sequence_sources_missing": [
+          "192"
+        ]
+      },
+      {
+        "fake": "147_055",
+        "parsed": true,
+        "sources": [
+          "147",
+          "055"
+        ],
+        "real_sequence_sources_present": [
+          "147",
+          "055"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "159_175",
+        "parsed": true,
+        "sources": [
+          "159",
+          "175"
+        ],
+        "real_sequence_sources_present": [
+          "159",
+          "175"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "175_159",
+        "parsed": true,
+        "sources": [
+          "175",
+          "159"
+        ],
+        "real_sequence_sources_present": [
+          "175",
+          "159"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "183_253",
+        "parsed": true,
+        "sources": [
+          "183",
+          "253"
+        ],
+        "real_sequence_sources_present": [
+          "183",
+          "253"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "210_241",
+        "parsed": true,
+        "sources": [
+          "210",
+          "241"
+        ],
+        "real_sequence_sources_present": [
+          "210"
+        ],
+        "real_sequence_sources_missing": [
+          "241"
+        ]
+      },
+      {
+        "fake": "252_266",
+        "parsed": true,
+        "sources": [
+          "252",
+          "266"
+        ],
+        "real_sequence_sources_present": [
+          "252",
+          "266"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "253_183",
+        "parsed": true,
+        "sources": [
+          "253",
+          "183"
+        ],
+        "real_sequence_sources_present": [
+          "253",
+          "183"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "266_252",
+        "parsed": true,
+        "sources": [
+          "266",
+          "252"
+        ],
+        "real_sequence_sources_present": [
+          "266",
+          "252"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "272_396",
+        "parsed": true,
+        "sources": [
+          "272",
+          "396"
+        ],
+        "real_sequence_sources_present": [
+          "272",
+          "396"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "284_263",
+        "parsed": true,
+        "sources": [
+          "284",
+          "263"
+        ],
+        "real_sequence_sources_present": [
+          "284"
+        ],
+        "real_sequence_sources_missing": [
+          "263"
+        ]
+      },
+      {
+        "fake": "339_392",
+        "parsed": true,
+        "sources": [
+          "339",
+          "392"
+        ],
+        "real_sequence_sources_present": [
+          "339",
+          "392"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "392_339",
+        "parsed": true,
+        "sources": [
+          "392",
+          "339"
+        ],
+        "real_sequence_sources_present": [
+          "392",
+          "339"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "396_272",
+        "parsed": true,
+        "sources": [
+          "396",
+          "272"
+        ],
+        "real_sequence_sources_present": [
+          "396",
+          "272"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "469_481",
+        "parsed": true,
+        "sources": [
+          "469",
+          "481"
+        ],
+        "real_sequence_sources_present": [
+          "469",
+          "481"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "481_469",
+        "parsed": true,
+        "sources": [
+          "481",
+          "469"
+        ],
+        "real_sequence_sources_present": [
+          "481",
+          "469"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "585_599",
+        "parsed": true,
+        "sources": [
+          "585",
+          "599"
+        ],
+        "real_sequence_sources_present": [
+          "585",
+          "599"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "599_585",
+        "parsed": true,
+        "sources": [
+          "599",
+          "585"
+        ],
+        "real_sequence_sources_present": [
+          "599",
+          "585"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "644_657",
+        "parsed": true,
+        "sources": [
+          "644",
+          "657"
+        ],
+        "real_sequence_sources_present": [
+          "644",
+          "657"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "648_654",
+        "parsed": true,
+        "sources": [
+          "648",
+          "654"
+        ],
+        "real_sequence_sources_present": [
+          "648",
+          "654"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "654_648",
+        "parsed": true,
+        "sources": [
+          "654",
+          "648"
+        ],
+        "real_sequence_sources_present": [
+          "654",
+          "648"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "657_644",
+        "parsed": true,
+        "sources": [
+          "657",
+          "644"
+        ],
+        "real_sequence_sources_present": [
+          "657",
+          "644"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "672_720",
+        "parsed": true,
+        "sources": [
+          "672",
+          "720"
+        ],
+        "real_sequence_sources_present": [
+          "672",
+          "720"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "712_716",
+        "parsed": true,
+        "sources": [
+          "712",
+          "716"
+        ],
+        "real_sequence_sources_present": [
+          "712",
+          "716"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "716_712",
+        "parsed": true,
+        "sources": [
+          "716",
+          "712"
+        ],
+        "real_sequence_sources_present": [
+          "716",
+          "712"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "720_672",
+        "parsed": true,
+        "sources": [
+          "720",
+          "672"
+        ],
+        "real_sequence_sources_present": [
+          "720",
+          "672"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "811_920",
+        "parsed": true,
+        "sources": [
+          "811",
+          "920"
+        ],
+        "real_sequence_sources_present": [
+          "811",
+          "920"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "828_830",
+        "parsed": true,
+        "sources": [
+          "828",
+          "830"
+        ],
+        "real_sequence_sources_present": [
+          "828",
+          "830"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "830_828",
+        "parsed": true,
+        "sources": [
+          "830",
+          "828"
+        ],
+        "real_sequence_sources_present": [
+          "830",
+          "828"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "866_878",
+        "parsed": true,
+        "sources": [
+          "866",
+          "878"
+        ],
+        "real_sequence_sources_present": [
+          "866",
+          "878"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "878_866",
+        "parsed": true,
+        "sources": [
+          "878",
+          "866"
+        ],
+        "real_sequence_sources_present": [
+          "878",
+          "866"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "917_924",
+        "parsed": true,
+        "sources": [
+          "917",
+          "924"
+        ],
+        "real_sequence_sources_present": [
+          "917",
+          "924"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "920_811",
+        "parsed": true,
+        "sources": [
+          "920",
+          "811"
+        ],
+        "real_sequence_sources_present": [
+          "920",
+          "811"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "924_917",
+        "parsed": true,
+        "sources": [
+          "924",
+          "917"
+        ],
+        "real_sequence_sources_present": [
+          "924",
+          "917"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "942_943",
+        "parsed": true,
+        "sources": [
+          "942",
+          "943"
+        ],
+        "real_sequence_sources_present": [
+          "942",
+          "943"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "943_942",
+        "parsed": true,
+        "sources": [
+          "943",
+          "942"
+        ],
+        "real_sequence_sources_present": [
+          "943",
+          "942"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "945_044",
+        "parsed": true,
+        "sources": [
+          "945",
+          "044"
+        ],
+        "real_sequence_sources_present": [
+          "945",
+          "044"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "980_992",
+        "parsed": true,
+        "sources": [
+          "980",
+          "992"
+        ],
+        "real_sequence_sources_present": [
+          "980",
+          "992"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "986_994",
+        "parsed": true,
+        "sources": [
+          "986",
+          "994"
+        ],
+        "real_sequence_sources_present": [
+          "986",
+          "994"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "992_980",
+        "parsed": true,
+        "sources": [
+          "992",
+          "980"
+        ],
+        "real_sequence_sources_present": [
+          "992",
+          "980"
+        ],
+        "real_sequence_sources_missing": []
+      },
+      {
+        "fake": "994_986",
+        "parsed": true,
+        "sources": [
+          "994",
+          "986"
+        ],
+        "real_sequence_sources_present": [
+          "994",
+          "986"
+        ],
+        "real_sequence_sources_missing": []
+      }
+    ],
+    "component_details": [
+      {
+        "real_sources": [
+          "055",
+          "147"
+        ],
+        "fake_sources": [
+          "055_147",
+          "147_055"
+        ],
+        "unordered_source_pairs": [
+          [
+            "055",
+            "147"
+          ]
+        ],
+        "assigned_splits": [
+          "test"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "252",
+          "266"
+        ],
+        "fake_sources": [
+          "252_266",
+          "266_252"
+        ],
+        "unordered_source_pairs": [
+          [
+            "252",
+            "266"
+          ]
+        ],
+        "assigned_splits": [
+          "test"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "648",
+          "654"
+        ],
+        "fake_sources": [
+          "648_654",
+          "654_648"
+        ],
+        "unordered_source_pairs": [
+          [
+            "648",
+            "654"
+          ]
+        ],
+        "assigned_splits": [
+          "test"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "712",
+          "716"
+        ],
+        "fake_sources": [
+          "712_716",
+          "716_712"
+        ],
+        "unordered_source_pairs": [
+          [
+            "712",
+            "716"
+          ]
+        ],
+        "assigned_splits": [
+          "test"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "033",
+          "097"
+        ],
+        "fake_sources": [
+          "033_097",
+          "097_033"
+        ],
+        "unordered_source_pairs": [
+          [
+            "033",
+            "097"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "035",
+          "036"
+        ],
+        "fake_sources": [
+          "035_036",
+          "036_035"
+        ],
+        "unordered_source_pairs": [
+          [
+            "035",
+            "036"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "044",
+          "945"
+        ],
+        "fake_sources": [
+          "044_945",
+          "945_044"
+        ],
+        "unordered_source_pairs": [
+          [
+            "044",
+            "945"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "134"
+        ],
+        "fake_sources": [
+          "134_192"
+        ],
+        "unordered_source_pairs": [
+          [
+            "134",
+            "192"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": [
+          "192"
+        ]
+      },
+      {
+        "real_sources": [
+          "183",
+          "253"
+        ],
+        "fake_sources": [
+          "183_253",
+          "253_183"
+        ],
+        "unordered_source_pairs": [
+          [
+            "183",
+            "253"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "272",
+          "396"
+        ],
+        "fake_sources": [
+          "272_396",
+          "396_272"
+        ],
+        "unordered_source_pairs": [
+          [
+            "272",
+            "396"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "284"
+        ],
+        "fake_sources": [
+          "284_263"
+        ],
+        "unordered_source_pairs": [
+          [
+            "263",
+            "284"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": [
+          "263"
+        ]
+      },
+      {
+        "real_sources": [
+          "339",
+          "392"
+        ],
+        "fake_sources": [
+          "339_392",
+          "392_339"
+        ],
+        "unordered_source_pairs": [
+          [
+            "339",
+            "392"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "469",
+          "481"
+        ],
+        "fake_sources": [
+          "469_481",
+          "481_469"
+        ],
+        "unordered_source_pairs": [
+          [
+            "469",
+            "481"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "585",
+          "599"
+        ],
+        "fake_sources": [
+          "585_599",
+          "599_585"
+        ],
+        "unordered_source_pairs": [
+          [
+            "585",
+            "599"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "644",
+          "657"
+        ],
+        "fake_sources": [
+          "644_657",
+          "657_644"
+        ],
+        "unordered_source_pairs": [
+          [
+            "644",
+            "657"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "811",
+          "920"
+        ],
+        "fake_sources": [
+          "811_920",
+          "920_811"
+        ],
+        "unordered_source_pairs": [
+          [
+            "811",
+            "920"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "828",
+          "830"
+        ],
+        "fake_sources": [
+          "828_830",
+          "830_828"
+        ],
+        "unordered_source_pairs": [
+          [
+            "828",
+            "830"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "866",
+          "878"
+        ],
+        "fake_sources": [
+          "866_878",
+          "878_866"
+        ],
+        "unordered_source_pairs": [
+          [
+            "866",
+            "878"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "942",
+          "943"
+        ],
+        "fake_sources": [
+          "942_943",
+          "943_942"
+        ],
+        "unordered_source_pairs": [
+          [
+            "942",
+            "943"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "980",
+          "992"
+        ],
+        "fake_sources": [
+          "980_992",
+          "992_980"
+        ],
+        "unordered_source_pairs": [
+          [
+            "980",
+            "992"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "986",
+          "994"
+        ],
+        "fake_sources": [
+          "986_994",
+          "994_986"
+        ],
+        "unordered_source_pairs": [
+          [
+            "986",
+            "994"
+          ]
+        ],
+        "assigned_splits": [
+          "train"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "159",
+          "175"
+        ],
+        "fake_sources": [
+          "159_175",
+          "175_159"
+        ],
+        "unordered_source_pairs": [
+          [
+            "159",
+            "175"
+          ]
+        ],
+        "assigned_splits": [
+          "valid"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "210"
+        ],
+        "fake_sources": [
+          "210_241"
+        ],
+        "unordered_source_pairs": [
+          [
+            "210",
+            "241"
+          ]
+        ],
+        "assigned_splits": [
+          "valid"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": [
+          "241"
+        ]
+      },
+      {
+        "real_sources": [
+          "672",
+          "720"
+        ],
+        "fake_sources": [
+          "672_720",
+          "720_672"
+        ],
+        "unordered_source_pairs": [
+          [
+            "672",
+            "720"
+          ]
+        ],
+        "assigned_splits": [
+          "valid"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      },
+      {
+        "real_sources": [
+          "917",
+          "924"
+        ],
+        "fake_sources": [
+          "917_924",
+          "924_917"
+        ],
+        "unordered_source_pairs": [
+          [
+            "917",
+            "924"
+          ]
+        ],
+        "assigned_splits": [
+          "valid"
+        ],
+        "cross_split": false,
+        "missing_real_sequence_sources": []
+      }
+    ]
+  },
+  "previously_reported_15_frame_exclusions_and_reverse_folders": [
+    {
+      "real_source_id": "192",
+      "folders": [
+        {
+          "class": "real",
+          "source_folder": "192",
+          "original_video_exists": true,
+          "extracted_frames": 15,
+          "processed_frames": 15,
+          "sequences": 0,
+          "sequence_folder_exists": false
+        },
+        {
+          "class": "fake",
+          "source_folder": "192_134",
+          "original_video_exists": true,
+          "extracted_frames": 15,
+          "processed_frames": 15,
+          "sequences": 0,
+          "sequence_folder_exists": false
+        },
+        {
+          "class": "fake",
+          "source_folder": "134_192",
+          "original_video_exists": true,
+          "extracted_frames": 18,
+          "processed_frames": 18,
+          "sequences": 1,
+          "sequence_folder_exists": true
+        }
+      ]
+    },
+    {
+      "real_source_id": "241",
+      "folders": [
+        {
+          "class": "real",
+          "source_folder": "241",
+          "original_video_exists": true,
+          "extracted_frames": 15,
+          "processed_frames": 15,
+          "sequences": 0,
+          "sequence_folder_exists": false
+        },
+        {
+          "class": "fake",
+          "source_folder": "241_210",
+          "original_video_exists": true,
+          "extracted_frames": 15,
+          "processed_frames": 15,
+          "sequences": 0,
+          "sequence_folder_exists": false
+        },
+        {
+          "class": "fake",
+          "source_folder": "210_241",
+          "original_video_exists": true,
+          "extracted_frames": 42,
+          "processed_frames": 42,
+          "sequences": 2,
+          "sequence_folder_exists": true
+        }
+      ]
+    },
+    {
+      "real_source_id": "263",
+      "folders": [
+        {
+          "class": "real",
+          "source_folder": "263",
+          "original_video_exists": true,
+          "extracted_frames": 15,
+          "processed_frames": 15,
+          "sequences": 0,
+          "sequence_folder_exists": false
+        },
+        {
+          "class": "fake",
+          "source_folder": "263_284",
+          "original_video_exists": true,
+          "extracted_frames": 15,
+          "processed_frames": 15,
+          "sequences": 0,
+          "sequence_folder_exists": false
+        },
+        {
+          "class": "fake",
+          "source_folder": "284_263",
+          "original_video_exists": true,
+          "extracted_frames": 25,
+          "processed_frames": 25,
+          "sequences": 1,
+          "sequence_folder_exists": true
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "All extracted-frame folders correspond to original video stems; no original lacks a frame folder and no frame folder lacks an original.",
+    "The 120 source sequences map one-to-one to 120 split copies with matching SHA-256.",
+    "Filename-derived source components are split-disjoint in the current output, but rely on the unverified fake-pair naming convention.",
+    "The three cited REAL sources (192, 241, 263) each have 15 extracted/processed frames and no sequence. The fake folders 192_134, 241_210, 263_284 also each have 15 frames and no sequence.",
+    "The opposite-order fake folders 134_192, 210_241, 284_263 have sequence data but reference a REAL sequence source that is absent."
+  ],
+  "untested": [
+    "Original MP4 contents were not all decoded; historical video_dataset_report.json reports 100/100 validated.",
+    "Face identity and external source provenance were not independently verified."
+  ]
+}

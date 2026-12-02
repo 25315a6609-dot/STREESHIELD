@@ -3,13 +3,21 @@ import shutil
 import random
 from collections import defaultdict
 
+from dataset_integrity import parse_fake_source_pair
+
 
 # ==================================================
 # PATHS
 # ==================================================
 
-SOURCE_PATH = r"D:\STREESHIELD_VideoDataset\sequences"
-OUTPUT_PATH = r"D:\STREESHIELD_VideoDataset\split_sequences"
+SOURCE_PATH = os.getenv(
+    "STREESHIELD_VIDEO_SEQUENCE_DATASET",
+    r"D:\STREESHIELD_VideoDataset\sequences",
+)
+OUTPUT_PATH = os.getenv(
+    "STREESHIELD_VIDEO_SPLIT_OUTPUT",
+    r"D:\STREESHIELD_VideoDataset\split_sequences",
+)
 
 
 # ==================================================
@@ -24,7 +32,7 @@ SPLIT_RATIOS = {
     "test": 0.15
 }
 
-SEED = 42
+SEED = int(os.getenv("STREESHIELD_SEED", "42"))
 
 random.seed(SEED)
 
@@ -135,20 +143,36 @@ for item in video_info:
 
     fake_name = item["video"]
 
-    parts = fake_name.split("_")
+    parts = parse_fake_source_pair(fake_name)
 
-    if len(parts) != 2:
+    if parts is None:
+        print(
+            f"WARNING: Unrecognized fake source filename "
+            f"{fake_name}; component kept standalone."
+        )
         continue
 
-    source_a = f"real:{parts[0]}"
-    source_b = f"real:{parts[1]}"
+    source_a_name, source_b_name = parts
+    source_a = f"real:{source_a_name}"
+    source_b = f"real:{source_b_name}"
     fake_node = f"fake:{fake_name}"
 
-    if source_a in parent:
-        union(fake_node, source_a)
+    missing_sources = []
+    for source_node in (source_a, source_b):
+        if source_node in parent:
+            union(fake_node, source_node)
+        else:
+            missing_sources.append(
+                source_node.split(":", 1)[1]
+            )
 
-    if source_b in parent:
-        union(fake_node, source_b)
+    if missing_sources:
+        print(
+            f"WARNING: Fake video {fake_name} references "
+            f"source(s) without sequence folders: "
+            f"{', '.join(missing_sources)}. "
+            "Keeping the fake component standalone."
+        )
 
 
 # ==================================================
@@ -325,11 +349,11 @@ for component in component_list:
 # ==================================================
 
 if os.path.exists(OUTPUT_PATH):
-
-    print("\nRemoving previous split folder...")
-
-    shutil.rmtree(
-        OUTPUT_PATH
+    raise SystemExit(
+        "Refusing to overwrite an existing split folder:\n"
+        f"{OUTPUT_PATH}\n"
+        "Move or archive it first, or set STREESHIELD_VIDEO_SPLIT_OUTPUT "
+        "to a new location."
     )
 
 

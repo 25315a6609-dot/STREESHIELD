@@ -10,10 +10,10 @@ HIGH
 
 The risk level is based on:
 - Prediction
-- Model confidence
+- The uncalibrated top-class model score
 
-This module does not modify any existing
-STREESHIELD model or detection files.
+The LOW / MEDIUM / HIGH label is a fixed rule-based indicator, not a
+calibrated estimate of deepfake likelihood or validated forensic risk.
 """
 
 
@@ -48,13 +48,13 @@ class STREESHIELDRiskAssessment:
 
 
         # ----------------------------------------------
-        # VALIDATE CONFIDENCE
+        # VALIDATE SCORE
         # ----------------------------------------------
 
         if confidence < 0 or confidence > 100:
 
             raise ValueError(
-                "Confidence must be between 0 and 100."
+                "Model score must be between 0 and 100."
             )
 
 
@@ -118,29 +118,27 @@ class STREESHIELDRiskAssessment:
         if risk == "LOW":
 
             return (
-                "The model indicates a lower risk of "
-                "deepfake based on the current prediction "
-                "and confidence."
+                "The current rules assign a LOW flag based on the model "
+                "prediction and uncalibrated score. This is not a calibrated "
+                "estimate of authenticity or forensic evidence."
             )
 
 
         elif risk == "MEDIUM":
 
             return (
-                "The result has some uncertainty. "
-                "Additional analysis or evidence is "
-                "recommended before making a conclusion."
+                "The current rules assign a MEDIUM flag based on the model "
+                "prediction and uncalibrated score. This is not a calibrated "
+                "risk estimate; seek independent evidence."
             )
 
 
         elif risk == "HIGH":
 
             return (
-                "The model indicates a higher risk of "
-                "deepfake based on the current prediction "
-                "and confidence. Additional evidence is "
-                "recommended before treating the result "
-                "as definitive."
+                "The current rules assign a HIGH flag based on the model "
+                "prediction and uncalibrated score. This is not a calibrated "
+                "estimate or proof of manipulation; seek independent evidence."
             )
 
 
@@ -195,7 +193,7 @@ if __name__ == "__main__":
     )
 
     print(
-        f"Confidence : {confidence:.2f}%"
+        f"Model score (uncalibrated): {confidence:.2f}%"
     )
 
     print(
@@ -236,7 +234,7 @@ if __name__ == "__main__":
     )
 
     print(
-        f"Confidence : {confidence:.2f}%"
+        f"Model score (uncalibrated): {confidence:.2f}%"
     )
 
     print(
@@ -277,7 +275,7 @@ if __name__ == "__main__":
     )
 
     print(
-        f"Confidence : {confidence:.2f}%"
+        f"Model score (uncalibrated): {confidence:.2f}%"
     )
 
     print(

@@ -1,0 +1,166 @@
+{
+  "generated_at_utc": "2026-12-02T07:45:16.625095+00:00",
+  "manifest_path": "E:\\streesheild\\preprocessing\\dataset_source_manifest.json",
+  "top_level_keys": [
+    "confirmed_near_duplicate_image_groups"
+  ],
+  "group_count": 2,
+  "group_ids_unique": true,
+  "groups": [
+    {
+      "group_id": "image-near-duplicate-1",
+      "member_count": 2,
+      "members_unique": true,
+      "members_exist": true,
+      "current_splits": [
+        "train",
+        "valid"
+      ],
+      "labels": [
+        "fake"
+      ],
+      "single_label_group": true,
+      "identity_origin_claim": "not established",
+      "evidence_present": true
+    },
+    {
+      "group_id": "image-near-duplicate-2",
+      "member_count": 2,
+      "members_unique": true,
+      "members_exist": true,
+      "current_splits": [
+        "train",
+        "valid"
+      ],
+      "labels": [
+        "fake"
+      ],
+      "single_label_group": true,
+      "identity_origin_claim": "not established",
+      "evidence_present": true
+    }
+  ],
+  "member_file_links": [
+    {
+      "group_id": "image-near-duplicate-1",
+      "relative_path": "train/fake/07YKRRAH71.jpg",
+      "split_valid": true,
+      "label_valid": true,
+      "raw_exists": true,
+      "processed_counterpart_exists": true,
+      "raw_sha256": "f4cca499f51f694f292cbe6b467099b22dfd0c585370dd9226c6f854e9a3e842",
+      "processed_sha256": "7dbcd0e27bcc802ff0b3aad4d6b6a9da3cf7c4b8b5eb183468acd68947339278"
+    },
+    {
+      "group_id": "image-near-duplicate-1",
+      "relative_path": "valid/fake/0EHOYJ8U9E.jpg",
+      "split_valid": true,
+      "label_valid": true,
+      "raw_exists": true,
+      "processed_counterpart_exists": true,
+      "raw_sha256": "70150343f190559887bdee9e877fc5a009d1a8da6c6b3c801cbd4b0786303aaf",
+      "processed_sha256": "f2e54f426a5b260577bc2f8307cd99b89fe5abb248bd30ab1b43ea8f123a0af2"
+    },
+    {
+      "group_id": "image-near-duplicate-2",
+      "relative_path": "train/fake/07PBF3GJ1L.jpg",
+      "split_valid": true,
+      "label_valid": true,
+      "raw_exists": true,
+      "processed_counterpart_exists": true,
+      "raw_sha256": "667310f459dc0bc544e5969bd71c7c2211fa7656e4f3731d51ff38c301511d87",
+      "processed_sha256": "8cbcdafffe33d2de71da36aeb059f25d1e17ee2c83bcce6d3953cc7992a3fd77"
+    },
+    {
+      "group_id": "image-near-duplicate-2",
+      "relative_path": "valid/fake/0IDB8MW3ZB.jpg",
+      "split_valid": true,
+      "label_valid": true,
+      "raw_exists": true,
+      "processed_counterpart_exists": true,
+      "raw_sha256": "b577a546c07e7e921131d43e63d4d9e97f6b5701181d7afa552ebcc810cc99e9",
+      "processed_sha256": "532579b5c57860ed3ad0dcb2147e9ae04a0b9c76657777680cb59837bc4cb378"
+    }
+  ],
+  "newly_confirmed_pairs_not_in_manifest": [
+    {
+      "left": "train/fake/030ZSEFH3P.jpg",
+      "right": "valid/fake/0179HQK52V.jpg",
+      "classification": "confirmed_near_duplicate"
+    },
+    {
+      "left": "train/fake/030ZSEFH3P.jpg",
+      "right": "valid/fake/062U7MAFP7.jpg",
+      "classification": "confirmed_near_duplicate"
+    },
+    {
+      "left": "train/fake/0C3SNOUVEY.jpg",
+      "right": "valid/fake/0CSC8SIMA9.jpg",
+      "classification": "confirmed_near_duplicate"
+    },
+    {
+      "left": "train/fake/0E3FZDRYBU.jpg",
+      "right": "test/fake/05U5CQI8UO.jpg",
+      "classification": "confirmed_near_duplicate"
+    }
+  ],
+  "newly_confirmed_clusters_not_in_manifest": [
+    {
+      "review_group_id": "new-image-group-1",
+      "members": [
+        "test/fake/05U5CQI8UO.jpg",
+        "train/fake/0E3FZDRYBU.jpg"
+      ],
+      "current_splits": [
+        "test",
+        "train"
+      ],
+      "identity_origin": "not established; visual image-similarity evidence only"
+    },
+    {
+      "review_group_id": "new-image-group-2",
+      "members": [
+        "train/fake/030ZSEFH3P.jpg",
+        "valid/fake/0179HQK52V.jpg",
+        "valid/fake/062U7MAFP7.jpg"
+      ],
+      "current_splits": [
+        "train",
+        "valid"
+      ],
+      "identity_origin": "not established; visual image-similarity evidence only"
+    },
+    {
+      "review_group_id": "new-image-group-3",
+      "members": [
+        "train/fake/0C3SNOUVEY.jpg",
+        "valid/fake/0CSC8SIMA9.jpg"
+      ],
+      "current_splits": [
+        "train",
+        "valid"
+      ],
+      "identity_origin": "not established; visual image-similarity evidence only"
+    }
+  ],
+  "processed_relationship_counts": {
+    "member_count": 4,
+    "missing_raw_members": 0,
+    "missing_processed_counterparts": 0,
+    "raw_and_processed_byte_identical": 0
+  },
+  "completeness_assessment": {
+    "complete_for_independently-confirmed-near-duplicate-evidence": false,
+    "note": "The manifest contains the two prior groups but omits independently confirmed cross-split candidate pairs. One new cluster includes TEST."
+  },
+  "source_and_identity_assumptions": {
+    "existing_groups_state_identity_origin_not_established": true,
+    "identity_or_person_provenance_verified": false,
+    "group_ids_prove_source_identity": false
+  },
+  "unresolved_manifest_fields": [
+    "No dataset/source version or capture provenance is encoded.",
+    "No explicit processed-path mapping; filename-based processed counterparts were checked separately.",
+    "No disposition/evidence for the 17 audited perceptual candidates is encoded."
+  ]
+}

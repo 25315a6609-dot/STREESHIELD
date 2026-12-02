@@ -34,7 +34,7 @@ print(
 )
 
 print(
-    "Confidence:",
+    "Uncalibrated model score:",
     f"{result['confidence']:.2f}%"
 )
 

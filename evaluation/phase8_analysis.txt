@@ -1,6 +1,8 @@
-PHASE 8G — RESULTS ANALYSIS
+PHASE 8G — HISTORICAL EXPLORATORY ANALYSIS
 
-Overall baseline winner: Basic CNN
+Overall validated winner: None
+Validity: historical metrics only; image near-duplicate leakage confirmed;
+video sample is small and source independence is unproven.
 
 Basic CNN:
 Accuracy: 67.34%
@@ -19,6 +21,5 @@ ROC-AUC: 47.00%
 Basic CNN metric wins: 3
 3D CNN metric wins: 2
 
-The Basic CNN is the stronger baseline in this experiment.
-The 3D CNN has temporal modeling capability but generalized poorly
-on the small video-sequence test set.
+No independent model comparison is valid from these results. The historical
+3D CNN evaluation predicted all test sequences as FAKE.

@@ -100,12 +100,12 @@ for index, case in enumerate(
     )
 
     print(
-        "Confidence:",
+        "Model score (uncalibrated):",
         f"{result['confidence']:.2f}%"
     )
 
     print(
-        "Confidence interpretation:",
+        "Score calibration note:",
         result["confidence_interpretation"]
     )
 

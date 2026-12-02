@@ -1,0 +1,8 @@
+{
+  "status": "test_inference_completed",
+  "started_at_utc": "2026-12-02T11:59:41.257388+00:00",
+  "model_sha256": "26a044909e28972e28489b2667798cb969605ced6664af3ca596354290d8106d",
+  "dataset_manifest_sha256": "65720501d944113ee39030c6cf2310e6fd44c8a047d8c34e120d463e4615703a",
+  "test_membership_count": 398,
+  "completed_at_utc": "2026-12-02T11:59:46.523428+00:00"
+}

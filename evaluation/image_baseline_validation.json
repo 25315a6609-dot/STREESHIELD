@@ -1,0 +1,60 @@
+{
+  "evaluation_status": "validation_only_used_for_checkpoint_selection_not_independent",
+  "dataset_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware",
+  "dataset_manifest_sha256": "65720501d944113ee39030c6cf2310e6fd44c8a047d8c34e120d463e4615703a",
+  "model_path": "E:\\streesheild\\models\\basic_cnn_leakage_aware_baseline.keras",
+  "model_sha256": "64a5b7b3718b3eeb16b598107874689f15ba96908125af3d1f28b76a175a27d9",
+  "sample_count": 396,
+  "class_counts": {
+    "real": 196,
+    "fake": 200
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "sample_count": 396,
+    "class_counts": {
+      "real": 196,
+      "fake": 200
+    },
+    "accuracy": 0.6540404040404041,
+    "precision": 0.6536585365853659,
+    "recall": 0.67,
+    "f1_score": 0.6617283950617284,
+    "roc_auc": 0.7215051020408163,
+    "roc_auc_status": "defined",
+    "confusion_matrix": [
+      [
+        125,
+        71
+      ],
+      [
+        66,
+        134
+      ]
+    ],
+    "per_class": {
+      "real": {
+        "precision": 0.6544502617801047,
+        "recall": 0.6377551020408163,
+        "f1_score": 0.6459948320413437,
+        "support": 196
+      },
+      "fake": {
+        "precision": 0.6536585365853659,
+        "recall": 0.67,
+        "f1_score": 0.6617283950617284,
+        "support": 200
+      }
+    },
+    "macro_average": {
+      "precision": 0.6540543991827352,
+      "recall": 0.6538775510204082,
+      "f1_score": 0.653861613551536
+    },
+    "weighted_average": {
+      "precision": 0.6540504005706407,
+      "recall": 0.6540404040404041,
+      "f1_score": 0.653941075991033
+    }
+  }
+}

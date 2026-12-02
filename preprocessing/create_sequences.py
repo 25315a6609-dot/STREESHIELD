@@ -2,6 +2,12 @@ import os
 import cv2
 import numpy as np
 
+from video_preprocessing import (
+    IMAGE_SIZE,
+    SEQUENCE_LENGTH,
+    normalize_bgr_face,
+)
+
 
 # --------------------------------------------------
 # PATHS
@@ -14,9 +20,6 @@ OUTPUT_PATH = r"D:\STREESHIELD_VideoDataset\sequences"
 # --------------------------------------------------
 # SETTINGS
 # --------------------------------------------------
-
-SEQUENCE_LENGTH = 16
-IMAGE_SIZE = (128, 128)
 
 classes = ["real", "fake"]
 
@@ -183,27 +186,8 @@ for class_name in classes:
                     break
 
 
-                frame = cv2.resize(
-                    frame,
-                    IMAGE_SIZE
-                )
-
-
-                # OpenCV BGR -> RGB
-                frame = cv2.cvtColor(
-                    frame,
-                    cv2.COLOR_BGR2RGB
-                )
-
-
-                # Normalize pixel values
-                frame = frame.astype(
-                    np.float32
-                ) / 255.0
-
-
                 sequence.append(
-                    frame
+                    normalize_bgr_face(frame)
                 )
 
 

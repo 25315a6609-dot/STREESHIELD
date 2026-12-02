@@ -12,7 +12,7 @@ OUTPUT_PATH = (
 
 
 # ==================================================
-# FINAL VERIFIED METRICS
+# HISTORICAL EXPLORATORY METRICS
 # ==================================================
 
 data = {
@@ -25,11 +25,11 @@ data = {
     ],
 
     "Basic CNN": [
-        0.6734,
-        0.6944,
-        0.6250,
-        0.6579,
-        0.7407
+        0.6834,
+        0.6609,
+        0.7600,
+        0.7070,
+        0.7427
     ],
 
     "3D CNN": [
@@ -77,6 +77,11 @@ for _, row in comparison.iterrows():
 
 
 comparison["Winner"] = winners
+comparison["Historical metric leader"] = comparison["Winner"]
+comparison["Winner"] = "Not established"
+comparison["Validity"] = (
+    "Historical only: image leakage confirmed; video test unreliable"
+)
 
 
 # ==================================================
@@ -120,7 +125,7 @@ comparison.to_csv(
 # ==================================================
 
 print("\n========================================")
-print("      PHASE 10E — FINAL MODEL COMPARISON")
+print("      PHASE 10E — HISTORICAL MODEL METRICS")
 print("========================================")
 
 print("\n")
@@ -131,14 +136,15 @@ print(
 )
 
 print("\n========================================")
-print("             WINNERS")
+print("        VALIDITY STATUS")
 print("========================================")
 
 for _, row in comparison.iterrows():
 
     print(
         f"{row['Metric']:10s} -> "
-        f"{row['Winner']}"
+        f"historical leader: {row['Historical metric leader']}; "
+        "validated winner: not established"
     )
 
 
@@ -146,8 +152,9 @@ print("\nBasic CNN wins:", basic_wins)
 print("3D CNN wins   :", cnn3d_wins)
 
 print(
-    "\nOverall final model:",
-    overall_winner
+    "\nNo independent overall winner is established. "
+    "The image test metrics are contaminated by confirmed cross-split "
+    "duplicates, and the video model predicted all test sequences as FAKE."
 )
 
 print("\nComparison saved to:")

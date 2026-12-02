@@ -1,0 +1,702 @@
+{
+  "generated_at_utc": "2026-12-02T07:45:16.624094+00:00",
+  "candidate_selection": {
+    "candidate_source": "E:\\streesheild\\evaluation\\dataset_integrity_report.json",
+    "total_dhash_candidates": 43,
+    "cross_split_candidates_before_prior_confirmed_exclusion": 19,
+    "prior_confirmed_pairs_excluded": 2,
+    "investigated_count": 17
+  },
+  "methods": {
+    "dhash64": "Reproduced repository method: grayscale resize 9x8 with Pillow LANCZOS; horizontal-difference bits; candidate cutoff <=5.",
+    "phash64": "OpenCV grayscale resize 32x32; 2D DCT top-left 8x8, median threshold excluding DC; Hamming distance.",
+    "ssim": "Grayscale resized to 256x256; local Gaussian 11x11, sigma 1.5, standard constants; average structural similarity.",
+    "mae": "Mean absolute grayscale pixel difference after 256x256 resize.",
+    "orb": "OpenCV ORB nfeatures=1000; Hamming KNN ratio 0.75; RANSAC homography threshold 4 px.",
+    "manual": "Read-only visual inspection of all 17 pairs; no identity model or provenance source used.",
+    "classification_basis": "Confirmed requires multi-method image-level correspondence plus visual agreement. False positive means not a near-duplicate, not a claim about whether people are identical. Unresolved means image/provenance evidence is inconclusive."
+  },
+  "classification_counts": {
+    "false_positive": 11,
+    "unresolved": 2,
+    "confirmed_near_duplicate": 4
+  },
+  "candidate_pairs": [
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/real/00387.jpg",
+      "right": "test/real/00389.jpg",
+      "left_sha256": "aff249bde6456f708c9f914e598689836ef6c5b17a7406948399bb0d7a66cd52",
+      "right_sha256": "6bd93d7c73dd26efce04238b4c81247eb853a7fe1cd8be9cb68a1c3e7141eb4b",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        31932,
+        27691
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 22,
+      "grayscale_ssim_11x11_gaussian": 0.16198,
+      "grayscale_mae_256": 44.158,
+      "orb_keypoints": [
+        809,
+        779
+      ],
+      "orb_ratio_matches": 9,
+      "orb_ransac_inliers": 5,
+      "orb_inlier_fraction": 0.5556,
+      "classification": "false_positive",
+      "evidence": "Manual inspection shows different subjects/scenes; pHash 22, SSIM 0.162, only 9 ORB matches.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/real/00621.jpg",
+      "right": "valid/fake/0NL7FYX6F9.jpg",
+      "left_sha256": "a65ec9429c436abe33c1134d62ea6128a612fec2a0c20ecc80ec085cc4f8311a",
+      "right_sha256": "ac3ef959d5ba8d48b2a597508e018c785c569fe62d53d3c86ae05d0b6badf815",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        38076,
+        28890
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 16,
+      "grayscale_ssim_11x11_gaussian": 0.28355,
+      "grayscale_mae_256": 42.947,
+      "orb_keypoints": [
+        749,
+        617
+      ],
+      "orb_ratio_matches": 12,
+      "orb_ransac_inliers": 6,
+      "orb_inlier_fraction": 0.5,
+      "classification": "false_positive",
+      "evidence": "Different visible portraits; pHash 16, SSIM 0.284, only 12 ORB matches.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 3,
+      "left": "train/real/00691.jpg",
+      "right": "valid/real/00064.jpg",
+      "left_sha256": "e050dc9e6d306b1574b03689f43ae9ae153c54983cd126c62f818a6939e59d21",
+      "right_sha256": "3c76f22f58521b0480934570d8699359d84986dda95d9762d7c502a213564f03",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        25004,
+        22954
+      ],
+      "dhash64_hamming": 3,
+      "phash64_hamming": 20,
+      "grayscale_ssim_11x11_gaussian": 0.5785,
+      "grayscale_mae_256": 22.724,
+      "orb_keypoints": [
+        649,
+        647
+      ],
+      "orb_ratio_matches": 65,
+      "orb_ransac_inliers": 45,
+      "orb_inlier_fraction": 0.6923,
+      "classification": "false_positive",
+      "evidence": "Different visible subjects/backgrounds. Despite 65 ORB matches and 45 RANSAC inliers, pHash 20 and visual mismatch indicate generic-feature matches.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 3,
+      "left": "train/real/00936.jpg",
+      "right": "test/fake/0716HUJOL9.jpg",
+      "left_sha256": "2500d6b8c9a4508b1d745f8ec1d8b77e62aab15727bf6fb502933a9fee427230",
+      "right_sha256": "d361494d5213fee8650dee604a17cd1b403f65b497e010f13f4d773b7fced839",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        30331,
+        28199
+      ],
+      "dhash64_hamming": 3,
+      "phash64_hamming": 22,
+      "grayscale_ssim_11x11_gaussian": 0.30932,
+      "grayscale_mae_256": 41.087,
+      "orb_keypoints": [
+        701,
+        710
+      ],
+      "orb_ratio_matches": 5,
+      "orb_ransac_inliers": 0,
+      "orb_inlier_fraction": 0.0,
+      "classification": "false_positive",
+      "evidence": "Different portraits; pHash 22, SSIM 0.309, zero ORB inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/real/01099.jpg",
+      "right": "valid/real/01244.jpg",
+      "left_sha256": "067ba99a7a0b8f451ed496a5d78e588676bc53a4979ae5dcf28c1a330fd73414",
+      "right_sha256": "efbd14c1ef68e571e3e62d8ee7f41bf0f56978a5be02d6929ff0d8cb09a99803",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        32311,
+        24787
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 16,
+      "grayscale_ssim_11x11_gaussian": 0.33993,
+      "grayscale_mae_256": 59.018,
+      "orb_keypoints": [
+        701,
+        474
+      ],
+      "orb_ratio_matches": 2,
+      "orb_ransac_inliers": 0,
+      "orb_inlier_fraction": 0.0,
+      "classification": "false_positive",
+      "evidence": "Different portraits; pHash 16, SSIM 0.340, MAE 59.018, only 2 ORB matches.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/real/01272.jpg",
+      "right": "valid/real/01244.jpg",
+      "left_sha256": "794283b38ab861bae801bf545f8433358ea598836546764631198f111c8805cc",
+      "right_sha256": "efbd14c1ef68e571e3e62d8ee7f41bf0f56978a5be02d6929ff0d8cb09a99803",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        28476,
+        24787
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 18,
+      "grayscale_ssim_11x11_gaussian": 0.33694,
+      "grayscale_mae_256": 37.486,
+      "orb_keypoints": [
+        551,
+        474
+      ],
+      "orb_ratio_matches": 19,
+      "orb_ransac_inliers": 8,
+      "orb_inlier_fraction": 0.4211,
+      "classification": "unresolved",
+      "evidence": "Some visual resemblance but different framing/background; dHash 5 conflicts with pHash 18, SSIM 0.337, and 8 ORB inliers. No provenance evidence.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/fake/00NDQUECJA.jpg",
+      "right": "test/fake/0ARJBWDKA1.jpg",
+      "left_sha256": "bc63f4316d5fcad7a1b8579d8e4cb9d62c105ff046babe6dc4c6906526482748",
+      "right_sha256": "8a878d1a92b9efe2148fc07c050f899098d6a96b0f265510b9da0f1a6ca488f5",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        30581,
+        31015
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 20,
+      "grayscale_ssim_11x11_gaussian": 0.33075,
+      "grayscale_mae_256": 40.047,
+      "orb_keypoints": [
+        637,
+        512
+      ],
+      "orb_ratio_matches": 12,
+      "orb_ransac_inliers": 7,
+      "orb_inlier_fraction": 0.5833,
+      "classification": "false_positive",
+      "evidence": "Different visible portraits/scenes; pHash 20, SSIM 0.331, and 12 ORB matches.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 4,
+      "left": "train/fake/030ZSEFH3P.jpg",
+      "right": "valid/fake/0179HQK52V.jpg",
+      "left_sha256": "0bd06e6e8d60b559c152d9813beaf3362d4ba4250643d6adf7e92a2c0f013823",
+      "right_sha256": "e57f87f065dbb71aa4abac794f46f8d2b59587ac5af66a57808dbebe8011e447",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        32232,
+        31417
+      ],
+      "dhash64_hamming": 4,
+      "phash64_hamming": 8,
+      "grayscale_ssim_11x11_gaussian": 0.56412,
+      "grayscale_mae_256": 15.312,
+      "orb_keypoints": [
+        770,
+        765
+      ],
+      "orb_ratio_matches": 294,
+      "orb_ransac_inliers": 282,
+      "orb_inlier_fraction": 0.9592,
+      "classification": "confirmed_near_duplicate",
+      "evidence": "Same near-identical portrait/crop by visual review; pHash 8, SSIM 0.564, and 282/294 ORB matches are RANSAC inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 4,
+      "left": "train/fake/030ZSEFH3P.jpg",
+      "right": "valid/fake/062U7MAFP7.jpg",
+      "left_sha256": "0bd06e6e8d60b559c152d9813beaf3362d4ba4250643d6adf7e92a2c0f013823",
+      "right_sha256": "117b821d0d0d2f27e4aa6e3622bc0733e8d8a77723842d18fea06176c8f524ea",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        32232,
+        31268
+      ],
+      "dhash64_hamming": 4,
+      "phash64_hamming": 4,
+      "grayscale_ssim_11x11_gaussian": 0.55612,
+      "grayscale_mae_256": 16.53,
+      "orb_keypoints": [
+        770,
+        738
+      ],
+      "orb_ratio_matches": 249,
+      "orb_ransac_inliers": 240,
+      "orb_inlier_fraction": 0.9639,
+      "classification": "confirmed_near_duplicate",
+      "evidence": "Same near-identical portrait/crop by visual review; pHash 4, SSIM 0.556, and 240/249 ORB matches are RANSAC inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/fake/03MQCT6SCX.jpg",
+      "right": "test/fake/0716HUJOL9.jpg",
+      "left_sha256": "a29e08b427c88dc39dca036609717c51e78d55b394b18c3113c1dbdcfa2c04e8",
+      "right_sha256": "d361494d5213fee8650dee604a17cd1b403f65b497e010f13f4d773b7fced839",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        30562,
+        28199
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 20,
+      "grayscale_ssim_11x11_gaussian": 0.37879,
+      "grayscale_mae_256": 38.504,
+      "orb_keypoints": [
+        521,
+        710
+      ],
+      "orb_ratio_matches": 19,
+      "orb_ransac_inliers": 15,
+      "orb_inlier_fraction": 0.7895,
+      "classification": "false_positive",
+      "evidence": "Different visible portraits; pHash 20 and SSIM 0.379 contradict dHash 5; 15 RANSAC inliers are insufficient.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 4,
+      "left": "train/fake/084NX1P420.jpg",
+      "right": "valid/fake/0M0F0F925Q.jpg",
+      "left_sha256": "c22b4480781a9af275d8e03558d1725a199967d38d4157ec53fb3c3f5697a5ba",
+      "right_sha256": "4a5bef38e419dbc40ae1fa42429d9368a2b769f1856db0a1e5192138c6b92911",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        25151,
+        31042
+      ],
+      "dhash64_hamming": 4,
+      "phash64_hamming": 18,
+      "grayscale_ssim_11x11_gaussian": 0.47445,
+      "grayscale_mae_256": 48.767,
+      "orb_keypoints": [
+        509,
+        628
+      ],
+      "orb_ratio_matches": 14,
+      "orb_ransac_inliers": 9,
+      "orb_inlier_fraction": 0.6429,
+      "classification": "false_positive",
+      "evidence": "Different visible portraits; pHash 18, SSIM 0.474, and 9 RANSAC inliers do not establish duplicate content.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 3,
+      "left": "train/fake/0C3SNOUVEY.jpg",
+      "right": "valid/fake/0CSC8SIMA9.jpg",
+      "left_sha256": "456a276305c69dec61c3d6f31ddbb7541a97cbaf888656a8e1434fc5d3b38fdf",
+      "right_sha256": "2ed186c4661aa7d8f0ab2beef3700343f1fdac55046bbd737d87a1a8f55fb1f5",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        26163,
+        26783
+      ],
+      "dhash64_hamming": 3,
+      "phash64_hamming": 10,
+      "grayscale_ssim_11x11_gaussian": 0.61523,
+      "grayscale_mae_256": 10.861,
+      "orb_keypoints": [
+        318,
+        347
+      ],
+      "orb_ratio_matches": 163,
+      "orb_ransac_inliers": 159,
+      "orb_inlier_fraction": 0.9755,
+      "classification": "confirmed_near_duplicate",
+      "evidence": "Near-identical portrait/composition; pHash 10, SSIM 0.615, MAE 10.861, and 159/163 ORB matches are RANSAC inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "train/fake/0DL4GN5H8P.jpg",
+      "right": "test/fake/025TMVT114.jpg",
+      "left_sha256": "14832f0f2d49f829f11a36071d5fe5015772ed05e8294823b3c82c3c1670a3af",
+      "right_sha256": "a485f8d923d58f5a740f824377a0d499ece3e85c65cc5104e67d4395f88ab111",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        25997,
+        26243
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 16,
+      "grayscale_ssim_11x11_gaussian": 0.40959,
+      "grayscale_mae_256": 41.944,
+      "orb_keypoints": [
+        348,
+        584
+      ],
+      "orb_ratio_matches": 10,
+      "orb_ransac_inliers": 5,
+      "orb_inlier_fraction": 0.5,
+      "classification": "false_positive",
+      "evidence": "Different visible subjects; pHash 16, SSIM 0.410, and only 5 RANSAC inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 2,
+      "left": "train/fake/0E3FZDRYBU.jpg",
+      "right": "test/fake/05U5CQI8UO.jpg",
+      "left_sha256": "e9d1bef2be978be40c3106585ef9aedba145a5ca1eec80354aebdc2ae1591409",
+      "right_sha256": "f54a3718c1e7a17bf79e5d33b0df792e7472499b25754eeebdbb382cc02bf988",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        30151,
+        30776
+      ],
+      "dhash64_hamming": 2,
+      "phash64_hamming": 2,
+      "grayscale_ssim_11x11_gaussian": 0.59471,
+      "grayscale_mae_256": 11.999,
+      "orb_keypoints": [
+        629,
+        622
+      ],
+      "orb_ratio_matches": 253,
+      "orb_ransac_inliers": 242,
+      "orb_inlier_fraction": 0.9565,
+      "classification": "confirmed_near_duplicate",
+      "evidence": "Near-identical content/crop; dHash and pHash both 2, SSIM 0.595, and 242/253 ORB matches are RANSAC inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 4,
+      "left": "train/fake/0KZ5M7OGUD.jpg",
+      "right": "valid/real/01244.jpg",
+      "left_sha256": "034578801eb66dc9516adf0951c3049b5411d3ca3dece838925b5f9dc446ef11",
+      "right_sha256": "efbd14c1ef68e571e3e62d8ee7f41bf0f56978a5be02d6929ff0d8cb09a99803",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        27403,
+        24787
+      ],
+      "dhash64_hamming": 4,
+      "phash64_hamming": 14,
+      "grayscale_ssim_11x11_gaussian": 0.39277,
+      "grayscale_mae_256": 66.155,
+      "orb_keypoints": [
+        685,
+        474
+      ],
+      "orb_ratio_matches": 10,
+      "orb_ransac_inliers": 6,
+      "orb_inlier_fraction": 0.6,
+      "classification": "unresolved",
+      "evidence": "Possible visual resemblance but no clear frame correspondence; pHash 14, SSIM 0.393, 6 ORB inliers, and no provenance evidence.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 4,
+      "left": "train/fake/0LRXPB9DZ6.jpg",
+      "right": "valid/real/00673.jpg",
+      "left_sha256": "c79d570dd1fc69e78a59458a49f56dc8c4571e73457cb84d4e8a382f104c4fb8",
+      "right_sha256": "73d6160858aa82bd2e176a8a4621ec7b3b6c8bdaf876127e8e64fb989624bfde",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        27783,
+        25358
+      ],
+      "dhash64_hamming": 4,
+      "phash64_hamming": 18,
+      "grayscale_ssim_11x11_gaussian": 0.41122,
+      "grayscale_mae_256": 57.714,
+      "orb_keypoints": [
+        518,
+        717
+      ],
+      "orb_ratio_matches": 6,
+      "orb_ransac_inliers": 4,
+      "orb_inlier_fraction": 0.6667,
+      "classification": "false_positive",
+      "evidence": "Different visible subjects/scenes; pHash 18, SSIM 0.411, and only 4 ORB inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    },
+    {
+      "prior_dhash_candidate_distance_max_5": 5,
+      "left": "valid/real/00620.jpg",
+      "right": "test/fake/0EDS0OZ1XY.jpg",
+      "left_sha256": "b84a177e89929ca50de4dd77f8da0fef0d8fd74ac74ea8c3a1de593f678b7de9",
+      "right_sha256": "71bdea0cec5fb8b75bcd340d44e5d9b26ef4e386eaee1111baf1ba5918221140",
+      "exact_sha256_match": false,
+      "dimensions": [
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "file_bytes": [
+        26709,
+        25813
+      ],
+      "dhash64_hamming": 5,
+      "phash64_hamming": 16,
+      "grayscale_ssim_11x11_gaussian": 0.38237,
+      "grayscale_mae_256": 41.629,
+      "orb_keypoints": [
+        564,
+        607
+      ],
+      "orb_ratio_matches": 8,
+      "orb_ransac_inliers": 5,
+      "orb_inlier_fraction": 0.625,
+      "classification": "false_positive",
+      "evidence": "Different visible subjects/scenes; pHash 16, SSIM 0.382, and only 5 ORB inliers.",
+      "visual_review": "Read-only visual inspection of both original 256x256 images; identity verification was not attempted."
+    }
+  ],
+  "new_confirmed_image_clusters": [
+    {
+      "review_group_id": "new-image-group-1",
+      "members": [
+        "test/fake/05U5CQI8UO.jpg",
+        "train/fake/0E3FZDRYBU.jpg"
+      ],
+      "current_splits": [
+        "test",
+        "train"
+      ],
+      "identity_origin": "not established; visual image-similarity evidence only"
+    },
+    {
+      "review_group_id": "new-image-group-2",
+      "members": [
+        "train/fake/030ZSEFH3P.jpg",
+        "valid/fake/0179HQK52V.jpg",
+        "valid/fake/062U7MAFP7.jpg"
+      ],
+      "current_splits": [
+        "train",
+        "valid"
+      ],
+      "identity_origin": "not established; visual image-similarity evidence only"
+    },
+    {
+      "review_group_id": "new-image-group-3",
+      "members": [
+        "train/fake/0C3SNOUVEY.jpg",
+        "valid/fake/0CSC8SIMA9.jpg"
+      ],
+      "current_splits": [
+        "train",
+        "valid"
+      ],
+      "identity_origin": "not established; visual image-similarity evidence only"
+    }
+  ],
+  "previously_reported_confirmed_groups": [
+    {
+      "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07YKRRAH71.jpg",
+      "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0EHOYJ8U9E.jpg",
+      "status": "confirmed_near_duplicate",
+      "grayscale_mae": 7.2346649169921875,
+      "orb_good_matches": 205,
+      "left_keypoints": 369,
+      "right_keypoints": 371
+    },
+    {
+      "left": "D:\\STREESHIELD_Dataset\\train\\fake\\07PBF3GJ1L.jpg",
+      "right": "D:\\STREESHIELD_Dataset\\valid\\fake\\0IDB8MW3ZB.jpg",
+      "status": "confirmed_near_duplicate",
+      "grayscale_mae": 9.745803833007812,
+      "orb_good_matches": 175,
+      "left_keypoints": 347,
+      "right_keypoints": 352
+    }
+  ],
+  "limitations": [
+    "Image similarity does not establish person identity or source provenance.",
+    "ORB false matches occurred on a visually dissimilar pair; feature counts were not treated as sufficient by themselves.",
+    "No external identity/source metadata or face-embedding comparison was used."
+  ]
+}

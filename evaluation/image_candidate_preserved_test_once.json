@@ -1,0 +1,105 @@
+{
+  "evaluation_status": "single_controlled_preserved_test_evaluation_exploratory_not_independent",
+  "generated_at_utc": "2026-12-02T11:59:46.522426+00:00",
+  "model_path": "models/basic_cnn_leakage_aware_candidate.keras",
+  "model_sha256": "26a044909e28972e28489b2667798cb969605ced6664af3ca596354290d8106d",
+  "frozen_candidate_record": "evaluation/frozen_image_candidate.json",
+  "dataset_root": "D:\\STREESHIELD_Dataset\\processed_leakage_aware",
+  "dataset_manifest_sha256": "65720501d944113ee39030c6cf2310e6fd44c8a047d8c34e120d463e4615703a",
+  "test_membership_sha256": "78e3cc35be93a11e33c775e2d9015f3ca0aabf71907bc0086b510d6b88b0c494",
+  "sample_count": 398,
+  "class_counts": {
+    "real": 198,
+    "fake": 200
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "sample_count": 398,
+    "class_counts": {
+      "real": 198,
+      "fake": 200
+    },
+    "accuracy": 0.6809045226130653,
+    "precision": 0.6994535519125683,
+    "recall": 0.64,
+    "f1_score": 0.6684073107049608,
+    "roc_auc": 0.7598484848484848,
+    "roc_auc_status": "defined",
+    "brier_score": 0.20815819275305542,
+    "expected_calibration_error": 0.09519705388328789,
+    "calibration_bins": [
+      {
+        "lower_bound": 0.5,
+        "upper_bound": 0.6,
+        "count": 62,
+        "mean_confidence": 0.5525284491239055,
+        "accuracy": 0.532258064516129
+      },
+      {
+        "lower_bound": 0.6,
+        "upper_bound": 0.7,
+        "count": 76,
+        "mean_confidence": 0.6500643103530532,
+        "accuracy": 0.5526315789473685
+      },
+      {
+        "lower_bound": 0.7,
+        "upper_bound": 0.8,
+        "count": 68,
+        "mean_confidence": 0.7529347920242477,
+        "accuracy": 0.6176470588235294
+      },
+      {
+        "lower_bound": 0.8,
+        "upper_bound": 0.9,
+        "count": 86,
+        "mean_confidence": 0.853432858232842,
+        "accuracy": 0.7209302325581395
+      },
+      {
+        "lower_bound": 0.9,
+        "upper_bound": 1.0,
+        "count": 106,
+        "mean_confidence": 0.9493583428996334,
+        "accuracy": 0.8679245283018868
+      }
+    ],
+    "confusion_matrix": [
+      [
+        143,
+        55
+      ],
+      [
+        72,
+        128
+      ]
+    ],
+    "per_class": {
+      "real": {
+        "precision": 0.6651162790697674,
+        "recall": 0.7222222222222222,
+        "f1_score": 0.6924939467312349,
+        "support": 198
+      },
+      "fake": {
+        "precision": 0.6994535519125683,
+        "recall": 0.64,
+        "f1_score": 0.6684073107049608,
+        "support": 200
+      }
+    },
+    "macro_average": {
+      "precision": 0.6822849154911679,
+      "recall": 0.6811111111111111,
+      "f1_score": 0.6804506287180978
+    },
+    "weighted_average": {
+      "precision": 0.6823711900460494,
+      "recall": 0.6809045226130653,
+      "f1_score": 0.6803901095321022
+    }
+  },
+  "independent_evaluation": false,
+  "independence_limitation": "Known image-level duplicate groups were reviewed and training-side members were quarantined, but source/identity provenance is unavailable. The preserved test split has prior historical use, so this result is exploratory and not an independent estimate.",
+  "calibration_interpretation": "Brier score uses P(FAKE); expected calibration error uses top-label confidence in 10 equal-width bins. These are descriptive only; no threshold or calibration parameters were fitted."
+}

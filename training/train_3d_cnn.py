@@ -1,16 +1,39 @@
 import json
 import os
+import random
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras import layers, models
+
+
+SEED = int(os.getenv("STREESHIELD_SEED", "42"))
+random.seed(SEED)
+np.random.seed(SEED)
+tf.keras.utils.set_random_seed(SEED)
 
 
 # ==================================================
 # PATHS
 # ==================================================
 
-DATASET_PATH = r"D:\STREESHIELD_VideoDataset\split_sequences"
-HISTORY_PATH = r"E:\streesheild\training\training_3d_history.json"
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+DATASET_PATH = os.getenv(
+    "STREESHIELD_VIDEO_SPLIT_DATASET",
+    r"D:\STREESHIELD_VideoDataset\split_sequences",
+)
+HISTORY_PATH = os.getenv(
+    "STREESHIELD_3D_HISTORY",
+    os.path.join(PROJECT_ROOT, "training", "training_3d_candidate_history.json"),
+)
+MODEL_PATH = os.getenv(
+    "STREESHIELD_3D_OUTPUT_MODEL",
+    os.path.join(PROJECT_ROOT, "models", "experimental_3d_cnn_candidate.keras"),
+)
+CHECKPOINT_PATH = os.getenv(
+    "STREESHIELD_3D_CHECKPOINT",
+    os.path.join(PROJECT_ROOT, "models", "experimental_3d_cnn_candidate_best.keras"),
+)
 
 
 # ==================================================
@@ -19,10 +42,10 @@ HISTORY_PATH = r"E:\streesheild\training\training_3d_history.json"
 
 INPUT_SHAPE = (16, 128, 128, 3)
 
-EPOCHS = 30
-BATCH_SIZE = 2
+EPOCHS = int(os.getenv("STREESHIELD_3D_EPOCHS", "50"))
+BATCH_SIZE = 4
 
-LEARNING_RATE = 0.001
+LEARNING_RATE = 0.0003
 
 
 # ==================================================
@@ -145,7 +168,7 @@ train_dataset = tf.data.Dataset.from_tensor_slices(
 
 train_dataset = train_dataset.shuffle(
     buffer_size=len(X_train),
-    seed=42,
+    seed=SEED,
     reshuffle_each_iteration=True
 )
 
@@ -172,88 +195,27 @@ valid_dataset = valid_dataset.prefetch(
 
 
 # ==================================================
-# BUILD FINAL 3D CNN
+# BUILD COMPACT 3D CNN EXPERIMENT
 # ==================================================
 
 model = models.Sequential([
-
-    layers.Input(
-        shape=INPUT_SHAPE
-    ),
-
-    # ------------------------------------------------
-    # CONVOLUTION BLOCK 1
-    # ------------------------------------------------
-
-    layers.Conv3D(
-        32,
-        kernel_size=(3, 3, 3),
-        padding="same",
-        activation="relu"
-    ),
-
-    layers.MaxPooling3D(
-        pool_size=(2, 2, 2)
-    ),
-
-    # ------------------------------------------------
-    # CONVOLUTION BLOCK 2
-    # ------------------------------------------------
-
-    layers.Conv3D(
-        64,
-        kernel_size=(3, 3, 3),
-        padding="same",
-        activation="relu"
-    ),
-
-    layers.MaxPooling3D(
-        pool_size=(2, 2, 2)
-    ),
-
-    # ------------------------------------------------
-    # CONVOLUTION BLOCK 3
-    # ------------------------------------------------
-
-    layers.Conv3D(
-        128,
-        kernel_size=(3, 3, 3),
-        padding="same",
-        activation="relu"
-    ),
-
-    layers.MaxPooling3D(
-        pool_size=(2, 2, 2)
-    ),
-
-    # ------------------------------------------------
-    # FEATURE VECTOR
-    # ------------------------------------------------
-
-    layers.Flatten(),
-
-    layers.Dense(
-        256,
-        activation="relu"
-    ),
-
-    layers.Dropout(
-        0.4
-    ),
-
-    layers.Dense(
-        64,
-        activation="relu"
-    ),
-
-    # ------------------------------------------------
-    # OUTPUT
-    # ------------------------------------------------
-
-    layers.Dense(
-        1,
-        activation="sigmoid"
-    )
+    layers.Input(shape=INPUT_SHAPE),
+    layers.Conv3D(16, (3, 3, 3), padding="same", use_bias=False),
+    layers.BatchNormalization(),
+    layers.Activation("relu"),
+    layers.MaxPooling3D(pool_size=(2, 2, 2)),
+    layers.Conv3D(32, (3, 3, 3), padding="same", use_bias=False),
+    layers.BatchNormalization(),
+    layers.Activation("relu"),
+    layers.MaxPooling3D(pool_size=(2, 2, 2)),
+    layers.Conv3D(64, (3, 3, 3), padding="same", use_bias=False),
+    layers.BatchNormalization(),
+    layers.Activation("relu"),
+    layers.MaxPooling3D(pool_size=(2, 2, 2)),
+    layers.GlobalAveragePooling3D(),
+    layers.Dense(64, activation="relu"),
+    layers.Dropout(0.5),
+    layers.Dense(1, activation="sigmoid"),
 ])
 
 
@@ -310,15 +272,24 @@ print(
 
 early_stopping = tf.keras.callbacks.EarlyStopping(
     monitor="val_loss",
-    patience=7,
+    patience=10,
     restore_best_weights=True
 )
 
 reduce_lr = tf.keras.callbacks.ReduceLROnPlateau(
     monitor="val_loss",
     factor=0.5,
-    patience=3,
+    patience=4,
     min_lr=1e-6
+)
+
+model_checkpoint = tf.keras.callbacks.ModelCheckpoint(
+    filepath=CHECKPOINT_PATH,
+    monitor="val_loss",
+    save_best_only=True,
+    save_weights_only=False,
+    mode="min",
+    verbose=1,
 )
 
 
@@ -327,8 +298,11 @@ reduce_lr = tf.keras.callbacks.ReduceLROnPlateau(
 # ==================================================
 
 print("\n========================================")
-print("        STARTING FINAL 3D CNN")
+print("        STARTING 3D CNN EXPERIMENT")
 print("========================================")
+
+for output_path in (HISTORY_PATH, MODEL_PATH, CHECKPOINT_PATH):
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
 history = model.fit(
     train_dataset,
@@ -336,7 +310,8 @@ history = model.fit(
     epochs=EPOCHS,
     callbacks=[
         early_stopping,
-        reduce_lr
+        reduce_lr,
+        model_checkpoint,
     ]
 )
 
@@ -427,12 +402,10 @@ print(HISTORY_PATH)
 
 print("\n========================================")
 # ==================================================
-# SAVE TRAINED 3D CNN FOR EVALUATION
+# SAVE EXPERIMENTAL 3D CNN FOR VALIDATION
 # ==================================================
-
-MODEL_PATH = r"E:\streesheild\models\trained_3d_cnn.keras"
 
 model.save(MODEL_PATH)
 
-print("\nTrained 3D CNN saved to:")
+print("\nExperimental 3D CNN candidate saved to:")
 print(MODEL_PATH)
