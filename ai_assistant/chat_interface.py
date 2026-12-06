@@ -8,6 +8,45 @@ from openai_assistant import (
     OpenAISTREESHIELDAssistant,
 )
 
+
+def offline_assistant_answer(question, detection_context=None):
+    text = str(question).strip().lower()
+    if "confidence" in text or "score" in text:
+        return (
+            "A displayed model score is an uncalibrated sigmoid top-class score, "
+            "not a calibrated probability that the result is correct. It should "
+            "not be interpreted as forensic certainty."
+        )
+    if "3d" in text or "video" in text:
+        return (
+            "The 3D CNN is an experimental 16-frame video baseline. It is not "
+            "currently reliable: the documented test run predicted every sequence "
+            "as FAKE and achieved only about 47% ROC-AUC."
+        )
+    if "cnn" in text:
+        return (
+            "A CNN learns spatial image patterns from training data. "
+            "STREESHIELD uses it for 128 x 128 RGB face crops and returns "
+            "REAL or FAKE rather than proof of media authenticity."
+        )
+    if "deepfake" in text:
+        return (
+            "A deepfake is synthetic or manipulated media. STREESHIELD is a "
+            "research prototype; a model prediction is not a forensic determination."
+        )
+    if detection_context:
+        return (
+            "STREESHIELD currently reports the supplied detection context as "
+            f"{detection_context}. The context is a model output, not proof of "
+            "authenticity. For a detailed question, configure OPENAI_API_KEY "
+            "to enable the optional OpenAI assistant."
+        )
+    return (
+        "STREESHIELD provides image and video model predictions, structured "
+        "reports, and heuristic interpretation. Configure OPENAI_API_KEY for "
+        "extended conversational answers."
+    )
+
 logger = logging.getLogger(__name__)
 
 
@@ -230,20 +269,25 @@ def render_chat(
 
 
         except AssistantConfigurationError as error:
-
-            with st.chat_message(
-                "assistant"
-            ):
-
-                st.error(str(error))
+            with st.chat_message("assistant"):
+                st.warning("OpenAI is unavailable; showing a grounded offline answer.")
+                answer = offline_assistant_answer(question, context)
+                st.markdown(answer)
+            st.session_state.ai_chat_history.append(
+                {"role": "assistant", "content": answer}
+            )
 
         except AssistantRequestError as error:
             cause = error.__cause__
             cause_name = type(cause).__name__ if cause is not None else "unknown"
             logger.error("OpenAI assistant request failed (%s).", cause_name)
-
             with st.chat_message("assistant"):
-                st.error(str(error))
+                st.warning("OpenAI is unavailable; showing a grounded offline answer.")
+                answer = offline_assistant_answer(question, context)
+                st.markdown(answer)
+            st.session_state.ai_chat_history.append(
+                {"role": "assistant", "content": answer}
+            )
 
 
     # ==================================================

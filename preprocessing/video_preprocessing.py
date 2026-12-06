@@ -1,3 +1,5 @@
+import os
+
 import cv2
 import numpy as np
 
@@ -12,6 +14,24 @@ FACE_DETECTION_OPTIONS = {
     "minNeighbors": 3,
     "minSize": (20, 20),
 }
+
+
+def require_class_directories(root_path, classes):
+    for class_name in classes:
+        class_path = os.path.join(root_path, class_name)
+        if not os.path.isdir(class_path):
+            raise FileNotFoundError(
+                f"Missing input class directory: {class_path}"
+            )
+
+
+def ensure_empty_output_directory(output_path, operation):
+    if os.path.lexists(output_path):
+        if not os.path.isdir(output_path) or os.listdir(output_path):
+            raise FileExistsError(
+                f"Refusing to overwrite existing {operation} output: "
+                f"{output_path}. Choose a new or empty output directory."
+            )
 
 
 def extract_largest_face(frame, detector):

@@ -1,25 +1,26 @@
 import os
+
+import numpy as np
 import pandas as pd
 
-from sklearn.metrics import (
-    accuracy_score,
-    precision_score,
-    recall_score,
-    f1_score,
-    roc_auc_score
-)
+if __package__:
+    from .binary_metrics import calculate_binary_metrics
+else:
+    from binary_metrics import calculate_binary_metrics
 
 
 # ==================================================
 # PATHS
 # ==================================================
 
-BASIC_CNN_PREDICTIONS = (
-    r"E:\streesheild\evaluation\test_predictions.csv"
+EVALUATION_DIR = os.path.dirname(os.path.abspath(__file__))
+BASIC_CNN_PREDICTIONS = os.getenv(
+    "STREESHIELD_IMAGE_PREDICTIONS",
+    os.path.join(EVALUATION_DIR, "test_predictions.csv"),
 )
-
-CNN3D_PREDICTIONS = (
-    r"E:\streesheild\evaluation\test_3d_predictions.csv"
+CNN3D_PREDICTIONS = os.getenv(
+    "STREESHIELD_3D_PREDICTIONS",
+    os.path.join(EVALUATION_DIR, "test_3d_predictions.csv"),
 )
 
 
@@ -65,7 +66,15 @@ def convert_label(value):
         if value == "FAKE":
             return 1
 
-    return int(value)
+    try:
+        numeric_value = float(value)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f"Invalid binary label: {value!r}") from error
+
+    if not np.isfinite(numeric_value) or numeric_value not in (0.0, 1.0):
+        raise ValueError(f"Invalid binary label: {value!r}")
+
+    return int(numeric_value)
 
 
 def load_prediction_file(path, model_name):
@@ -148,7 +157,7 @@ def load_prediction_file(path, model_name):
     if probability_column is None:
         raise ValueError(
             f"Could not find probability/score column in {path}\n"
-            f"ROC-AUC requires a probability or prediction score.\n"
+            f"ROC-AUC and PR-AUC require a probability or prediction score.\n"
             f"Available columns: {list(df.columns)}"
         )
 
@@ -192,205 +201,75 @@ def calculate_metrics(
     y_pred,
     y_score
 ):
-
+    metrics = calculate_binary_metrics(y_true, y_pred, y_score)
     return {
-
-        "accuracy": accuracy_score(
-            y_true,
-            y_pred
-        ),
-
-        "precision": precision_score(
-            y_true,
-            y_pred,
-            zero_division=0
-        ),
-
-        "recall": recall_score(
-            y_true,
-            y_pred,
-            zero_division=0
-        ),
-
-        "f1": f1_score(
-            y_true,
-            y_pred,
-            zero_division=0
-        ),
-
-        "roc_auc": roc_auc_score(
-            y_true,
-            y_score
-        )
+        "accuracy": metrics["accuracy"],
+        "precision": metrics["precision"],
+        "recall": metrics["recall"],
+        "f1": metrics["f1_score"],
+        "roc_auc": metrics["roc_auc"],
+        "roc_auc_status": metrics["roc_auc_status"],
+        "pr_auc": metrics["pr_auc"],
+        "pr_auc_status": metrics["pr_auc_status"],
     }
 
 
-# ==================================================
-# LOAD BASIC CNN
-# ==================================================
-
-basic_true, basic_pred, basic_score = load_prediction_file(
-    BASIC_CNN_PREDICTIONS,
-    "BASIC CNN"
-)
+def format_metric(value):
+    if value is None:
+        return "undefined"
+    return f"{value:.4f} ({value * 100:.2f}%)"
 
 
-# ==================================================
-# LOAD 3D CNN
-# ==================================================
+def main():
+    basic_true, basic_pred, basic_score = load_prediction_file(
+        BASIC_CNN_PREDICTIONS,
+        "BASIC CNN",
+    )
+    cnn3d_true, cnn3d_pred, cnn3d_score = load_prediction_file(
+        CNN3D_PREDICTIONS,
+        "3D CNN",
+    )
 
-cnn3d_true, cnn3d_pred, cnn3d_score = load_prediction_file(
-    CNN3D_PREDICTIONS,
-    "3D CNN"
-)
+    print("\n========================================")
+    print("          DATASET CHECK")
+    print("========================================")
+    for model_name, y_true, y_pred in (
+        ("BASIC CNN", basic_true, basic_pred),
+        ("3D CNN", cnn3d_true, cnn3d_pred),
+    ):
+        print(f"\n{model_name}")
+        print("REAL actual:", int(np.sum(y_true == 0)))
+        print("FAKE actual:", int(np.sum(y_true == 1)))
+        print("REAL predicted:", int(np.sum(y_pred == 0)))
+        print("FAKE predicted:", int(np.sum(y_pred == 1)))
 
+    results = (
+        ("BASIC CNN", calculate_metrics(basic_true, basic_pred, basic_score)),
+        ("3D CNN", calculate_metrics(cnn3d_true, cnn3d_pred, cnn3d_score)),
+    )
+    print("\n========================================")
+    print("       PHASE 8B — MODEL EVALUATION")
+    print("========================================")
+    for model_name, metrics in results:
+        print(f"\n{model_name}")
+        for label, key in (
+            ("Accuracy", "accuracy"),
+            ("Precision", "precision"),
+            ("Recall", "recall"),
+            ("F1-score", "f1"),
+            ("ROC-AUC", "roc_auc"),
+            ("PR-AUC", "pr_auc"),
+        ):
+            print(f"{label:10}: {format_metric(metrics[key])}")
+        if metrics["roc_auc"] is None:
+            print("ROC-AUC status:", metrics["roc_auc_status"])
+        if metrics["pr_auc"] is None:
+            print("PR-AUC status:", metrics["pr_auc_status"])
 
-# ==================================================
-# VERIFY LABEL COUNTS
-# ==================================================
-
-print("\n========================================")
-print("          DATASET CHECK")
-print("========================================")
-
-print("\nBASIC CNN")
-
-print(
-    "REAL actual:",
-    sum(basic_true == 0)
-)
-
-print(
-    "FAKE actual:",
-    sum(basic_true == 1)
-)
-
-print(
-    "REAL predicted:",
-    sum(basic_pred == 0)
-)
-
-print(
-    "FAKE predicted:",
-    sum(basic_pred == 1)
-)
-
-
-print("\n3D CNN")
-
-print(
-    "REAL actual:",
-    sum(cnn3d_true == 0)
-)
-
-print(
-    "FAKE actual:",
-    sum(cnn3d_true == 1)
-)
-
-print(
-    "REAL predicted:",
-    sum(cnn3d_pred == 0)
-)
-
-print(
-    "FAKE predicted:",
-    sum(cnn3d_pred == 1)
-)
+    print("\n========================================")
+    print("       PHASE 8B COMPLETED")
+    print("========================================")
 
 
-# ==================================================
-# CALCULATE
-# ==================================================
-
-basic_metrics = calculate_metrics(
-    basic_true,
-    basic_pred,
-    basic_score
-)
-
-cnn3d_metrics = calculate_metrics(
-    cnn3d_true,
-    cnn3d_pred,
-    cnn3d_score
-)
-
-
-# ==================================================
-# DISPLAY RESULTS
-# ==================================================
-
-print("\n========================================")
-print("       PHASE 8B — MODEL EVALUATION")
-print("========================================")
-
-
-print("\nBASIC CNN")
-
-print(
-    f"Accuracy  : "
-    f"{basic_metrics['accuracy']:.4f} "
-    f"({basic_metrics['accuracy'] * 100:.2f}%)"
-)
-
-print(
-    f"Precision : "
-    f"{basic_metrics['precision']:.4f} "
-    f"({basic_metrics['precision'] * 100:.2f}%)"
-)
-
-print(
-    f"Recall    : "
-    f"{basic_metrics['recall']:.4f} "
-    f"({basic_metrics['recall'] * 100:.2f}%)"
-)
-
-print(
-    f"F1-score  : "
-    f"{basic_metrics['f1']:.4f} "
-    f"({basic_metrics['f1'] * 100:.2f}%)"
-)
-
-print(
-    f"ROC-AUC   : "
-    f"{basic_metrics['roc_auc']:.4f} "
-    f"({basic_metrics['roc_auc'] * 100:.2f}%)"
-)
-
-
-print("\n3D CNN")
-
-print(
-    f"Accuracy  : "
-    f"{cnn3d_metrics['accuracy']:.4f} "
-    f"({cnn3d_metrics['accuracy'] * 100:.2f}%)"
-)
-
-print(
-    f"Precision : "
-    f"{cnn3d_metrics['precision']:.4f} "
-    f"({cnn3d_metrics['precision'] * 100:.2f}%)"
-)
-
-print(
-    f"Recall    : "
-    f"{cnn3d_metrics['recall']:.4f} "
-    f"({cnn3d_metrics['recall'] * 100:.2f}%)"
-)
-
-print(
-    f"F1-score  : "
-    f"{cnn3d_metrics['f1']:.4f} "
-    f"({cnn3d_metrics['f1'] * 100:.2f}%)"
-)
-
-print(
-    f"ROC-AUC   : "
-    f"{cnn3d_metrics['roc_auc']:.4f} "
-    f"({cnn3d_metrics['roc_auc'] * 100:.2f}%)"
-)
-
-
-print("\n========================================")
-print("       PHASE 8B COMPLETED")
-print("========================================")
+if __name__ == "__main__":
+    main()

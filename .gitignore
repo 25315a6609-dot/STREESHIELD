@@ -4,6 +4,7 @@ venv/
 # Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Environment / secrets
 .env
@@ -21,6 +22,8 @@ processed/**
 
 # Temporary video files
 temp_*.mp4
+*.started
+evaluation/source_disjoint_evaluation_manifest.json
 
 # OS / IDE
 .vscode/

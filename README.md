@@ -13,6 +13,23 @@ This project is a portfolio prototype, not a forensic certification system.
 The displayed top-class model score is uncalibrated, and the rule-based
 indicator is not validated forensic evidence.
 
+## Implementation status
+
+- Streamlit image analysis uses explicit **Analyze image** action; processing is
+  not started automatically after upload.
+- Streamlit video analysis uses an explicit **Validate and analyze video**
+  action.
+- The active image CNN includes validated Grad-CAM model-attribution output
+  when TensorFlow can compute gradients. Grad-CAM is presented as
+  visualization only, never as proof of manipulation.
+- The optional OpenAI assistant returns grounded offline answers when the API
+  key or service is unavailable.
+- Historical splits, model artifacts, and reports remain unchanged.
+- A source-disjoint inventory can be generated with
+  [`build_source_disjoint_manifest.py`](preprocessing/build_source_disjoint_manifest.py).
+  It does not claim full source independence because person/capture provenance
+  is unavailable.
+
 ## Architecture
 
 ```text
@@ -54,7 +71,9 @@ independence, so they do not establish a direct model winner.
 New outputs from the shared binary evaluator also report PR-AUC as
 scikit-learn average precision for the FAKE class; it is marked undefined for
 single-class evaluation sets. Existing historical and one-time evaluation
-reports are not regenerated.
+reports are not regenerated. The legacy CSV comparison uses the same shared
+metric implementation, retains its existing metric keys, and now displays
+PR-AUC and an explicit undefined status where applicable.
 
 A new leakage-aware horizontal-flip candidate was frozen after validation and
 evaluated exactly once on the preserved 398-image test membership. The test
@@ -165,8 +184,12 @@ STREESHIELD_3D_MODEL
 STREESHIELD_3D_OUTPUT_MODEL
 STREESHIELD_3D_CHECKPOINT
 STREESHIELD_3D_HISTORY
+STREESHIELD_3D_METADATA
 STREESHIELD_3D_EPOCHS
 STREESHIELD_3D_METRICS
+STREESHIELD_VIDEO_ORIGINAL_PATH
+STREESHIELD_VIDEO_FRAMES_PATH
+STREESHIELD_VIDEO_PROCESSED_FRAMES_PATH
 STREESHIELD_VIDEO_SEQUENCE_DATASET
 STREESHIELD_VIDEO_SPLIT_OUTPUT
 STREESHIELD_IMAGE_PREDICTIONS
@@ -178,6 +201,16 @@ STREESHIELD_3D_EVALUATION_DATASET
 STREESHIELD_BASIC_CNN_MODEL
 STREESHIELD_CNN3D_MODEL
 ```
+
+Video extraction, face processing, and sequence generation are import-safe and
+can be run directly as scripts. Set the corresponding path variables above to
+choose inputs and outputs. Each generation step refuses a nonempty output
+directory, so use a new or empty destination rather than mixing stale outputs
+with a new run. The 3D CNN training script also refuses to overwrite existing
+model, checkpoint, history, or metadata artifacts. A future 3D training run
+records a SHA-256 digest of its ordered train/validation float32 inputs, class
+counts, seed, architecture settings, timestamps, duration, and runtime hardware
+and software versions.
 
 ## Run the application
 
@@ -315,8 +348,7 @@ venv\Scripts\python.exe evaluation/generate_predictions.py
 ```
 
 The preserved-test candidate evaluation is complete and guarded by
-`evaluation/image_candidate_preserved_test_once.json` plus its `.started`
-marker. Do not run that evaluator again or use this test set for tuning,
+`evaluation/image_candidate_preserved_test_once.json`. Do not run that evaluator again or use this test set for tuning,
 calibration, model selection, or additional performance claims.
 
 The 3D evaluation script likewise requires a new source-independent dataset
@@ -339,6 +371,12 @@ comparison scripts and reports are historical and must not be used to claim a
 validated winner.
 
 ## Run tests
+
+Run the maintained pytest suite:
+
+```powershell
+venv\Scripts\python.exe -m pytest -q
+```
 
 Run the repository core suite:
 

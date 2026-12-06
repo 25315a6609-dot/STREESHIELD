@@ -51,6 +51,10 @@ for path in [
         sys.path.insert(0, path)
 
 from model_assets import load_model_artifact, resolve_model_paths
+from ui_theme import build_info_card_html
+from grad_cam import generate_grad_cam
+from model_provenance import model_runtime_metadata
+from detection_state import clear_detection_results
 
 BASIC_CNN_PATH, CNN3D_PATH = resolve_model_paths(PROJECT_DIR)
 
@@ -275,6 +279,12 @@ if "image_detection" not in st.session_state:
 if "video_detection" not in st.session_state:
     st.session_state.video_detection = None
 
+if "pending_image_upload" not in st.session_state:
+    st.session_state.pending_image_upload = None
+
+if "pending_video_upload" not in st.session_state:
+    st.session_state.pending_video_upload = None
+
 
 # ============================================================
 # HELPERS
@@ -282,21 +292,15 @@ if "video_detection" not in st.session_state:
 
 def reset_application():
     st.session_state.reset_counter += 1
-    st.session_state.last_detection = None
-    st.session_state.image_detection = None
-    st.session_state.video_detection = None
+    clear_detection_results(st.session_state)
+
+
+def clear_uploaded_media_results():
+    clear_detection_results(st.session_state)
 
 
 def info_card(label, value):
-    st.markdown(
-        f"""
-        <div class="ss-card">
-            <div class="ss-card-label">{label}</div>
-            <div class="ss-card-value">{value}</div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown(build_info_card_html(label, value), unsafe_allow_html=True)
 
 
 def result_card(prediction, confidence):
@@ -509,6 +513,7 @@ with detection_tab:
             type=["jpg", "jpeg", "png"],
             key=image_key,
             max_upload_size=MAX_IMAGE_UPLOAD_BYTES // (1024 * 1024),
+            on_change=clear_uploaded_media_results,
         )
 
         if uploaded_image is not None:
@@ -529,101 +534,119 @@ with detection_tab:
 
         if uploaded_image is not None:
             preview, details = st.columns([1.35, 0.65])
-
             with preview:
                 st.image(
                     uploaded_image,
                     caption="Uploaded Image",
                     width="stretch",
                 )
-
             with details:
                 info_card("File", uploaded_image.name)
                 info_card("Type", uploaded_image.type or "Image")
                 info_card("Size", f"{uploaded_image.size / 1024:.1f} KB")
+                st.session_state.pending_image_upload = uploaded_image
 
-            try:
-                progress = st.progress(0, text="Starting image analysis...")
-
-                image_input, detected_face = preprocess_image(
-                    uploaded_image.getvalue(),
-                    face_detector,
-                )
-
-                if image_input is None:
-                    progress.progress(100, text="No face detected")
-                    st.warning(
-                        "No face was detected. Upload an image with a clear, visible face."
+            if st.button(
+                "Analyze image",
+                type="primary",
+                width="stretch",
+                key=f"analyze_image_{st.session_state.reset_counter}",
+            ):
+                try:
+                    progress = st.progress(0, text="Validating image...")
+                    image_input, detected_face = preprocess_image(
+                        uploaded_image.getvalue(),
+                        face_detector,
                     )
-                else:
-                    progress.progress(30, text="Face prepared...")
-
-                    face_col, input_col = st.columns(2)
-                    with face_col:
-                        st.image(
-                            detected_face,
-                            caption="Processed Face",
-                            width=300,
+                    if image_input is None:
+                        progress.progress(100, text="No face detected")
+                        st.warning(
+                            "No face was detected. Upload an image with a clear, visible face."
                         )
-                    with input_col:
-                        info_card("Model", "Basic CNN")
-                        info_card("Input", str(tuple(image_input.shape)))
-                        info_card(
-                            "Normalization",
-                            f"{image_input.min():.3f} – {image_input.max():.3f}",
+                    else:
+                        progress.progress(30, text="Face prepared...")
+                        face_col, explain_col = st.columns(2)
+                        with face_col:
+                            st.image(detected_face, caption="Processed Face", width=300)
+                        with explain_col:
+                            info_card("Model", "Basic CNN")
+                            info_card("Input", str(tuple(image_input.shape)))
+                            info_card(
+                                "Normalization",
+                                f"{image_input.min():.3f} – {image_input.max():.3f}",
+                            )
+
+                        progress.progress(55, text="Running Basic CNN...")
+                        probability = float(
+                            basic_cnn.predict(image_input, verbose=0)[0][0]
+                        )
+                        prediction, confidence = format_prediction(probability)
+
+                        progress.progress(68, text="Generating Grad-CAM...")
+                        try:
+                            gradcam_overlay, _ = generate_grad_cam(
+                                basic_cnn,
+                                image_input,
+                                target_class=prediction,
+                            )
+                            st.image(
+                                gradcam_overlay,
+                                caption="Grad-CAM: model attention attribution",
+                                width=300,
+                            )
+                            st.caption(
+                                "Grad-CAM is model attention visualization, not evidence "
+                                "of a specific edit or proof of authenticity."
+                            )
+                        except (ValueError, RuntimeError, tf.errors.OpError) as error:
+                            logger.warning("Grad-CAM unavailable: %s", error)
+                            st.caption("Validated Grad-CAM visualization unavailable.")
+
+                        progress.progress(78, text="Generating AI analysis...")
+                        ai_explanation, analysis_result = generate_ai_explanation(
+                            analyzer,
+                            "Basic CNN",
+                            prediction,
+                            confidence,
+                            "Image",
                         )
 
-                    progress.progress(55, text="Running Basic CNN...")
-                    probability = float(
-                        basic_cnn.predict(image_input, verbose=0)[0][0]
-                    )
-                    prediction, confidence = format_prediction(probability)
+                        progress.progress(88, text="Calculating heuristic indicator...")
+                        risk = risk_assessment.calculate_risk(prediction, confidence)
+                        risk_description = risk_assessment.get_description(risk)
 
-                    progress.progress(70, text="Generating AI analysis...")
-                    ai_explanation, analysis_result = generate_ai_explanation(
-                        analyzer,
-                        "Basic CNN",
-                        prediction,
-                        confidence,
-                        "Image",
-                    )
+                        report = report_generator.generate_report(
+                            detection_type="Image",
+                            model_name="Basic CNN",
+                            prediction=prediction,
+                            confidence=confidence,
+                            ai_explanation=ai_explanation,
+                        )
 
-                    progress.progress(82, text="Calculating risk...")
-                    risk = risk_assessment.calculate_risk(prediction, confidence)
-                    risk_description = risk_assessment.get_description(risk)
-
-                    report = report_generator.generate_report(
-                        detection_type="Image",
-                        model_name="Basic CNN",
-                        prediction=prediction,
-                        confidence=confidence,
-                        ai_explanation=ai_explanation,
-                    )
-
-                    result_data = build_detection_result(
-                        media_type="Image",
-                        model="Basic CNN",
-                        prediction=prediction,
-                        confidence=confidence,
-                        probability=probability,
-                        risk=risk,
-                        risk_description=risk_description,
-                        ai_explanation=ai_explanation,
-                        analysis_result=analysis_result,
-                        report=report,
-                        image_name=uploaded_image.name,
-                        input_shape=tuple(image_input.shape),
-                    )
-
-                    st.session_state.image_detection = result_data
-                    st.session_state.last_detection = result_data
-
-                    progress.progress(100, text="Image analysis complete ✓")
-                    result_card(prediction, confidence)
-
-            except Exception:
-                logger.exception("Image detection failed.")
-                st.error("Image detection failed. Check the file and try again.")
+                        result_data = build_detection_result(
+                            media_type="Image",
+                            model="Basic CNN",
+                            prediction=prediction,
+                            confidence=confidence,
+                            probability=probability,
+                            risk=risk,
+                            risk_description=risk_description,
+                            ai_explanation=ai_explanation,
+                            analysis_result=analysis_result,
+                            report=report,
+                            image_name=uploaded_image.name,
+                            input_shape=tuple(image_input.shape),
+                            model_provenance=model_runtime_metadata(BASIC_CNN_PATH),
+                        )
+                        st.session_state.image_detection = result_data
+                        st.session_state.last_detection = result_data
+                        progress.progress(100, text="Image analysis complete ✓")
+                        result_card(prediction, confidence)
+                except ValueError as error:
+                    st.warning(str(error))
+                except Exception:
+                    logger.exception("Image detection failed.")
+                    st.error("Image detection failed. Check the file and try again.")
 
     # --------------------------------------------------------
     # VIDEO
@@ -646,6 +669,7 @@ with detection_tab:
             type=["mp4", "avi", "mov", "mkv"],
             key=video_key,
             max_upload_size=MAX_VIDEO_UPLOAD_BYTES // (1024 * 1024),
+            on_change=clear_uploaded_media_results,
         )
 
         if uploaded_video is not None:
@@ -666,96 +690,110 @@ with detection_tab:
 
         if uploaded_video is not None:
             st.video(uploaded_video)
+            st.session_state.pending_video_upload = uploaded_video
 
-            try:
-                progress = st.progress(0, text="Starting video analysis...")
+            if st.button(
+                "Validate and analyze video",
+                type="primary",
+                width="stretch",
+                key=f"analyze_video_{st.session_state.reset_counter}",
+            ):
+                try:
+                    progress = st.progress(0, text="Validating video...")
+                    with temporary_uploaded_video(uploaded_video) as temp_video_path:
+                        progress.progress(20, text="Opening video codec...")
+                        capture = cv2.VideoCapture(temp_video_path)
+                        if not capture.isOpened():
+                            capture.release()
+                            raise ValueError(
+                                "The video could not be opened. The codec may be "
+                                "unsupported or the file may be corrupted."
+                            )
+                        capture.release()
 
-                progress.progress(15, text="Preparing video...")
-                with temporary_uploaded_video(uploaded_video) as temp_video_path:
-                    progress.progress(
-                        35,
-                        text="Extracting frames and detecting faces...",
+                        progress.progress(35, text="Extracting faces and frames...")
+                        sequence, metadata = process_video(
+                            temp_video_path,
+                            face_detector,
+                        )
+
+                    progress.progress(52, text="Building 16-frame sequence...")
+                    video_input = np.expand_dims(sequence, axis=0)
+                    expected_shape = (1, 16, 128, 128, 3)
+                    if video_input.shape != expected_shape:
+                        raise RuntimeError(
+                            f"Unexpected video input shape: {video_input.shape}; "
+                            f"expected {expected_shape}"
+                        )
+
+                    with st.expander("🎞️ Video Processing Details"):
+                        v1, v2, v3, v4 = st.columns(4)
+                        with v1:
+                            st.metric("Frames", metadata["total_video_frames"])
+                        with v2:
+                            st.metric("Sampled", metadata["sampled_frames"])
+                        with v3:
+                            st.metric("Faces", metadata["faces_detected"])
+                        with v4:
+                            st.metric("Sequence", "16")
+
+                    progress.progress(65, text="Running experimental 3D CNN...")
+                    probability = float(
+                        cnn3d.predict(video_input, verbose=0)[0][0]
                     )
-                    sequence, metadata = process_video(
-                        temp_video_path,
-                        face_detector,
+                    prediction, confidence = format_prediction(probability)
+
+                    progress.progress(76, text="Generating AI analysis...")
+                    ai_explanation, analysis_result = generate_ai_explanation(
+                        analyzer,
+                        "3D CNN",
+                        prediction,
+                        confidence,
+                        "Video",
                     )
 
-                progress.progress(52, text="Building 16-frame sequence...")
-                video_input = np.expand_dims(sequence, axis=0)
+                    progress.progress(86, text="Calculating heuristic indicator...")
+                    risk = risk_assessment.calculate_risk(prediction, confidence)
+                    risk_description = risk_assessment.get_description(risk)
 
-                expected_shape = (1, 16, 128, 128, 3)
-                if video_input.shape != expected_shape:
-                    raise RuntimeError(
-                        f"Unexpected video input shape: {video_input.shape}; "
-                        f"expected {expected_shape}"
+                    report = report_generator.generate_report(
+                        detection_type="Video",
+                        model_name="3D CNN",
+                        prediction=prediction,
+                        confidence=confidence,
+                        ai_explanation=ai_explanation,
                     )
 
-                with st.expander("🎞️ Video Processing Details"):
-                    v1, v2, v3, v4 = st.columns(4)
-                    with v1:
-                        st.metric("Frames", metadata["total_video_frames"])
-                    with v2:
-                        st.metric("Sampled", metadata["sampled_frames"])
-                    with v3:
-                        st.metric("Faces", metadata["faces_detected"])
-                    with v4:
-                        st.metric("Sequence", "16")
+                    result_data = build_detection_result(
+                        media_type="Video",
+                        model="3D CNN",
+                        prediction=prediction,
+                        confidence=confidence,
+                        probability=probability,
+                        risk=risk,
+                        risk_description=risk_description,
+                        ai_explanation=ai_explanation,
+                        analysis_result=analysis_result,
+                        report=report,
+                        video_name=uploaded_video.name,
+                        metadata=metadata,
+                        input_shape=tuple(video_input.shape),
+                        model_provenance=model_runtime_metadata(CNN3D_PATH),
+                    )
+                    st.session_state.video_detection = result_data
+                    st.session_state.last_detection = result_data
+                    progress.progress(100, text="Video analysis complete ✓")
+                    st.warning(
+                        "Experimental result: the current 3D CNN weak baseline "
+                        "predicted all held-out test sequences as FAKE."
+                    )
+                    result_card(prediction, confidence)
 
-                progress.progress(65, text="Running 3D CNN...")
-                probability = float(
-                    cnn3d.predict(video_input, verbose=0)[0][0]
-                )
-                prediction, confidence = format_prediction(probability)
-
-                progress.progress(76, text="Generating AI analysis...")
-                ai_explanation, analysis_result = generate_ai_explanation(
-                    analyzer,
-                    "3D CNN",
-                    prediction,
-                    confidence,
-                    "Video",
-                )
-
-                progress.progress(86, text="Calculating risk...")
-                risk = risk_assessment.calculate_risk(prediction, confidence)
-                risk_description = risk_assessment.get_description(risk)
-
-                report = report_generator.generate_report(
-                    detection_type="Video",
-                    model_name="3D CNN",
-                    prediction=prediction,
-                    confidence=confidence,
-                    ai_explanation=ai_explanation,
-                )
-
-                result_data = build_detection_result(
-                    media_type="Video",
-                    model="3D CNN",
-                    prediction=prediction,
-                    confidence=confidence,
-                    probability=probability,
-                    risk=risk,
-                    risk_description=risk_description,
-                    ai_explanation=ai_explanation,
-                    analysis_result=analysis_result,
-                    report=report,
-                    video_name=uploaded_video.name,
-                    metadata=metadata,
-                    input_shape=tuple(video_input.shape),
-                )
-
-                st.session_state.video_detection = result_data
-                st.session_state.last_detection = result_data
-
-                progress.progress(100, text="Video analysis complete ✓")
-                result_card(prediction, confidence)
-
-            except ValueError as error:
-                st.warning(str(error))
-            except Exception:
-                logger.exception("Video detection failed.")
-                st.error("Video detection failed.")
+                except ValueError as error:
+                    st.warning(str(error))
+                except Exception:
+                    logger.exception("Video detection failed.")
+                    st.error("Video processing or inference failed. Try a shorter MP4 with visible faces.")
 
 
 # ============================================================
@@ -867,6 +905,16 @@ with report_tab:
 
         st.markdown("### Model score")
         st.metric("Uncalibrated top-class score", f"{current['confidence']:.2f}%")
+
+        provenance = current.get("model_provenance", {})
+        if provenance:
+            st.markdown("### Model provenance")
+            p1, p2 = st.columns(2)
+            with p1:
+                info_card("Artifact", provenance.get("artifact", "Unknown"))
+            with p2:
+                sha = provenance.get("sha256")
+                info_card("SHA-256", sha if sha else "Unavailable")
 
         st.markdown("### AI Interpretation")
         st.write(current["ai_explanation"])

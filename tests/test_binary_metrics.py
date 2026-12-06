@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from evaluation.binary_metrics import calculate_binary_metrics
+from evaluation.compare_model_metrics import calculate_metrics
 
 
 class BinaryMetricsTests(unittest.TestCase):
@@ -77,6 +78,32 @@ class BinaryMetricsTests(unittest.TestCase):
             sum(item["count"] for item in metrics["calibration_bins"]),
             4,
         )
+
+    def test_legacy_consumer_preserves_metrics_and_reports_pr_auc(self):
+        metrics = calculate_metrics(
+            y_true=[0, 0, 1, 1],
+            y_pred=[0, 0, 1, 1],
+            y_score=[0.1, 0.4, 0.35, 0.8],
+        )
+
+        self.assertEqual(
+            set(metrics).intersection(
+                {"accuracy", "precision", "recall", "f1", "roc_auc"}
+            ),
+            {"accuracy", "precision", "recall", "f1", "roc_auc"},
+        )
+        self.assertAlmostEqual(metrics["pr_auc"], 5 / 6)
+
+    def test_legacy_consumer_marks_auc_undefined_for_single_class(self):
+        metrics = calculate_metrics(
+            y_true=[1, 1],
+            y_pred=[1, 1],
+            y_score=[0.6, 0.7],
+        )
+
+        self.assertIsNone(metrics["roc_auc"])
+        self.assertIsNone(metrics["pr_auc"])
+        self.assertIn("only one class", metrics["pr_auc_status"])
 
 
 if __name__ == "__main__":

@@ -1,9 +1,22 @@
+from html import escape
+
 import streamlit as st
 
 
 # ==================================================
 # STREESHIELD UI THEME
 # ==================================================
+
+def build_info_card_html(label, value):
+    safe_label = escape(str(label), quote=True)
+    safe_value = escape(str(value), quote=True)
+    return f"""
+        <div class="ss-card">
+            <div class="ss-card-label">{safe_label}</div>
+            <div class="ss-card-value">{safe_value}</div>
+        </div>
+    """
+
 
 def apply_theme():
     """
